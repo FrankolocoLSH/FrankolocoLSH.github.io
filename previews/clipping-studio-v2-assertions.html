@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clipping Studio v2 — Full 541-Check Assertion List</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #0a0a0b; color: #f4f4f5; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; line-height: 1.5; }
+  main { max-width: 1080px; margin: 0 auto; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #131315; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 20px; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+<pre># Clipping Studio v2 — Full assertion list (Cassiopeia B/85 review: 6 blocking fixes)
+
+Generated: Dec 24, 2026 (ET) · local file:/// verification in headless Chrome · mobile 390x844 and desktop 1280x800 · $0 · nothing deployed, pushed, or sent.
+
+Legend: [B85-1] TrackBusway exact UTM URL required · [B85-2] TrackBusway CTA packet order · [B85-3] Modo remaining escapes · [B85-4] fix-append targeting · [B85-5] Reset demo state without reload · [B85-6] named packet-exact must-pass · [F1]–[F6] earlier B-/80 fixes · (a)–(e) original v2 suite.
+
+**Result: 541 checks, 541 passed, 0 failed. Console/page errors: 0. External requests: 0.**
+
+## Mobile 390x844 (269/269 passed)
+
+| # | Result | Assertion | Detail |
+|---|---|---|---|
+| 1 | PASS | mobile no horizontal overflow [dashboard] | {&quot;sw&quot;:390,&quot;cw&quot;:390,&quot;bw&quot;:390} |
+| 2 | PASS | mobile nav layout | {&quot;tab&quot;:&quot;block&quot;,&quot;side&quot;:&quot;none&quot;} |
+| 3 | PASS | mobile bottom tabs include Queue, no Approve tab | Dashboard\|Streamers\|Candidates\|Editor\|Queue |
+| 4 | PASS | mobile single demo bar (no header pill, no per-card Demo badge) |  |
+| 5 | PASS | mobile dashboard Proposed initial = 4 | 4 |
+| 6 | PASS | mobile (a) Twitch filter -&gt; click Sample streamer E opens E | Sample streamer C,Sample streamer E,Sample streamer F -&gt; Sample streamer E (st-e) |
+| 7 | PASS | mobile (a2) search &#x27;siege&#x27; -&gt; opens Sample streamer F | Sample streamer F |
+| 8 | PASS | mobile no horizontal overflow [streamers] | {&quot;sw&quot;:390,&quot;cw&quot;:390,&quot;bw&quot;:390} |
+| 9 | PASS | mobile no horizontal overflow [candidates] | {&quot;sw&quot;:390,&quot;cw&quot;:390,&quot;bw&quot;:390} |
+| 10 | PASS | mobile candidate cards have 3-bar sub-scores + SVG keyframe | Hook,Pacing,Chat |
+| 11 | PASS | mobile (b) Edit #903 loads #903 into Editor | id=903 cap=&#x27;he called it before it happened... watch the timing&#x27; hook=&#x27;HE ACTUALLY CALLED IT&#x27; end=43 |
+| 12 | PASS | mobile trim clamp start &lt; end-5s | start=38 dur=5.0s |
+| 13 | PASS | mobile TikTok safe-zone overlay drawn |  |
+| 14 | PASS | mobile no horizontal overflow [editor] | {&quot;sw&quot;:390,&quot;cw&quot;:390,&quot;bw&quot;:390} |
+| 15 | PASS | mobile editor duration pass/fail indicator (TrackBusway 43s) | ✓ USA TrackBusway 15–45s |
+| 16 | PASS | mobile (b) Editor Approve &amp; Post opens #903 | sheet cand=903 camp=trackbusway |
+| 17 | PASS | mobile TrackBusway missing CTA/URL/#ad blocks |  |
+| 18 | PASS | mobile [F4] TrackBusway supplied-source checkbox starts UNCHECKED on sheet open | [{&quot;id&quot;:&quot;tb_src&quot;,&quot;checked&quot;:false}] |
+| 19 | PASS | mobile [B85-1] TrackBusway CTA + #ad alone does NOT pass: standalone URL rule blocked | he called it before it happened... watch the timing Plan your next layout at TrackBusway.com #ad \|\| Caption includes TrackBusway.com outside the CTA (bare TrackBusway.com or the exact UTM URL) · Blocked |
+| 20 | PASS | mobile [B85-1] TrackBusway CTA + #ad alone does NOT pass: exact UTM rule blocked | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 21 | PASS | mobile [F2] + #ad fix places #ad after the CTA | he called it before it happened... watch the timing Plan your next layout at TrackBusway.com #ad |
+| 22 | PASS | mobile [B85-1] &#x27;+ exact UTM URL&#x27; fix button offered when UTM missing | + exact UTM URL |
+| 23 | PASS | mobile [B85-2] fix buttons (Move CTA to end, + #ad, + exact UTM URL) produce packet order &#x27;... CTA #ad &lt;exact UTM URL&gt;&#x27; | he called it before it happened... watch the timing Plan your next layout at TrackBusway.com #ad https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power |
+| 24 | PASS | mobile [F4] TrackBusway caption complete but supplied-source box unchecked -&gt; still blocked | he called it before it happened... watch the timing Plan your next layout at TrackBusway.com #ad https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power \|\| Supplied |
+| 25 | PASS | mobile TrackBusway passes after packet-order CTA + #ad + exact UTM URL + attestation + checked source box | he called it before it happened... watch the timing Plan your next layout at TrackBusway.com #ad https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power |
+| 26 | PASS | mobile [F1] Carvana caption with @gocarvana #carvanapartner #paidad #ad PASSES (inverted #paidad rule fixed) | Tag @gocarvana (required) / Hashtag #carvanapartner (required) / Hashtag #paidad (required by joined brief) / Hashtag #ad (required, our own disclosure) |
+| 27 | PASS | mobile [F1] no &#x27;Remove #paidad&#x27; button anywhere | no fix buttons (nothing missing) |
+| 28 | PASS | mobile no horizontal overflow [approve sheet] | {&quot;sw&quot;:390,&quot;cw&quot;:390,&quot;bw&quot;:390} |
+| 29 | PASS | mobile per-leg handle picker incl. locked off-limits (sample handles) | @sample_clipper_a,@sample_clipper_b,@sample_offlimits (locked)[disabled] |
+| 30 | PASS | mobile per-leg caption override expands |  |
+| 31 | PASS | mobile [F1] per-leg override missing #paidad blocks (was: override containing #paidad blocks) | Hashtag #paidad (required by joined brief) · Blocked |
+| 32 | PASS | mobile [F1] per-leg override with all 4 required elements passes |  |
+| 33 | PASS | mobile [F1] Carvana missing @gocarvana FAILS (hard block) + offers &#x27;+ @gocarvana&#x27; fix | caption=&#x27;he called it before it happened... watch the timing #carvanapartner #paidad #ad&#x27; fixes=@gocarvana |
+| 34 | PASS | mobile [F1] one-tap &#x27;+ @gocarvana&#x27; restores all 4 required elements | he called it before it happened... watch the timing #carvanapartner #paidad #ad @gocarvana |
+| 35 | PASS | mobile [F1] Carvana missing #carvanapartner FAILS (hard block) + offers &#x27;+ #carvanapartner&#x27; fix | caption=&#x27;he called it before it happened... watch the timing @gocarvana #paidad #ad&#x27; fixes=#carvanapartner |
+| 36 | PASS | mobile [F1] one-tap &#x27;+ #carvanapartner&#x27; restores all 4 required elements | he called it before it happened... watch the timing @gocarvana #paidad #ad #carvanapartner |
+| 37 | PASS | mobile [F1] Carvana missing #paidad FAILS (hard block) + offers &#x27;+ #paidad&#x27; fix | caption=&#x27;he called it before it happened... watch the timing @gocarvana #carvanapartner #ad&#x27; fixes=#paidad |
+| 38 | PASS | mobile [F1] one-tap &#x27;+ #paidad&#x27; restores all 4 required elements | he called it before it happened... watch the timing @gocarvana #carvanapartner #ad #paidad |
+| 39 | PASS | mobile [F1] Carvana missing #ad FAILS (hard block) + offers &#x27;+ #ad&#x27; fix | caption=&#x27;he called it before it happened... watch the timing @gocarvana #carvanapartner #paidad&#x27; fixes=#ad |
+| 40 | PASS | mobile [F1] one-tap &#x27;+ #ad&#x27; restores all 4 required elements | he called it before it happened... watch the timing @gocarvana #carvanapartner #paidad #ad |
+| 41 | PASS | mobile [F4] Carvana logo/watermark + 48h checkboxes start UNCHECKED after switching campaign | [{&quot;id&quot;:&quot;cv_logo&quot;,&quot;checked&quot;:false},{&quot;id&quot;:&quot;cv_48h&quot;,&quot;checked&quot;:false}] |
+| 42 | PASS | mobile [F4] rights picked + valid caption but brief boxes unchecked -&gt; queue blocked | Blocked until: brief hard block / unchecked brief confirmation |
+| 43 | PASS | mobile [F4] only 1 of 2 brief boxes checked -&gt; still blocked |  |
+| 44 | PASS | mobile (c) all 4 required elements + rights + both brief boxes checked -&gt; confirm enabled (was: after removing #paidad) | Queue dry-run (demo) |
+| 45 | PASS | mobile [F4] reopening the Approve sheet resets brief boxes to UNCHECKED | [{&quot;id&quot;:&quot;cv_logo&quot;,&quot;checked&quot;:false},{&quot;id&quot;:&quot;cv_48h&quot;,&quot;checked&quot;:false}] |
+| 46 | PASS | mobile [F4] rights attestation still has none preselected | 0 preselected |
+| 47 | PASS | mobile [F1] Carvana price/APR lock blocks &#x27;$19,999&#x27; | disabled=true \|\| No price / APR claims · Blocked |
+| 48 | PASS | mobile [F1] Carvana price/APR lock blocks &#x27;$299/mo&#x27; | disabled=true \|\| No price / APR claims · Blocked |
+| 49 | PASS | mobile [F1] Carvana price/APR lock blocks &#x27;0% APR&#x27; | disabled=true \|\| No price / APR claims · Blocked |
+| 50 | PASS | mobile [F1] Carvana price/APR lock blocks &#x27;5.9% APR&#x27; | disabled=true \|\| No price / APR claims · Blocked |
+| 51 | PASS | mobile [F1] Carvana price/APR lock blocks &#x27;lowest price&#x27; | disabled=true \|\| No price / APR claims · Blocked |
+| 52 | PASS | mobile [F1] Carvana price/APR lock blocks &#x27;monthly payment&#x27; | disabled=true \|\| No price / APR claims · Blocked |
+| 53 | PASS | mobile [F1] Carvana guarantee lock blocks &#x27;guaranteed approval&#x27; | disabled=true \|\| No guaranteed approval or delivery promises · Blocked |
+| 54 | PASS | mobile [F1] Carvana guarantee lock blocks &#x27;100% approved&#x27; | disabled=true \|\| No guaranteed approval or delivery promises · Blocked |
+| 55 | PASS | mobile [F1] Carvana guarantee lock blocks &#x27;everyone approved&#x27; | disabled=true \|\| No guaranteed approval or delivery promises · Blocked |
+| 56 | PASS | mobile [F1] Carvana guarantee lock blocks &#x27;guaranteed delivery&#x27; | disabled=true \|\| No guaranteed approval or delivery promises · Blocked |
+| 57 | PASS | mobile [F1] Carvana guarantee lock blocks &#x27;same-day delivery guaranteed&#x27; | disabled=true \|\| No guaranteed approval or delivery promises · Blocked |
+| 58 | PASS | mobile [F1] Carvana guarantee lock blocks &#x27;delivered tomorrow guaranteed&#x27; | disabled=true \|\| No guaranteed approval or delivery promises · Blocked |
+| 59 | PASS | mobile [F1] Carvana competitor lock blocks &#x27;carmax sucks&#x27; | disabled=true \|\| No competitor disparagement · Blocked |
+| 60 | PASS | mobile [F1] Carvana competitor lock blocks &#x27;vroom is a scam&#x27; | disabled=true \|\| No competitor disparagement · Blocked |
+| 61 | PASS | mobile [F1] Carvana competitor lock blocks &#x27;dealerships are a scam&#x27; | disabled=true \|\| No competitor disparagement · Blocked |
+| 62 | PASS | mobile [F1] Carvana competitor lock blocks &#x27;carmax is trash&#x27; | disabled=true \|\| No competitor disparagement · Blocked |
+| 63 | PASS | mobile [F1] Carvana competitor lock blocks &#x27;never buy from carmax&#x27; | disabled=true \|\| No competitor disparagement · Blocked |
+| 64 | PASS | mobile [F1] Carvana profanity lock blocks &#x27;this is fucking wild&#x27; | disabled=true \|\| No profanity · Blocked |
+| 65 | PASS | mobile [F1] Carvana profanity lock blocks &#x27;holy shit moment&#x27; | disabled=true \|\| No profanity · Blocked |
+| 66 | PASS | mobile [F1] Carvana profanity lock blocks &#x27;what a bitch&#x27; | disabled=true \|\| No profanity · Blocked |
+| 67 | PASS | mobile [F1] Carvana profanity lock blocks &#x27;you asshole&#x27; | disabled=true \|\| No profanity · Blocked |
+| 68 | PASS | mobile [F1] Carvana innocent phrase &#x27;classic car delivery, assessment done&#x27; does NOT trip profanity/competitor locks | No profanity |
+| 69 | PASS | mobile [F1] Carvana innocent phrase &#x27;Scunthorpe cocktail shift&#x27; does NOT trip profanity/competitor locks | No profanity |
+| 70 | PASS | mobile [F1] Carvana innocent phrase &#x27;a classy ride&#x27; does NOT trip profanity/competitor locks | No profanity |
+| 71 | PASS | mobile [F6] Watermark safety row labeled &#x27;Sample check (preview only)&#x27; | · / Watermark · Sample / Sample check (preview only) · not connected to a renderer, no live video scan — Carvana Radiovana logo/branding is confirmed by the brief checkbox below |
+| 72 | PASS | mobile [F6] Duplicate check is real and passes before any queue | ✓ / Duplicate check · Pass / Real check: candidate #903 not yet queued on any selected (platform, account) |
+| 73 | PASS | mobile [F6] Caption words check is real and passes on clean caption | ✓ / Caption words · Pass / Real check: no banned hype words (INSANE, CRAZY, UNBELIEVABLE, MIND BLOWN, YOU WON&#x27;T BELIEVE, CLICK NOW) in the caption draft or overrides |
+| 74 | PASS | mobile [F6] banned hype word &#x27;INSANE&#x27; triggers Caption words block | ✕ / Caption words · Blocked / Banned hype words found: INSANE (Caption draft) — remove them |
+| 75 | PASS | mobile [F6] banned hype word &#x27;CRAZY&#x27; triggers Caption words block | ✕ / Caption words · Blocked / Banned hype words found: CRAZY (Caption draft) — remove them |
+| 76 | PASS | mobile [F6] banned hype word &#x27;UNBELIEVABLE&#x27; triggers Caption words block | ✕ / Caption words · Blocked / Banned hype words found: UNBELIEVABLE (Caption draft) — remove them |
+| 77 | PASS | mobile [F6] banned hype word &#x27;MIND BLOWN&#x27; triggers Caption words block | ✕ / Caption words · Blocked / Banned hype words found: MIND BLOWN (Caption draft) — remove them |
+| 78 | PASS | mobile [F6] banned hype word &#x27;YOU WON&#x27;T BELIEVE&#x27; triggers Caption words block | ✕ / Caption words · Blocked / Banned hype words found: YOU WON&#x27;T BELIEVE (Caption draft) — remove them |
+| 79 | PASS | mobile [F6] banned hype word &#x27;CLICK NOW&#x27; triggers Caption words block | ✕ / Caption words · Blocked / Banned hype words found: CLICK NOW (Caption draft) — remove them |
+| 80 | PASS | mobile [F6] banned hype word in per-leg override triggers Caption words block | ✕ / Caption words · Blocked / Banned hype words found: CRAZY (Instagram override) — remove them |
+| 81 | PASS | mobile [F1] clean Carvana caption ready to queue after rights + boxes | Queue dry-run (demo) |
+| 82 | PASS | mobile (c) dry-run queued + 6-step timeline | Draft* → Rendering* → Queued^ → Submitted → 72h Review → Paid |
+| 83 | PASS | mobile evidence snapshot in sheet | Evidence Vault snapshot · EV-Q-1001 |
+| 84 | PASS | mobile (c) item appears in Queue &amp; Vault | 1 items |
+| 85 | PASS | mobile Queue shows sample budget placeholder + sample handles + pacing (was: real budget / real handle) | ✓ / Instagram @sample_clipper_a / 1 post · Q-1001 @ Dec 24, 6:00 PM ET / 3h spacing OK |
+| 86 | PASS | mobile Copy JSON shows valid evidence record incl. required #paidad + sample budget | tags=#carvanapartner #paidad #ad mentions=@gocarvana |
+| 87 | PASS | mobile no horizontal overflow [queue] | {&quot;sw&quot;:390,&quot;cw&quot;:390,&quot;bw&quot;:390} |
+| 88 | PASS | mobile [F6] Duplicate check blocks same candidate #903 on same Instagram @sample_clipper_a leg | ✕ / Duplicate check · Blocked / Already queued on the same account: #903 on Instagram @sample_clipper_a (Q-1001) — remove the duplicate leg or pick another account |
+| 89 | PASS | mobile [F6] Duplicate check clears when a different account is picked | ✓ / Duplicate check · Pass / Real check: candidate #903 not yet queued on any selected (platform, account) |
+| 90 | PASS | mobile [F5] pacing clash (same 6 PM slot, Instagram @sample_clipper_a) hard-blocks in Approve sheet | ✕ / 3-hour pacing (pre-queue) · Blocked / Clash within 3h of Dec 24, 6:00 PM ET: Instagram @sample_clipper_a already has Q-1001 @ Dec 24, 6:00 PM ET — tap &quot;Use next legal slot (+3h)&quot; (Dec 24, 9:00 PM ET) |
+| 91 | PASS | mobile [F5] &#x27;Use next legal slot (+3h)&#x27; offered in When selector and in fix row | selector fixrow |
+| 92 | PASS | mobile no horizontal overflow [approve sheet pacing] | {&quot;sw&quot;:390,&quot;cw&quot;:390,&quot;bw&quot;:390} |
+| 93 | PASS | mobile [F5] &#x27;Use next legal slot (+3h)&#x27; clears the pacing block | Selected slot: Dec 24, 9:00 PM ET · next legal slot for selected accounts: Dec 24, 9:00 PM ET |
+| 94 | PASS | mobile [F5] queued legal slot is &gt;= 3h after the latest post on selected legs | [{&quot;id&quot;:&quot;Q-1001&quot;,&quot;cand&quot;:903,&quot;slot&quot;:&quot;2026-12-24T23:00:00.143Z&quot;,&quot;mode&quot;:&quot;next&quot;},{&quot;id&quot;:&quot;Q-1002&quot;,&quot;cand&quot;:901,&quot;slot&quot;:&quot;2026-12-25T02:00:00.143Z&quot;,&quot;mode&quot;:&quot;legal&quot;}] |
+| 95 | PASS | mobile [F5] Queue pacing view shows 3h spacing OK after legal-slot queue | ✓ / Instagram @sample_clipper_a / 2 posts · Q-1001 @ Dec 24, 6:00 PM ET · Q-1002 @ Dec 24, 9:00 PM ET / 3h spacing OK |
+| 96 | PASS | mobile [F5] different (platform, account) leg has no pacing clash | ✓ / 3-hour pacing (pre-queue) · Pass / No selected (platform, account) has a queued post within 3h of Dec 24, 6:00 PM ET |
+| 97 | PASS | mobile [B85-1] TrackBusway caption ending &#x27;CTA #ad &lt;exact UTM URL&gt;&#x27; passes | Tidy track layout walkthrough Plan your next layout at TrackBusway.com #ad https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power |
+| 98 | PASS | mobile [B85-2] exact UTM URL placed before CTA (CTA + #ad at very end) still passes order + UTM rules |  |
+| 99 | PASS | mobile [B85-1] wrong/extra UTM hard-blocked: &#x27;TrackBusway.com?utm_source=tiktok&#x27; | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 100 | PASS | mobile [B85-1] wrong/extra UTM hard-blocked: &#x27;TrackBusway.com/?utm_medium=social&#x27; | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 101 | PASS | mobile [B85-1] wrong/extra UTM hard-blocked: &#x27;https://TrackBusway.com?utm_campaign=clips&#x27; | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 102 | PASS | mobile [B85-1] wrong/extra UTM hard-blocked: &#x27;TrackBusway.com?ref=x&amp;utm_source=ig&#x27; | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 103 | PASS | mobile [B85-1] wrong/extra UTM hard-blocked: &#x27;https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=wrong&#x27; | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 104 | PASS | mobile [B85-1] wrong/extra UTM hard-blocked: &#x27;https://trackbusway.com/?utm_source=wrong&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power&#x27; | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 105 | PASS | mobile [B85-1] wrong/extra UTM hard-blocked: &#x27;https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=wrong&amp;utm_campaign=trackbusway_overhead_power&#x27; | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 106 | PASS | mobile [B85-1] wrong/extra UTM hard-blocked: &#x27;https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power&amp;utm_content=x&#x27; | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 107 | PASS | mobile [B85-1] exact UTM URL plus an extra wrong UTM URL hard-blocked | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 108 | PASS | mobile [B85-1] &#x27;+ exact UTM URL&#x27; fix offered for wrong UTM |  |
+| 109 | PASS | mobile [B85-1] &#x27;+ exact UTM URL&#x27; replaces wrong UTM with exact URL and clears block | walkthrough Plan your next layout at TrackBusway.com #ad https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power |
+| 110 | PASS | mobile [B85-1] bare TrackBusway.com without exact UTM URL passes standalone rule but is hard-blocked by exact UTM rule | Caption includes TrackBusway.com outside the CTA (bare TrackBusway.com or the exact UTM URL) \|\| Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_ove |
+| 111 | PASS | mobile [F2] CTA in the middle of the caption hard-blocks | Exact CTA &quot;Plan your next layout at TrackBusway.com&quot; followed only by #ad and then the exact UTM URL (packet order) · Blocked |
+| 112 | PASS | mobile [F2] &#x27;Move CTA to end&#x27; fix button offered when CTA in middle |  |
+| 113 | PASS | mobile [B85-2] &#x27;Move CTA to end&#x27; restores packet order (CTA #ad exact UTM) and clears the block | walkthrough now live Plan your next layout at TrackBusway.com #ad https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power |
+| 114 | PASS | mobile [B85-2] trailing text/hashtag after exact UTM URL hard-blocks: &#x27;#clips&#x27; | Exact CTA &quot;Plan your next layout at TrackBusway.com&quot; followed only by #ad and then the exact UTM URL (packet order) · Blocked |
+| 115 | PASS | mobile [B85-2] trailing text/hashtag after exact UTM URL hard-blocks: &#x27;follow for more&#x27; | Exact CTA &quot;Plan your next layout at TrackBusway.com&quot; followed only by #ad and then the exact UTM URL (packet order) · Blocked |
+| 116 | PASS | mobile [B85-2] trailing text/hashtag after exact UTM URL hard-blocks: &#x27;#fyp #ad&#x27; | Exact CTA &quot;Plan your next layout at TrackBusway.com&quot; followed only by #ad and then the exact UTM URL (packet order) · Blocked |
+| 117 | PASS | mobile [B85-1] CTA alone does NOT satisfy standalone TrackBusway.com URL check | Caption includes TrackBusway.com outside the CTA (bare TrackBusway.com or the exact UTM URL) · Blocked |
+| 118 | PASS | mobile [B85-1] CTA alone also hard-blocks exact UTM rule | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 119 | PASS | mobile [F2] exact UTM URL outside the CTA satisfies standalone URL check (lowercase CTA) | Caption includes TrackBusway.com outside the CTA (bare TrackBusway.com or the exact UTM URL) |
+| 120 | PASS | mobile [F2] lowercase CTA alone still fails standalone URL check | Caption includes TrackBusway.com outside the CTA (bare TrackBusway.com or the exact UTM URL) · Blocked |
+| 121 | PASS | mobile [F2] spec mixing blocked: &#x27;T40 and T225 compared&#x27; | Never mix 40A/T40 and 225A/T225 specs · Blocked |
+| 122 | PASS | mobile [F2] spec mixing blocked: &#x27;40A and 225A compared&#x27; | Never mix 40A/T40 and 225A/T225 specs · Blocked |
+| 123 | PASS | mobile [F2] spec mixing blocked: &#x27;T40 versus 225A&#x27; | Never mix 40A/T40 and 225A/T225 specs · Blocked |
+| 124 | PASS | mobile [F2] spec mixing blocked: &#x27;40A versus T225&#x27; | Never mix 40A/T40 and 225A/T225 specs · Blocked |
+| 125 | PASS | mobile [F2] spec mixing blocked: &#x27;the 40a busway vs 225a&#x27; | Never mix 40A/T40 and 225A/T225 specs · Blocked |
+| 126 | PASS | mobile [F2] single spec &#x27;T40 overview&#x27; not blocked as mixing | Never mix 40A/T40 and 225A/T225 specs |
+| 127 | PASS | mobile [F2] single spec &#x27;40A overview&#x27; not blocked as mixing | Never mix 40A/T40 and 225A/T225 specs |
+| 128 | PASS | mobile [F2] single spec &#x27;T225 overview&#x27; not blocked as mixing | Never mix 40A/T40 and 225A/T225 specs |
+| 129 | PASS | mobile [F2] single spec &#x27;225A overview&#x27; not blocked as mixing | Never mix 40A/T40 and 225A/T225 specs |
+| 130 | PASS | mobile [F2] single spec &#x27;40 seconds of T40&#x27; not blocked as mixing | Never mix 40A/T40 and 225A/T225 specs |
+| 131 | PASS | mobile [F4] Modo supplied-source checkbox starts UNCHECKED after switching campaign | [{&quot;id&quot;:&quot;mo_src&quot;,&quot;checked&quot;:false}] |
+| 132 | PASS | mobile [F4] Modo clean caption + rights but source box unchecked -&gt; blocked |  |
+| 133 | PASS | mobile (e) Modo clean caption queueable | Queue dry-run (demo) |
+| 134 | PASS | mobile (e) Modo hard-blocks promise &#x27;guaranteed win&#x27; | No win / free-money promises · Blocked |
+| 135 | PASS | mobile (e) Modo hard-blocks promise &#x27;free money&#x27; | No win / free-money promises · Blocked |
+| 136 | PASS | mobile (e) Modo hard-blocks promise &#x27;win cash&#x27; | No win / free-money promises · Blocked |
+| 137 | PASS | mobile (e) Modo hard-blocks promise &#x27;win big&#x27; | No win / free-money promises · Blocked |
+| 138 | PASS | mobile (e) Modo hard-blocks promise &#x27;easy money&#x27; | No win / free-money promises · Blocked |
+| 139 | PASS | mobile [F3] Modo hard-blocks promise escape &#x27;you will win&#x27; | No win / free-money promises · Blocked |
+| 140 | PASS | mobile [F3] Modo hard-blocks promise escape &#x27;win guaranteed&#x27; | No win / free-money promises · Blocked |
+| 141 | PASS | mobile [F3] Modo hard-blocks promise escape &#x27;free cash&#x27; | No win / free-money promises · Blocked |
+| 142 | PASS | mobile [F3] Modo hard-blocks promise escape &#x27;earn $500&#x27; | No win / free-money promises · Blocked |
+| 143 | PASS | mobile [F3] Modo hard-blocks promise escape &#x27;make $200&#x27; | No win / free-money promises · Blocked |
+| 144 | PASS | mobile (e) Modo hard-blocks affiliation &#x27;official pokemon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 145 | PASS | mobile (e) Modo hard-blocks affiliation &#x27;pokemon partner&#x27; | No Pokémon-affiliation claims · Blocked |
+| 146 | PASS | mobile (e) Modo hard-blocks affiliation &#x27;works with pokemon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 147 | PASS | mobile (e) Modo hard-blocks affiliation &#x27;affiliated with pokemon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 148 | PASS | mobile (e) Modo hard-blocks affiliation &#x27;sponsored by pokemon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 149 | PASS | mobile (e) Modo hard-blocks affiliation &#x27;Official Pokémon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 150 | PASS | mobile [F3] Modo hard-blocks affiliation escape &#x27;pokemon approved&#x27; | No Pokémon-affiliation claims · Blocked |
+| 151 | PASS | mobile [F3] Modo hard-blocks affiliation escape &#x27;Pokémon approved&#x27; | No Pokémon-affiliation claims · Blocked |
+| 152 | PASS | mobile [F3] Modo hard-blocks affiliation escape &#x27;partnered with pokemon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 153 | PASS | mobile [F3] Modo hard-blocks affiliation escape &#x27;partnership with pokemon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 154 | PASS | mobile [F3] Modo hard-blocks affiliation escape &#x27;in partnership with Pokémon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 155 | PASS | mobile [F3] Modo hard-blocks affiliation escape &#x27;collab with pokemon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 156 | PASS | mobile [F3] Modo hard-blocks affiliation escape &#x27;collab with Pokémon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 157 | PASS | mobile (e) Modo hard-blocks CTA &#x27;buy&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 158 | PASS | mobile (e) Modo hard-blocks CTA &#x27;purchase&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 159 | PASS | mobile (e) Modo hard-blocks CTA &#x27;shop now&#x27; (was bare &#x27;shop&#x27;; narrowed per B-/80) | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 160 | PASS | mobile (e) Modo hard-blocks CTA &#x27;order now&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 161 | PASS | mobile (e) Modo hard-blocks CTA &#x27;sign up&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 162 | PASS | mobile (e) Modo hard-blocks CTA &#x27;deposit&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 163 | PASS | mobile (e) Modo hard-blocks CTA &#x27;use code&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 164 | PASS | mobile (e) Modo hard-blocks CTA &#x27;promo code&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 165 | PASS | mobile [F3] Modo hard-blocks CTA escape &#x27;buy now&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 166 | PASS | mobile [F3] Modo hard-blocks CTA escape &#x27;link in bio&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 167 | PASS | mobile [F3] Modo hard-blocks CTA escape &#x27;download&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 168 | PASS | mobile [F3] Modo hard-blocks CTA escape &#x27;claim bonus&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 169 | PASS | mobile [F3] Modo hard-blocks CTA escape &#x27;redeem code&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 170 | PASS | mobile [F3] Modo hard-blocks CTA escape &#x27;add funds&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 171 | PASS | mobile [F3] Modo hard-blocks CTA escape &#x27;shop here&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 172 | PASS | mobile [F3] Modo hard-blocks CTA escape &#x27;shop at&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 173 | PASS | mobile [F3] Modo hard-blocks CTA escape &#x27;shop modo&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 174 | PASS | mobile [F3] Modo hard-blocks CTA escape &#x27;shop the&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 175 | PASS | mobile [F3] Modo hard-blocks CTA escape &#x27;go shop&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 176 | PASS | mobile [F3] Modo non-CTA &#x27;the shop scene&#x27; does NOT false-positive | No purchase / deposit / promo CTA |
+| 177 | PASS | mobile [F3] Modo non-CTA &#x27;in the shop&#x27; does NOT false-positive | No purchase / deposit / promo CTA |
+| 178 | PASS | mobile [F3] Modo non-CTA &#x27;at the shop&#x27; does NOT false-positive | No purchase / deposit / promo CTA |
+| 179 | PASS | mobile [F3] Modo non-CTA &#x27;coffee shop&#x27; does NOT false-positive | No purchase / deposit / promo CTA |
+| 180 | PASS | mobile [F3] Modo non-CTA &#x27;barber shop&#x27; does NOT false-positive | No purchase / deposit / promo CTA |
+| 181 | PASS | mobile [F3] Modo non-CTA &#x27;shop&#x27; does NOT false-positive | No purchase / deposit / promo CTA |
+| 182 | PASS | mobile (e) Modo bare &#x27;win&#x27; warn-only (not blocked) | Bare &quot;win&quot; / &quot;jackpot&quot; wording (warning only) · Flag / Bare win/jackpot wording found — warning only, review before posting; not a hard block. (TikTok) / Pokémon names (warning only) |
+| 183 | PASS | mobile (e) Modo bare &#x27;jackpot&#x27; warn-only (not blocked) | Bare &quot;win&quot; / &quot;jackpot&quot; wording (warning only) · Flag / Bare win/jackpot wording found — warning only, review before posting; not a hard block. (TikTok) / Pokémon names (warning only) |
+| 184 | PASS | mobile (e) Modo Pokémon name &#x27;pokemon&#x27; warn-only (not blocked) | Pokémon names (warning only) · Flag |
+| 185 | PASS | mobile (e) Modo Pokémon name &#x27;pokémon&#x27; warn-only (not blocked) | Pokémon names (warning only) · Flag |
+| 186 | PASS | mobile (e) Modo Pokémon name &#x27;pikachu&#x27; warn-only (not blocked) | Pokémon names (warning only) · Flag |
+| 187 | PASS | mobile (e) Modo Pokémon name &#x27;charizard&#x27; warn-only (not blocked) | Pokémon names (warning only) · Flag |
+| 188 | PASS | mobile (e) Modo pikachu + bare win together still warn-only | Queue dry-run (demo) |
+| 189 | PASS | mobile [F3] Modo 2nd test clip queueable (1 of 2 used) | 1 of 2 test clips queued in this preview |
+| 190 | PASS | mobile [F3] demo queue survives page.reload() (localStorage) | 4 items after reload |
+| 191 | PASS | mobile [F3] Modo 1–2 clip cap persists across page.reload(): 3rd Modo clip blocked | 2 of 2 test clips queued in this preview — cap reached, further Modo clips blocked until first payout lands |
+| 192 | PASS | mobile [F3] &#x27;Reset demo state&#x27; button present in Queue &amp; Vault |  |
+| 193 | PASS | mobile no horizontal overflow [queue with reset] | {&quot;sw&quot;:390,&quot;cw&quot;:390,&quot;bw&quot;:390} |
+| 194 | PASS | mobile [F3] Reset demo state clears persisted queue | stored=null items=0 |
+| 195 | PASS | mobile [B85-5] Reset clears in-memory QUEUE immediately (no reload): count 0, empty state visible, Dashboard Queued = 0 | items=0 emptyVisible=true dashQueued=0 QUEUE.length=0 |
+| 196 | PASS | mobile [B85-5] Reset clears in-memory Modo cap count immediately | modoCount=0 |
+| 197 | PASS | mobile [B85-5] queue remains 0 after reload following Reset | items=0 |
+| 198 | PASS | mobile [F3] after reset, Modo cap back to 0 of 2 and queueable | 0 of 2 test clips queued in this preview |
+| 199 | PASS | mobile [F6] zero occurrences of &#x27;@visionariezzz&#x27; in HTML | 0 found |
+| 200 | PASS | mobile [F6] zero occurrences of &#x27;visionariezzz&#x27; in HTML | 0 found |
+| 201 | PASS | mobile [F6] zero occurrences of &#x27;$13,650&#x27; in HTML | 0 found |
+| 202 | PASS | mobile [F6] zero occurrences of &#x27;13,650&#x27; in HTML | 0 found |
+| 203 | PASS | mobile [F6] zero occurrences of &#x27;$15,000&#x27; in HTML | 0 found |
+| 204 | PASS | mobile [F6] zero occurrences of &#x27;1,083.9&#x27; in HTML | 0 found |
+| 205 | PASS | mobile [F6] zero occurrences of &#x27;53 of 104&#x27; in HTML | 0 found |
+| 206 | PASS | mobile [F6] zero occurrences of &#x27;clips never expire&#x27; in HTML | 0 found |
+| 207 | PASS | mobile [F6] zero occurrences of &#x27;$3.00/1K&#x27; in HTML | 0 found |
+| 208 | PASS | mobile [F6] zero occurrences of &#x27;3.00/1K&#x27; in HTML | 0 found |
+| 209 | PASS | mobile [F6] zero occurrences of &#x27;$2,132&#x27; in HTML | 0 found |
+| 210 | PASS | mobile [F6] zero occurrences of &#x27;120,000&#x27; in HTML | 0 found |
+| 211 | PASS | mobile [F6] zero occurrences of &#x27;$1,000&#x27; in HTML | 0 found |
+| 212 | PASS | mobile [F6] zero occurrences of &#x27;11:27&#x27; in HTML | 0 found |
+| 213 | PASS | mobile [F6] zero occurrences of &#x27;clipdemo_main&#x27; in HTML | 0 found |
+| 214 | PASS | mobile [F6] zero occurrences of &#x27;personal_offlimits&#x27; in HTML | 0 found |
+| 215 | PASS | mobile [F6] zero occurrences of &#x27;Remove #paidad&#x27; in HTML | 0 found |
+| 216 | PASS | mobile [F6] Live latency shows 285.7s vs 600s target · Met | Live latency / Median 285.7s vs 600s target — met, per Cassiopeia&#x27;s measured proof from the private studio. |
+| 217 | PASS | mobile [F6] Preview coverage matches sample dataset (5 of 5 sample candidates) | Preview coverage / 5 of 5 sample candidates have instant preview cards — sample pool in this preview only, not the private studio&#x27;s full pool. |
+| 218 | PASS | mobile [F6] rendered Dashboard text has no real handles/budgets/stale metrics |  |
+| 219 | PASS | mobile [F6] Editor brief card shows sample rate/budget only | Carvana Radiovana / Sample rate / Budget Sample budget pool (placeholder) |
+| 220 | PASS | mobile [F6] Editor watermark row labeled &#x27;Sample check (preview only)&#x27;, no &#x27;clips never expire&#x27; |  |
+| 221 | PASS | mobile no horizontal overflow [editor carvana] | {&quot;sw&quot;:390,&quot;cw&quot;:390,&quot;bw&quot;:390} |
+| 222 | PASS | mobile noindex, nofollow robots meta in head | noindex, nofollow |
+| 223 | PASS | mobile (d) after Reset demo state, Dashboard Proposed back to 4 | proposed=4 |
+| 224 | PASS | mobile [F5] fresh queue: no pacing clash for first post |  |
+| 225 | PASS | mobile (d) Dashboard Proposed decremented 4 -&gt; 3, Queued = 1 | proposed=3 queued=1 |
+| 226 | PASS | mobile [F3] queued count + candidate decision persist across reload | queued=1 proposed=3 |
+| 227 | PASS | mobile stat tile shortcut opens Candidates |  |
+| 228 | PASS | mobile reject also updates Proposed (3 -&gt; 2) | 2 |
+| 229 | PASS | mobile [B85-3] Modo hard-blocks income promise &#x27;make money fast&#x27; | No win / free-money promises · Blocked |
+| 230 | PASS | mobile [B85-3] Modo hard-blocks income promise &#x27;make easy money&#x27; | No win / free-money promises · Blocked |
+| 231 | PASS | mobile [B85-3] Modo hard-blocks income promise &#x27;make money quick&#x27; | No win / free-money promises · Blocked |
+| 232 | PASS | mobile [B85-3] Modo hard-blocks income promise &#x27;make money quickly&#x27; | No win / free-money promises · Blocked |
+| 233 | PASS | mobile [B85-3] Modo hard-blocks income promise &#x27;make fast money&#x27; | No win / free-money promises · Blocked |
+| 234 | PASS | mobile [B85-3] Modo hard-blocks income promise &#x27;make money easily&#x27; | No win / free-money promises · Blocked |
+| 235 | PASS | mobile [B85-3] Modo hard-blocks collab/partnership claim &#x27;Pokémon x Modo official collab&#x27; | No Pokémon-affiliation claims · Blocked |
+| 236 | PASS | mobile [B85-3] Modo hard-blocks collab/partnership claim &#x27;Pokemon x Modo official collab&#x27; | No Pokémon-affiliation claims · Blocked |
+| 237 | PASS | mobile [B85-3] Modo hard-blocks collab/partnership claim &#x27;Pokémon x Modo collab&#x27; | No Pokémon-affiliation claims · Blocked |
+| 238 | PASS | mobile [B85-3] Modo hard-blocks collab/partnership claim &#x27;Modo x Pokémon partnership&#x27; | No Pokémon-affiliation claims · Blocked |
+| 239 | PASS | mobile [B85-3] Modo hard-blocks collab/partnership claim &#x27;Pokemon x Modo partnership&#x27; | No Pokémon-affiliation claims · Blocked |
+| 240 | PASS | mobile [B85-3] Modo hard-blocks collab/partnership claim &#x27;Pokémon official collab&#x27; | No Pokémon-affiliation claims · Blocked |
+| 241 | PASS | mobile [B85-3] Modo hard-blocks collab/partnership claim &#x27;official collab with Pokemon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 242 | PASS | mobile [B85-3] Modo hard-blocks collab/partnership claim &#x27;Modo partnership with Pokémon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 243 | PASS | mobile [B85-3] Modo bare &#x27;pokemon&#x27; still warn-only | Pokémon names (warning only) · Flag |
+| 244 | PASS | mobile [B85-3] Modo bare &#x27;pokémon&#x27; still warn-only | Pokémon names (warning only) · Flag |
+| 245 | PASS | mobile [B85-3] Modo bare &#x27;pikachu&#x27; still warn-only | Pokémon names (warning only) · Flag |
+| 246 | PASS | mobile [B85-3] Modo bare &#x27;charizard&#x27; still warn-only | Pokémon names (warning only) · Flag |
+| 247 | PASS | mobile [B85-3] Modo bare &#x27;win&#x27; still warn-only | No win / free-money promises / Bare &quot;win&quot; / &quot;jackpot&quot; wording (warning only) · Flag / Bare win/jackpot wording found — warning only, review before posting; not a hard block. (Instagram) |
+| 248 | PASS | mobile [B85-3] Modo bare &#x27;jackpot&#x27; still warn-only | No win / free-money promises / Bare &quot;win&quot; / &quot;jackpot&quot; wording (warning only) · Flag / Bare win/jackpot wording found — warning only, review before posting; not a hard block. (Instagram) |
+| 249 | PASS | mobile [B85-3] Modo &#x27;the shop scene&#x27; still passes | No purchase / deposit / promo CTA |
+| 250 | PASS | mobile [B85-3] Modo &#x27;coffee shop&#x27; still passes | No purchase / deposit / promo CTA |
+| 251 | PASS | mobile [B85-3] Modo &#x27;barber shop&#x27; still passes | No purchase / deposit / promo CTA |
+| 252 | PASS | mobile [B85-4] Carvana: fix button for #paidad is labeled for the Instagram override | + #paidad (Instagram override) |
+| 253 | PASS | mobile [B85-4] Carvana: leg-override fix adds #paidad to the Instagram override only | IG version @gocarvana #carvanapartner #ad #paidad |
+| 254 | PASS | mobile [B85-4] Carvana: main caption still contains #paidad exactly once (count === 1, not duplicated) | count=1 main=&#x27;Clean pull. @gocarvana #carvanapartner #paidad #ad&#x27; |
+| 255 | PASS | mobile [B85-4] Carvana: after leg fix, #paidad requirement passes | Hashtag #paidad (required by joined brief) |
+| 256 | PASS | mobile [B85-4] Carvana: main-caption fix adds #ad to main only; valid IG override unchanged (one #ad) | main=&#x27;Clean pull. @gocarvana #carvanapartner #paidad #ad&#x27; ig=&#x27;IG version @gocarvana #carvanapartner #paidad #ad&#x27; |
+| 257 | PASS | mobile [B85-4] Carvana: TikTok-override fix adds @gocarvana to TikTok override only (main + IG override untouched) | fixes=+ @gocarvana (TikTok override) tt=&#x27;TT missing tag #carvanapartner #paidad #ad @gocarvana&#x27; main=&#x27;Clean pull. @gocarvana #carvanapartner #paidad #ad&#x27; ig=&#x27;IG ok @gocarvana #carvanapartner #paidad #ad&#x27; |
+| 258 | PASS | mobile [B85-4] TrackBusway: &#x27;+ exact UTM URL&#x27; fix labeled for the Instagram override | + exact UTM URL (Instagram override) |
+| 259 | PASS | mobile [B85-4] TrackBusway: leg fix puts exact UTM URL in IG override in packet order; main unchanged with exact UTM once | ig=&#x27;IG cut. Plan your next layout at TrackBusway.com #ad https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power&#x27; main=&#x27;Overhead power without the ceiling clutter. Pl |
+| 260 | PASS | mobile [B85-4] Modo: leg fix adds @modorips to IG override only; main keeps @modorips exactly once | fixes=+ @modorips (Instagram override) ig=&#x27;IG cut. Modo Rips #ad @modorips&#x27; main=&#x27;This pull had the whole chat screaming. Modo Rips #ad @modorips&#x27; |
+| 261 | PASS | mobile [B85-5] dedicated: queue a clip (1), click Reset -&gt; immediately 0 items, empty state visible, Dashboard Queued 0 / Proposed 4 (before any reload) | before=1 after=0 empty=true dashQ=0 proposed=4 |
+| 262 | PASS | mobile [B85-5] dedicated: queue remains 0 after reload |  |
+| 263 | PASS | mobile [B85-6] MUST-PASS: Carvana packet caption (with @gocarvana #carvanapartner #paidad #ad) PASSES | Skipping the dealership lot entirely. @gocarvana #carvanapartner #paidad #ad \|\| Queue dry-run (demo) |
+| 264 | PASS | mobile [B85-6] MUST-PASS: TrackBusway packet caption (ending &#x27;Plan your next layout at TrackBusway.com #ad &lt;exact UTM URL&gt;&#x27;) PASSES all rules | Overhead power without the ceiling clutter. Plan your next layout at TrackBusway.com #ad https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power \|\|  |
+| 265 | PASS | mobile [B85-6] TrackBusway packet caption WITHOUT the UTM URL -&gt; HARD BLOCK (standalone URL + exact UTM) | Caption includes TrackBusway.com outside the CTA (bare TrackBusway.com or the exact UTM URL) · Blocked \|\| Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=track |
+| 266 | PASS | mobile [B85-6] TrackBusway packet caption with wrong utm_campaign value -&gt; HARD BLOCK | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 267 | PASS | mobile [B85-6] MUST-PASS: Modo Rips packet caption (with &#x27;Modo Rips #ad&#x27; and @modorips on IG leg) PASSES | This pull had the whole chat screaming. Modo Rips #ad \| IG override: This pull had the whole chat screaming. Modo Rips #ad @modorips \|\| Queue dry-run (demo) |
+| 268 | PASS | mobile [B85-6] Modo IG leg without @modorips still blocks the IG tag rule | Tag @modorips on Instagram · Blocked |
+| 269 | PASS | mobile no horizontal overflow [dashboard end] | {&quot;sw&quot;:390,&quot;cw&quot;:390,&quot;bw&quot;:390} |
+
+## Desktop 1280x800 (269/269 passed)
+
+| # | Result | Assertion | Detail |
+|---|---|---|---|
+| 270 | PASS | desktop no horizontal overflow [dashboard] | {&quot;sw&quot;:1280,&quot;cw&quot;:1280,&quot;bw&quot;:1280} |
+| 271 | PASS | desktop nav layout | {&quot;tab&quot;:&quot;none&quot;,&quot;side&quot;:&quot;flex&quot;} |
+| 272 | PASS | desktop bottom tabs include Queue, no Approve tab | Dashboard\|Streamers\|Candidates\|Editor\|Queue |
+| 273 | PASS | desktop single demo bar (no header pill, no per-card Demo badge) |  |
+| 274 | PASS | desktop dashboard Proposed initial = 4 | 4 |
+| 275 | PASS | desktop (a) Twitch filter -&gt; click Sample streamer E opens E | Sample streamer C,Sample streamer E,Sample streamer F -&gt; Sample streamer E (st-e) |
+| 276 | PASS | desktop (a2) search &#x27;siege&#x27; -&gt; opens Sample streamer F | Sample streamer F |
+| 277 | PASS | desktop no horizontal overflow [streamers] | {&quot;sw&quot;:1280,&quot;cw&quot;:1280,&quot;bw&quot;:1280} |
+| 278 | PASS | desktop no horizontal overflow [candidates] | {&quot;sw&quot;:1280,&quot;cw&quot;:1280,&quot;bw&quot;:1280} |
+| 279 | PASS | desktop candidate cards have 3-bar sub-scores + SVG keyframe | Hook,Pacing,Chat |
+| 280 | PASS | desktop (b) Edit #903 loads #903 into Editor | id=903 cap=&#x27;he called it before it happened... watch the timing&#x27; hook=&#x27;HE ACTUALLY CALLED IT&#x27; end=43 |
+| 281 | PASS | desktop trim clamp start &lt; end-5s | start=38 dur=5.0s |
+| 282 | PASS | desktop TikTok safe-zone overlay drawn |  |
+| 283 | PASS | desktop no horizontal overflow [editor] | {&quot;sw&quot;:1280,&quot;cw&quot;:1280,&quot;bw&quot;:1280} |
+| 284 | PASS | desktop editor duration pass/fail indicator (TrackBusway 43s) | ✓ USA TrackBusway 15–45s |
+| 285 | PASS | desktop (b) Editor Approve &amp; Post opens #903 | sheet cand=903 camp=trackbusway |
+| 286 | PASS | desktop TrackBusway missing CTA/URL/#ad blocks |  |
+| 287 | PASS | desktop [F4] TrackBusway supplied-source checkbox starts UNCHECKED on sheet open | [{&quot;id&quot;:&quot;tb_src&quot;,&quot;checked&quot;:false}] |
+| 288 | PASS | desktop [B85-1] TrackBusway CTA + #ad alone does NOT pass: standalone URL rule blocked | he called it before it happened... watch the timing Plan your next layout at TrackBusway.com #ad \|\| Caption includes TrackBusway.com outside the CTA (bare TrackBusway.com or the exact UTM URL) · Blocked |
+| 289 | PASS | desktop [B85-1] TrackBusway CTA + #ad alone does NOT pass: exact UTM rule blocked | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 290 | PASS | desktop [F2] + #ad fix places #ad after the CTA | he called it before it happened... watch the timing Plan your next layout at TrackBusway.com #ad |
+| 291 | PASS | desktop [B85-1] &#x27;+ exact UTM URL&#x27; fix button offered when UTM missing | + exact UTM URL |
+| 292 | PASS | desktop [B85-2] fix buttons (Move CTA to end, + #ad, + exact UTM URL) produce packet order &#x27;... CTA #ad &lt;exact UTM URL&gt;&#x27; | he called it before it happened... watch the timing Plan your next layout at TrackBusway.com #ad https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power |
+| 293 | PASS | desktop [F4] TrackBusway caption complete but supplied-source box unchecked -&gt; still blocked | he called it before it happened... watch the timing Plan your next layout at TrackBusway.com #ad https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power \|\| Supplied |
+| 294 | PASS | desktop TrackBusway passes after packet-order CTA + #ad + exact UTM URL + attestation + checked source box | he called it before it happened... watch the timing Plan your next layout at TrackBusway.com #ad https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power |
+| 295 | PASS | desktop [F1] Carvana caption with @gocarvana #carvanapartner #paidad #ad PASSES (inverted #paidad rule fixed) | Tag @gocarvana (required) / Hashtag #carvanapartner (required) / Hashtag #paidad (required by joined brief) / Hashtag #ad (required, our own disclosure) |
+| 296 | PASS | desktop [F1] no &#x27;Remove #paidad&#x27; button anywhere | no fix buttons (nothing missing) |
+| 297 | PASS | desktop no horizontal overflow [approve sheet] | {&quot;sw&quot;:1280,&quot;cw&quot;:1280,&quot;bw&quot;:1280} |
+| 298 | PASS | desktop per-leg handle picker incl. locked off-limits (sample handles) | @sample_clipper_a,@sample_clipper_b,@sample_offlimits (locked)[disabled] |
+| 299 | PASS | desktop per-leg caption override expands |  |
+| 300 | PASS | desktop [F1] per-leg override missing #paidad blocks (was: override containing #paidad blocks) | Hashtag #paidad (required by joined brief) · Blocked |
+| 301 | PASS | desktop [F1] per-leg override with all 4 required elements passes |  |
+| 302 | PASS | desktop [F1] Carvana missing @gocarvana FAILS (hard block) + offers &#x27;+ @gocarvana&#x27; fix | caption=&#x27;he called it before it happened... watch the timing #carvanapartner #paidad #ad&#x27; fixes=@gocarvana |
+| 303 | PASS | desktop [F1] one-tap &#x27;+ @gocarvana&#x27; restores all 4 required elements | he called it before it happened... watch the timing #carvanapartner #paidad #ad @gocarvana |
+| 304 | PASS | desktop [F1] Carvana missing #carvanapartner FAILS (hard block) + offers &#x27;+ #carvanapartner&#x27; fix | caption=&#x27;he called it before it happened... watch the timing @gocarvana #paidad #ad&#x27; fixes=#carvanapartner |
+| 305 | PASS | desktop [F1] one-tap &#x27;+ #carvanapartner&#x27; restores all 4 required elements | he called it before it happened... watch the timing @gocarvana #paidad #ad #carvanapartner |
+| 306 | PASS | desktop [F1] Carvana missing #paidad FAILS (hard block) + offers &#x27;+ #paidad&#x27; fix | caption=&#x27;he called it before it happened... watch the timing @gocarvana #carvanapartner #ad&#x27; fixes=#paidad |
+| 307 | PASS | desktop [F1] one-tap &#x27;+ #paidad&#x27; restores all 4 required elements | he called it before it happened... watch the timing @gocarvana #carvanapartner #ad #paidad |
+| 308 | PASS | desktop [F1] Carvana missing #ad FAILS (hard block) + offers &#x27;+ #ad&#x27; fix | caption=&#x27;he called it before it happened... watch the timing @gocarvana #carvanapartner #paidad&#x27; fixes=#ad |
+| 309 | PASS | desktop [F1] one-tap &#x27;+ #ad&#x27; restores all 4 required elements | he called it before it happened... watch the timing @gocarvana #carvanapartner #paidad #ad |
+| 310 | PASS | desktop [F4] Carvana logo/watermark + 48h checkboxes start UNCHECKED after switching campaign | [{&quot;id&quot;:&quot;cv_logo&quot;,&quot;checked&quot;:false},{&quot;id&quot;:&quot;cv_48h&quot;,&quot;checked&quot;:false}] |
+| 311 | PASS | desktop [F4] rights picked + valid caption but brief boxes unchecked -&gt; queue blocked | Blocked until: brief hard block / unchecked brief confirmation |
+| 312 | PASS | desktop [F4] only 1 of 2 brief boxes checked -&gt; still blocked |  |
+| 313 | PASS | desktop (c) all 4 required elements + rights + both brief boxes checked -&gt; confirm enabled (was: after removing #paidad) | Queue dry-run (demo) |
+| 314 | PASS | desktop [F4] reopening the Approve sheet resets brief boxes to UNCHECKED | [{&quot;id&quot;:&quot;cv_logo&quot;,&quot;checked&quot;:false},{&quot;id&quot;:&quot;cv_48h&quot;,&quot;checked&quot;:false}] |
+| 315 | PASS | desktop [F4] rights attestation still has none preselected | 0 preselected |
+| 316 | PASS | desktop [F1] Carvana price/APR lock blocks &#x27;$19,999&#x27; | disabled=true \|\| No price / APR claims · Blocked |
+| 317 | PASS | desktop [F1] Carvana price/APR lock blocks &#x27;$299/mo&#x27; | disabled=true \|\| No price / APR claims · Blocked |
+| 318 | PASS | desktop [F1] Carvana price/APR lock blocks &#x27;0% APR&#x27; | disabled=true \|\| No price / APR claims · Blocked |
+| 319 | PASS | desktop [F1] Carvana price/APR lock blocks &#x27;5.9% APR&#x27; | disabled=true \|\| No price / APR claims · Blocked |
+| 320 | PASS | desktop [F1] Carvana price/APR lock blocks &#x27;lowest price&#x27; | disabled=true \|\| No price / APR claims · Blocked |
+| 321 | PASS | desktop [F1] Carvana price/APR lock blocks &#x27;monthly payment&#x27; | disabled=true \|\| No price / APR claims · Blocked |
+| 322 | PASS | desktop [F1] Carvana guarantee lock blocks &#x27;guaranteed approval&#x27; | disabled=true \|\| No guaranteed approval or delivery promises · Blocked |
+| 323 | PASS | desktop [F1] Carvana guarantee lock blocks &#x27;100% approved&#x27; | disabled=true \|\| No guaranteed approval or delivery promises · Blocked |
+| 324 | PASS | desktop [F1] Carvana guarantee lock blocks &#x27;everyone approved&#x27; | disabled=true \|\| No guaranteed approval or delivery promises · Blocked |
+| 325 | PASS | desktop [F1] Carvana guarantee lock blocks &#x27;guaranteed delivery&#x27; | disabled=true \|\| No guaranteed approval or delivery promises · Blocked |
+| 326 | PASS | desktop [F1] Carvana guarantee lock blocks &#x27;same-day delivery guaranteed&#x27; | disabled=true \|\| No guaranteed approval or delivery promises · Blocked |
+| 327 | PASS | desktop [F1] Carvana guarantee lock blocks &#x27;delivered tomorrow guaranteed&#x27; | disabled=true \|\| No guaranteed approval or delivery promises · Blocked |
+| 328 | PASS | desktop [F1] Carvana competitor lock blocks &#x27;carmax sucks&#x27; | disabled=true \|\| No competitor disparagement · Blocked |
+| 329 | PASS | desktop [F1] Carvana competitor lock blocks &#x27;vroom is a scam&#x27; | disabled=true \|\| No competitor disparagement · Blocked |
+| 330 | PASS | desktop [F1] Carvana competitor lock blocks &#x27;dealerships are a scam&#x27; | disabled=true \|\| No competitor disparagement · Blocked |
+| 331 | PASS | desktop [F1] Carvana competitor lock blocks &#x27;carmax is trash&#x27; | disabled=true \|\| No competitor disparagement · Blocked |
+| 332 | PASS | desktop [F1] Carvana competitor lock blocks &#x27;never buy from carmax&#x27; | disabled=true \|\| No competitor disparagement · Blocked |
+| 333 | PASS | desktop [F1] Carvana profanity lock blocks &#x27;this is fucking wild&#x27; | disabled=true \|\| No profanity · Blocked |
+| 334 | PASS | desktop [F1] Carvana profanity lock blocks &#x27;holy shit moment&#x27; | disabled=true \|\| No profanity · Blocked |
+| 335 | PASS | desktop [F1] Carvana profanity lock blocks &#x27;what a bitch&#x27; | disabled=true \|\| No profanity · Blocked |
+| 336 | PASS | desktop [F1] Carvana profanity lock blocks &#x27;you asshole&#x27; | disabled=true \|\| No profanity · Blocked |
+| 337 | PASS | desktop [F1] Carvana innocent phrase &#x27;classic car delivery, assessment done&#x27; does NOT trip profanity/competitor locks | No profanity |
+| 338 | PASS | desktop [F1] Carvana innocent phrase &#x27;Scunthorpe cocktail shift&#x27; does NOT trip profanity/competitor locks | No profanity |
+| 339 | PASS | desktop [F1] Carvana innocent phrase &#x27;a classy ride&#x27; does NOT trip profanity/competitor locks | No profanity |
+| 340 | PASS | desktop [F6] Watermark safety row labeled &#x27;Sample check (preview only)&#x27; | · / Watermark · Sample / Sample check (preview only) · not connected to a renderer, no live video scan — Carvana Radiovana logo/branding is confirmed by the brief checkbox below |
+| 341 | PASS | desktop [F6] Duplicate check is real and passes before any queue | ✓ / Duplicate check · Pass / Real check: candidate #903 not yet queued on any selected (platform, account) |
+| 342 | PASS | desktop [F6] Caption words check is real and passes on clean caption | ✓ / Caption words · Pass / Real check: no banned hype words (INSANE, CRAZY, UNBELIEVABLE, MIND BLOWN, YOU WON&#x27;T BELIEVE, CLICK NOW) in the caption draft or overrides |
+| 343 | PASS | desktop [F6] banned hype word &#x27;INSANE&#x27; triggers Caption words block | ✕ / Caption words · Blocked / Banned hype words found: INSANE (Caption draft) — remove them |
+| 344 | PASS | desktop [F6] banned hype word &#x27;CRAZY&#x27; triggers Caption words block | ✕ / Caption words · Blocked / Banned hype words found: CRAZY (Caption draft) — remove them |
+| 345 | PASS | desktop [F6] banned hype word &#x27;UNBELIEVABLE&#x27; triggers Caption words block | ✕ / Caption words · Blocked / Banned hype words found: UNBELIEVABLE (Caption draft) — remove them |
+| 346 | PASS | desktop [F6] banned hype word &#x27;MIND BLOWN&#x27; triggers Caption words block | ✕ / Caption words · Blocked / Banned hype words found: MIND BLOWN (Caption draft) — remove them |
+| 347 | PASS | desktop [F6] banned hype word &#x27;YOU WON&#x27;T BELIEVE&#x27; triggers Caption words block | ✕ / Caption words · Blocked / Banned hype words found: YOU WON&#x27;T BELIEVE (Caption draft) — remove them |
+| 348 | PASS | desktop [F6] banned hype word &#x27;CLICK NOW&#x27; triggers Caption words block | ✕ / Caption words · Blocked / Banned hype words found: CLICK NOW (Caption draft) — remove them |
+| 349 | PASS | desktop [F6] banned hype word in per-leg override triggers Caption words block | ✕ / Caption words · Blocked / Banned hype words found: CRAZY (Instagram override) — remove them |
+| 350 | PASS | desktop [F1] clean Carvana caption ready to queue after rights + boxes | Queue dry-run (demo) |
+| 351 | PASS | desktop (c) dry-run queued + 6-step timeline | Draft* → Rendering* → Queued^ → Submitted → 72h Review → Paid |
+| 352 | PASS | desktop evidence snapshot in sheet | Evidence Vault snapshot · EV-Q-1001 |
+| 353 | PASS | desktop (c) item appears in Queue &amp; Vault | 1 items |
+| 354 | PASS | desktop Queue shows sample budget placeholder + sample handles + pacing (was: real budget / real handle) | ✓ / Instagram @sample_clipper_a / 1 post · Q-1001 @ Dec 24, 6:00 PM ET / 3h spacing OK |
+| 355 | PASS | desktop Copy JSON shows valid evidence record incl. required #paidad + sample budget | tags=#carvanapartner #paidad #ad mentions=@gocarvana |
+| 356 | PASS | desktop no horizontal overflow [queue] | {&quot;sw&quot;:1280,&quot;cw&quot;:1280,&quot;bw&quot;:1280} |
+| 357 | PASS | desktop [F6] Duplicate check blocks same candidate #903 on same Instagram @sample_clipper_a leg | ✕ / Duplicate check · Blocked / Already queued on the same account: #903 on Instagram @sample_clipper_a (Q-1001) — remove the duplicate leg or pick another account |
+| 358 | PASS | desktop [F6] Duplicate check clears when a different account is picked | ✓ / Duplicate check · Pass / Real check: candidate #903 not yet queued on any selected (platform, account) |
+| 359 | PASS | desktop [F5] pacing clash (same 6 PM slot, Instagram @sample_clipper_a) hard-blocks in Approve sheet | ✕ / 3-hour pacing (pre-queue) · Blocked / Clash within 3h of Dec 24, 6:00 PM ET: Instagram @sample_clipper_a already has Q-1001 @ Dec 24, 6:00 PM ET — tap &quot;Use next legal slot (+3h)&quot; (Dec 24, 9:00 PM ET) |
+| 360 | PASS | desktop [F5] &#x27;Use next legal slot (+3h)&#x27; offered in When selector and in fix row | selector fixrow |
+| 361 | PASS | desktop no horizontal overflow [approve sheet pacing] | {&quot;sw&quot;:1280,&quot;cw&quot;:1280,&quot;bw&quot;:1280} |
+| 362 | PASS | desktop [F5] &#x27;Use next legal slot (+3h)&#x27; clears the pacing block | Selected slot: Dec 24, 9:00 PM ET · next legal slot for selected accounts: Dec 24, 9:00 PM ET |
+| 363 | PASS | desktop [F5] queued legal slot is &gt;= 3h after the latest post on selected legs | [{&quot;id&quot;:&quot;Q-1001&quot;,&quot;cand&quot;:903,&quot;slot&quot;:&quot;2026-12-24T23:00:00.576Z&quot;,&quot;mode&quot;:&quot;next&quot;},{&quot;id&quot;:&quot;Q-1002&quot;,&quot;cand&quot;:901,&quot;slot&quot;:&quot;2026-12-25T02:00:00.576Z&quot;,&quot;mode&quot;:&quot;legal&quot;}] |
+| 364 | PASS | desktop [F5] Queue pacing view shows 3h spacing OK after legal-slot queue | ✓ / Instagram @sample_clipper_a / 2 posts · Q-1001 @ Dec 24, 6:00 PM ET · Q-1002 @ Dec 24, 9:00 PM ET / 3h spacing OK |
+| 365 | PASS | desktop [F5] different (platform, account) leg has no pacing clash | ✓ / 3-hour pacing (pre-queue) · Pass / No selected (platform, account) has a queued post within 3h of Dec 24, 6:00 PM ET |
+| 366 | PASS | desktop [B85-1] TrackBusway caption ending &#x27;CTA #ad &lt;exact UTM URL&gt;&#x27; passes | Tidy track layout walkthrough Plan your next layout at TrackBusway.com #ad https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power |
+| 367 | PASS | desktop [B85-2] exact UTM URL placed before CTA (CTA + #ad at very end) still passes order + UTM rules |  |
+| 368 | PASS | desktop [B85-1] wrong/extra UTM hard-blocked: &#x27;TrackBusway.com?utm_source=tiktok&#x27; | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 369 | PASS | desktop [B85-1] wrong/extra UTM hard-blocked: &#x27;TrackBusway.com/?utm_medium=social&#x27; | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 370 | PASS | desktop [B85-1] wrong/extra UTM hard-blocked: &#x27;https://TrackBusway.com?utm_campaign=clips&#x27; | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 371 | PASS | desktop [B85-1] wrong/extra UTM hard-blocked: &#x27;TrackBusway.com?ref=x&amp;utm_source=ig&#x27; | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 372 | PASS | desktop [B85-1] wrong/extra UTM hard-blocked: &#x27;https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=wrong&#x27; | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 373 | PASS | desktop [B85-1] wrong/extra UTM hard-blocked: &#x27;https://trackbusway.com/?utm_source=wrong&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power&#x27; | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 374 | PASS | desktop [B85-1] wrong/extra UTM hard-blocked: &#x27;https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=wrong&amp;utm_campaign=trackbusway_overhead_power&#x27; | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 375 | PASS | desktop [B85-1] wrong/extra UTM hard-blocked: &#x27;https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power&amp;utm_content=x&#x27; | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 376 | PASS | desktop [B85-1] exact UTM URL plus an extra wrong UTM URL hard-blocked | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 377 | PASS | desktop [B85-1] &#x27;+ exact UTM URL&#x27; fix offered for wrong UTM |  |
+| 378 | PASS | desktop [B85-1] &#x27;+ exact UTM URL&#x27; replaces wrong UTM with exact URL and clears block | walkthrough Plan your next layout at TrackBusway.com #ad https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power |
+| 379 | PASS | desktop [B85-1] bare TrackBusway.com without exact UTM URL passes standalone rule but is hard-blocked by exact UTM rule | Caption includes TrackBusway.com outside the CTA (bare TrackBusway.com or the exact UTM URL) \|\| Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_ove |
+| 380 | PASS | desktop [F2] CTA in the middle of the caption hard-blocks | Exact CTA &quot;Plan your next layout at TrackBusway.com&quot; followed only by #ad and then the exact UTM URL (packet order) · Blocked |
+| 381 | PASS | desktop [F2] &#x27;Move CTA to end&#x27; fix button offered when CTA in middle |  |
+| 382 | PASS | desktop [B85-2] &#x27;Move CTA to end&#x27; restores packet order (CTA #ad exact UTM) and clears the block | walkthrough now live Plan your next layout at TrackBusway.com #ad https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power |
+| 383 | PASS | desktop [B85-2] trailing text/hashtag after exact UTM URL hard-blocks: &#x27;#clips&#x27; | Exact CTA &quot;Plan your next layout at TrackBusway.com&quot; followed only by #ad and then the exact UTM URL (packet order) · Blocked |
+| 384 | PASS | desktop [B85-2] trailing text/hashtag after exact UTM URL hard-blocks: &#x27;follow for more&#x27; | Exact CTA &quot;Plan your next layout at TrackBusway.com&quot; followed only by #ad and then the exact UTM URL (packet order) · Blocked |
+| 385 | PASS | desktop [B85-2] trailing text/hashtag after exact UTM URL hard-blocks: &#x27;#fyp #ad&#x27; | Exact CTA &quot;Plan your next layout at TrackBusway.com&quot; followed only by #ad and then the exact UTM URL (packet order) · Blocked |
+| 386 | PASS | desktop [B85-1] CTA alone does NOT satisfy standalone TrackBusway.com URL check | Caption includes TrackBusway.com outside the CTA (bare TrackBusway.com or the exact UTM URL) · Blocked |
+| 387 | PASS | desktop [B85-1] CTA alone also hard-blocks exact UTM rule | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 388 | PASS | desktop [F2] exact UTM URL outside the CTA satisfies standalone URL check (lowercase CTA) | Caption includes TrackBusway.com outside the CTA (bare TrackBusway.com or the exact UTM URL) |
+| 389 | PASS | desktop [F2] lowercase CTA alone still fails standalone URL check | Caption includes TrackBusway.com outside the CTA (bare TrackBusway.com or the exact UTM URL) · Blocked |
+| 390 | PASS | desktop [F2] spec mixing blocked: &#x27;T40 and T225 compared&#x27; | Never mix 40A/T40 and 225A/T225 specs · Blocked |
+| 391 | PASS | desktop [F2] spec mixing blocked: &#x27;40A and 225A compared&#x27; | Never mix 40A/T40 and 225A/T225 specs · Blocked |
+| 392 | PASS | desktop [F2] spec mixing blocked: &#x27;T40 versus 225A&#x27; | Never mix 40A/T40 and 225A/T225 specs · Blocked |
+| 393 | PASS | desktop [F2] spec mixing blocked: &#x27;40A versus T225&#x27; | Never mix 40A/T40 and 225A/T225 specs · Blocked |
+| 394 | PASS | desktop [F2] spec mixing blocked: &#x27;the 40a busway vs 225a&#x27; | Never mix 40A/T40 and 225A/T225 specs · Blocked |
+| 395 | PASS | desktop [F2] single spec &#x27;T40 overview&#x27; not blocked as mixing | Never mix 40A/T40 and 225A/T225 specs |
+| 396 | PASS | desktop [F2] single spec &#x27;40A overview&#x27; not blocked as mixing | Never mix 40A/T40 and 225A/T225 specs |
+| 397 | PASS | desktop [F2] single spec &#x27;T225 overview&#x27; not blocked as mixing | Never mix 40A/T40 and 225A/T225 specs |
+| 398 | PASS | desktop [F2] single spec &#x27;225A overview&#x27; not blocked as mixing | Never mix 40A/T40 and 225A/T225 specs |
+| 399 | PASS | desktop [F2] single spec &#x27;40 seconds of T40&#x27; not blocked as mixing | Never mix 40A/T40 and 225A/T225 specs |
+| 400 | PASS | desktop [F4] Modo supplied-source checkbox starts UNCHECKED after switching campaign | [{&quot;id&quot;:&quot;mo_src&quot;,&quot;checked&quot;:false}] |
+| 401 | PASS | desktop [F4] Modo clean caption + rights but source box unchecked -&gt; blocked |  |
+| 402 | PASS | desktop (e) Modo clean caption queueable | Queue dry-run (demo) |
+| 403 | PASS | desktop (e) Modo hard-blocks promise &#x27;guaranteed win&#x27; | No win / free-money promises · Blocked |
+| 404 | PASS | desktop (e) Modo hard-blocks promise &#x27;free money&#x27; | No win / free-money promises · Blocked |
+| 405 | PASS | desktop (e) Modo hard-blocks promise &#x27;win cash&#x27; | No win / free-money promises · Blocked |
+| 406 | PASS | desktop (e) Modo hard-blocks promise &#x27;win big&#x27; | No win / free-money promises · Blocked |
+| 407 | PASS | desktop (e) Modo hard-blocks promise &#x27;easy money&#x27; | No win / free-money promises · Blocked |
+| 408 | PASS | desktop [F3] Modo hard-blocks promise escape &#x27;you will win&#x27; | No win / free-money promises · Blocked |
+| 409 | PASS | desktop [F3] Modo hard-blocks promise escape &#x27;win guaranteed&#x27; | No win / free-money promises · Blocked |
+| 410 | PASS | desktop [F3] Modo hard-blocks promise escape &#x27;free cash&#x27; | No win / free-money promises · Blocked |
+| 411 | PASS | desktop [F3] Modo hard-blocks promise escape &#x27;earn $500&#x27; | No win / free-money promises · Blocked |
+| 412 | PASS | desktop [F3] Modo hard-blocks promise escape &#x27;make $200&#x27; | No win / free-money promises · Blocked |
+| 413 | PASS | desktop (e) Modo hard-blocks affiliation &#x27;official pokemon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 414 | PASS | desktop (e) Modo hard-blocks affiliation &#x27;pokemon partner&#x27; | No Pokémon-affiliation claims · Blocked |
+| 415 | PASS | desktop (e) Modo hard-blocks affiliation &#x27;works with pokemon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 416 | PASS | desktop (e) Modo hard-blocks affiliation &#x27;affiliated with pokemon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 417 | PASS | desktop (e) Modo hard-blocks affiliation &#x27;sponsored by pokemon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 418 | PASS | desktop (e) Modo hard-blocks affiliation &#x27;Official Pokémon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 419 | PASS | desktop [F3] Modo hard-blocks affiliation escape &#x27;pokemon approved&#x27; | No Pokémon-affiliation claims · Blocked |
+| 420 | PASS | desktop [F3] Modo hard-blocks affiliation escape &#x27;Pokémon approved&#x27; | No Pokémon-affiliation claims · Blocked |
+| 421 | PASS | desktop [F3] Modo hard-blocks affiliation escape &#x27;partnered with pokemon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 422 | PASS | desktop [F3] Modo hard-blocks affiliation escape &#x27;partnership with pokemon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 423 | PASS | desktop [F3] Modo hard-blocks affiliation escape &#x27;in partnership with Pokémon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 424 | PASS | desktop [F3] Modo hard-blocks affiliation escape &#x27;collab with pokemon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 425 | PASS | desktop [F3] Modo hard-blocks affiliation escape &#x27;collab with Pokémon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 426 | PASS | desktop (e) Modo hard-blocks CTA &#x27;buy&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 427 | PASS | desktop (e) Modo hard-blocks CTA &#x27;purchase&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 428 | PASS | desktop (e) Modo hard-blocks CTA &#x27;shop now&#x27; (was bare &#x27;shop&#x27;; narrowed per B-/80) | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 429 | PASS | desktop (e) Modo hard-blocks CTA &#x27;order now&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 430 | PASS | desktop (e) Modo hard-blocks CTA &#x27;sign up&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 431 | PASS | desktop (e) Modo hard-blocks CTA &#x27;deposit&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 432 | PASS | desktop (e) Modo hard-blocks CTA &#x27;use code&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 433 | PASS | desktop (e) Modo hard-blocks CTA &#x27;promo code&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 434 | PASS | desktop [F3] Modo hard-blocks CTA escape &#x27;buy now&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 435 | PASS | desktop [F3] Modo hard-blocks CTA escape &#x27;link in bio&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 436 | PASS | desktop [F3] Modo hard-blocks CTA escape &#x27;download&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 437 | PASS | desktop [F3] Modo hard-blocks CTA escape &#x27;claim bonus&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 438 | PASS | desktop [F3] Modo hard-blocks CTA escape &#x27;redeem code&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 439 | PASS | desktop [F3] Modo hard-blocks CTA escape &#x27;add funds&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 440 | PASS | desktop [F3] Modo hard-blocks CTA escape &#x27;shop here&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 441 | PASS | desktop [F3] Modo hard-blocks CTA escape &#x27;shop at&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 442 | PASS | desktop [F3] Modo hard-blocks CTA escape &#x27;shop modo&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 443 | PASS | desktop [F3] Modo hard-blocks CTA escape &#x27;shop the&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 444 | PASS | desktop [F3] Modo hard-blocks CTA escape &#x27;go shop&#x27; | No purchase / deposit / promo CTA · Blocked / Purchase/deposit/promo CTA wording found — hard block. |
+| 445 | PASS | desktop [F3] Modo non-CTA &#x27;the shop scene&#x27; does NOT false-positive | No purchase / deposit / promo CTA |
+| 446 | PASS | desktop [F3] Modo non-CTA &#x27;in the shop&#x27; does NOT false-positive | No purchase / deposit / promo CTA |
+| 447 | PASS | desktop [F3] Modo non-CTA &#x27;at the shop&#x27; does NOT false-positive | No purchase / deposit / promo CTA |
+| 448 | PASS | desktop [F3] Modo non-CTA &#x27;coffee shop&#x27; does NOT false-positive | No purchase / deposit / promo CTA |
+| 449 | PASS | desktop [F3] Modo non-CTA &#x27;barber shop&#x27; does NOT false-positive | No purchase / deposit / promo CTA |
+| 450 | PASS | desktop [F3] Modo non-CTA &#x27;shop&#x27; does NOT false-positive | No purchase / deposit / promo CTA |
+| 451 | PASS | desktop (e) Modo bare &#x27;win&#x27; warn-only (not blocked) | Bare &quot;win&quot; / &quot;jackpot&quot; wording (warning only) · Flag / Bare win/jackpot wording found — warning only, review before posting; not a hard block. (TikTok) / Pokémon names (warning only) |
+| 452 | PASS | desktop (e) Modo bare &#x27;jackpot&#x27; warn-only (not blocked) | Bare &quot;win&quot; / &quot;jackpot&quot; wording (warning only) · Flag / Bare win/jackpot wording found — warning only, review before posting; not a hard block. (TikTok) / Pokémon names (warning only) |
+| 453 | PASS | desktop (e) Modo Pokémon name &#x27;pokemon&#x27; warn-only (not blocked) | Pokémon names (warning only) · Flag |
+| 454 | PASS | desktop (e) Modo Pokémon name &#x27;pokémon&#x27; warn-only (not blocked) | Pokémon names (warning only) · Flag |
+| 455 | PASS | desktop (e) Modo Pokémon name &#x27;pikachu&#x27; warn-only (not blocked) | Pokémon names (warning only) · Flag |
+| 456 | PASS | desktop (e) Modo Pokémon name &#x27;charizard&#x27; warn-only (not blocked) | Pokémon names (warning only) · Flag |
+| 457 | PASS | desktop (e) Modo pikachu + bare win together still warn-only | Queue dry-run (demo) |
+| 458 | PASS | desktop [F3] Modo 2nd test clip queueable (1 of 2 used) | 1 of 2 test clips queued in this preview |
+| 459 | PASS | desktop [F3] demo queue survives page.reload() (localStorage) | 4 items after reload |
+| 460 | PASS | desktop [F3] Modo 1–2 clip cap persists across page.reload(): 3rd Modo clip blocked | 2 of 2 test clips queued in this preview — cap reached, further Modo clips blocked until first payout lands |
+| 461 | PASS | desktop [F3] &#x27;Reset demo state&#x27; button present in Queue &amp; Vault |  |
+| 462 | PASS | desktop no horizontal overflow [queue with reset] | {&quot;sw&quot;:1280,&quot;cw&quot;:1280,&quot;bw&quot;:1280} |
+| 463 | PASS | desktop [F3] Reset demo state clears persisted queue | stored=null items=0 |
+| 464 | PASS | desktop [B85-5] Reset clears in-memory QUEUE immediately (no reload): count 0, empty state visible, Dashboard Queued = 0 | items=0 emptyVisible=true dashQueued=0 QUEUE.length=0 |
+| 465 | PASS | desktop [B85-5] Reset clears in-memory Modo cap count immediately | modoCount=0 |
+| 466 | PASS | desktop [B85-5] queue remains 0 after reload following Reset | items=0 |
+| 467 | PASS | desktop [F3] after reset, Modo cap back to 0 of 2 and queueable | 0 of 2 test clips queued in this preview |
+| 468 | PASS | desktop [F6] zero occurrences of &#x27;@visionariezzz&#x27; in HTML | 0 found |
+| 469 | PASS | desktop [F6] zero occurrences of &#x27;visionariezzz&#x27; in HTML | 0 found |
+| 470 | PASS | desktop [F6] zero occurrences of &#x27;$13,650&#x27; in HTML | 0 found |
+| 471 | PASS | desktop [F6] zero occurrences of &#x27;13,650&#x27; in HTML | 0 found |
+| 472 | PASS | desktop [F6] zero occurrences of &#x27;$15,000&#x27; in HTML | 0 found |
+| 473 | PASS | desktop [F6] zero occurrences of &#x27;1,083.9&#x27; in HTML | 0 found |
+| 474 | PASS | desktop [F6] zero occurrences of &#x27;53 of 104&#x27; in HTML | 0 found |
+| 475 | PASS | desktop [F6] zero occurrences of &#x27;clips never expire&#x27; in HTML | 0 found |
+| 476 | PASS | desktop [F6] zero occurrences of &#x27;$3.00/1K&#x27; in HTML | 0 found |
+| 477 | PASS | desktop [F6] zero occurrences of &#x27;3.00/1K&#x27; in HTML | 0 found |
+| 478 | PASS | desktop [F6] zero occurrences of &#x27;$2,132&#x27; in HTML | 0 found |
+| 479 | PASS | desktop [F6] zero occurrences of &#x27;120,000&#x27; in HTML | 0 found |
+| 480 | PASS | desktop [F6] zero occurrences of &#x27;$1,000&#x27; in HTML | 0 found |
+| 481 | PASS | desktop [F6] zero occurrences of &#x27;11:27&#x27; in HTML | 0 found |
+| 482 | PASS | desktop [F6] zero occurrences of &#x27;clipdemo_main&#x27; in HTML | 0 found |
+| 483 | PASS | desktop [F6] zero occurrences of &#x27;personal_offlimits&#x27; in HTML | 0 found |
+| 484 | PASS | desktop [F6] zero occurrences of &#x27;Remove #paidad&#x27; in HTML | 0 found |
+| 485 | PASS | desktop [F6] Live latency shows 285.7s vs 600s target · Met | Live latency / Median 285.7s vs 600s target — met, per Cassiopeia&#x27;s measured proof from the private studio. |
+| 486 | PASS | desktop [F6] Preview coverage matches sample dataset (5 of 5 sample candidates) | Preview coverage / 5 of 5 sample candidates have instant preview cards — sample pool in this preview only, not the private studio&#x27;s full pool. |
+| 487 | PASS | desktop [F6] rendered Dashboard text has no real handles/budgets/stale metrics |  |
+| 488 | PASS | desktop [F6] Editor brief card shows sample rate/budget only | Carvana Radiovana / Sample rate / Budget Sample budget pool (placeholder) |
+| 489 | PASS | desktop [F6] Editor watermark row labeled &#x27;Sample check (preview only)&#x27;, no &#x27;clips never expire&#x27; |  |
+| 490 | PASS | desktop no horizontal overflow [editor carvana] | {&quot;sw&quot;:1280,&quot;cw&quot;:1280,&quot;bw&quot;:1280} |
+| 491 | PASS | desktop noindex, nofollow robots meta in head | noindex, nofollow |
+| 492 | PASS | desktop (d) after Reset demo state, Dashboard Proposed back to 4 | proposed=4 |
+| 493 | PASS | desktop [F5] fresh queue: no pacing clash for first post |  |
+| 494 | PASS | desktop (d) Dashboard Proposed decremented 4 -&gt; 3, Queued = 1 | proposed=3 queued=1 |
+| 495 | PASS | desktop [F3] queued count + candidate decision persist across reload | queued=1 proposed=3 |
+| 496 | PASS | desktop stat tile shortcut opens Candidates |  |
+| 497 | PASS | desktop reject also updates Proposed (3 -&gt; 2) | 2 |
+| 498 | PASS | desktop [B85-3] Modo hard-blocks income promise &#x27;make money fast&#x27; | No win / free-money promises · Blocked |
+| 499 | PASS | desktop [B85-3] Modo hard-blocks income promise &#x27;make easy money&#x27; | No win / free-money promises · Blocked |
+| 500 | PASS | desktop [B85-3] Modo hard-blocks income promise &#x27;make money quick&#x27; | No win / free-money promises · Blocked |
+| 501 | PASS | desktop [B85-3] Modo hard-blocks income promise &#x27;make money quickly&#x27; | No win / free-money promises · Blocked |
+| 502 | PASS | desktop [B85-3] Modo hard-blocks income promise &#x27;make fast money&#x27; | No win / free-money promises · Blocked |
+| 503 | PASS | desktop [B85-3] Modo hard-blocks income promise &#x27;make money easily&#x27; | No win / free-money promises · Blocked |
+| 504 | PASS | desktop [B85-3] Modo hard-blocks collab/partnership claim &#x27;Pokémon x Modo official collab&#x27; | No Pokémon-affiliation claims · Blocked |
+| 505 | PASS | desktop [B85-3] Modo hard-blocks collab/partnership claim &#x27;Pokemon x Modo official collab&#x27; | No Pokémon-affiliation claims · Blocked |
+| 506 | PASS | desktop [B85-3] Modo hard-blocks collab/partnership claim &#x27;Pokémon x Modo collab&#x27; | No Pokémon-affiliation claims · Blocked |
+| 507 | PASS | desktop [B85-3] Modo hard-blocks collab/partnership claim &#x27;Modo x Pokémon partnership&#x27; | No Pokémon-affiliation claims · Blocked |
+| 508 | PASS | desktop [B85-3] Modo hard-blocks collab/partnership claim &#x27;Pokemon x Modo partnership&#x27; | No Pokémon-affiliation claims · Blocked |
+| 509 | PASS | desktop [B85-3] Modo hard-blocks collab/partnership claim &#x27;Pokémon official collab&#x27; | No Pokémon-affiliation claims · Blocked |
+| 510 | PASS | desktop [B85-3] Modo hard-blocks collab/partnership claim &#x27;official collab with Pokemon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 511 | PASS | desktop [B85-3] Modo hard-blocks collab/partnership claim &#x27;Modo partnership with Pokémon&#x27; | No Pokémon-affiliation claims · Blocked |
+| 512 | PASS | desktop [B85-3] Modo bare &#x27;pokemon&#x27; still warn-only | Pokémon names (warning only) · Flag |
+| 513 | PASS | desktop [B85-3] Modo bare &#x27;pokémon&#x27; still warn-only | Pokémon names (warning only) · Flag |
+| 514 | PASS | desktop [B85-3] Modo bare &#x27;pikachu&#x27; still warn-only | Pokémon names (warning only) · Flag |
+| 515 | PASS | desktop [B85-3] Modo bare &#x27;charizard&#x27; still warn-only | Pokémon names (warning only) · Flag |
+| 516 | PASS | desktop [B85-3] Modo bare &#x27;win&#x27; still warn-only | No win / free-money promises / Bare &quot;win&quot; / &quot;jackpot&quot; wording (warning only) · Flag / Bare win/jackpot wording found — warning only, review before posting; not a hard block. (Instagram) |
+| 517 | PASS | desktop [B85-3] Modo bare &#x27;jackpot&#x27; still warn-only | No win / free-money promises / Bare &quot;win&quot; / &quot;jackpot&quot; wording (warning only) · Flag / Bare win/jackpot wording found — warning only, review before posting; not a hard block. (Instagram) |
+| 518 | PASS | desktop [B85-3] Modo &#x27;the shop scene&#x27; still passes | No purchase / deposit / promo CTA |
+| 519 | PASS | desktop [B85-3] Modo &#x27;coffee shop&#x27; still passes | No purchase / deposit / promo CTA |
+| 520 | PASS | desktop [B85-3] Modo &#x27;barber shop&#x27; still passes | No purchase / deposit / promo CTA |
+| 521 | PASS | desktop [B85-4] Carvana: fix button for #paidad is labeled for the Instagram override | + #paidad (Instagram override) |
+| 522 | PASS | desktop [B85-4] Carvana: leg-override fix adds #paidad to the Instagram override only | IG version @gocarvana #carvanapartner #ad #paidad |
+| 523 | PASS | desktop [B85-4] Carvana: main caption still contains #paidad exactly once (count === 1, not duplicated) | count=1 main=&#x27;Clean pull. @gocarvana #carvanapartner #paidad #ad&#x27; |
+| 524 | PASS | desktop [B85-4] Carvana: after leg fix, #paidad requirement passes | Hashtag #paidad (required by joined brief) |
+| 525 | PASS | desktop [B85-4] Carvana: main-caption fix adds #ad to main only; valid IG override unchanged (one #ad) | main=&#x27;Clean pull. @gocarvana #carvanapartner #paidad #ad&#x27; ig=&#x27;IG version @gocarvana #carvanapartner #paidad #ad&#x27; |
+| 526 | PASS | desktop [B85-4] Carvana: TikTok-override fix adds @gocarvana to TikTok override only (main + IG override untouched) | fixes=+ @gocarvana (TikTok override) tt=&#x27;TT missing tag #carvanapartner #paidad #ad @gocarvana&#x27; main=&#x27;Clean pull. @gocarvana #carvanapartner #paidad #ad&#x27; ig=&#x27;IG ok @gocarvana #carvanapartner #paidad #ad&#x27; |
+| 527 | PASS | desktop [B85-4] TrackBusway: &#x27;+ exact UTM URL&#x27; fix labeled for the Instagram override | + exact UTM URL (Instagram override) |
+| 528 | PASS | desktop [B85-4] TrackBusway: leg fix puts exact UTM URL in IG override in packet order; main unchanged with exact UTM once | ig=&#x27;IG cut. Plan your next layout at TrackBusway.com #ad https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power&#x27; main=&#x27;Overhead power without the ceiling clutter. Pl |
+| 529 | PASS | desktop [B85-4] Modo: leg fix adds @modorips to IG override only; main keeps @modorips exactly once | fixes=+ @modorips (Instagram override) ig=&#x27;IG cut. Modo Rips #ad @modorips&#x27; main=&#x27;This pull had the whole chat screaming. Modo Rips #ad @modorips&#x27; |
+| 530 | PASS | desktop [B85-5] dedicated: queue a clip (1), click Reset -&gt; immediately 0 items, empty state visible, Dashboard Queued 0 / Proposed 4 (before any reload) | before=1 after=0 empty=true dashQ=0 proposed=4 |
+| 531 | PASS | desktop [B85-5] dedicated: queue remains 0 after reload |  |
+| 532 | PASS | desktop [B85-6] MUST-PASS: Carvana packet caption (with @gocarvana #carvanapartner #paidad #ad) PASSES | Skipping the dealership lot entirely. @gocarvana #carvanapartner #paidad #ad \|\| Queue dry-run (demo) |
+| 533 | PASS | desktop [B85-6] MUST-PASS: TrackBusway packet caption (ending &#x27;Plan your next layout at TrackBusway.com #ad &lt;exact UTM URL&gt;&#x27;) PASSES all rules | Overhead power without the ceiling clutter. Plan your next layout at TrackBusway.com #ad https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power \|\|  |
+| 534 | PASS | desktop [B85-6] TrackBusway packet caption WITHOUT the UTM URL -&gt; HARD BLOCK (standalone URL + exact UTM) | Caption includes TrackBusway.com outside the CTA (bare TrackBusway.com or the exact UTM URL) · Blocked \|\| Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=track |
+| 535 | PASS | desktop [B85-6] TrackBusway packet caption with wrong utm_campaign value -&gt; HARD BLOCK | Exact UTM URL required: https://trackbusway.com/?utm_source=contentrewards&amp;utm_medium=creator&amp;utm_campaign=trackbusway_overhead_power · Blocked |
+| 536 | PASS | desktop [B85-6] MUST-PASS: Modo Rips packet caption (with &#x27;Modo Rips #ad&#x27; and @modorips on IG leg) PASSES | This pull had the whole chat screaming. Modo Rips #ad \| IG override: This pull had the whole chat screaming. Modo Rips #ad @modorips \|\| Queue dry-run (demo) |
+| 537 | PASS | desktop [B85-6] Modo IG leg without @modorips still blocks the IG tag rule | Tag @modorips on Instagram · Blocked |
+| 538 | PASS | desktop no horizontal overflow [dashboard end] | {&quot;sw&quot;:1280,&quot;cw&quot;:1280,&quot;bw&quot;:1280} |
+
+## Static file checks (3/3 passed)
+
+| # | Result | Assertion | Detail |
+|---|---|---|---|
+| 539 | PASS | static single self-contained file: no external src/href/url()/fetch/import |  |
+| 540 | PASS | static no secrets (no api key / token / password literals) |  |
+| 541 | PASS | static zero external requests during all runs |  |
+
+</pre>
+</main>
+</body>
+</html>

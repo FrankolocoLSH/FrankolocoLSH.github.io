@@ -403,6 +403,12 @@ const isoET=d=>{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_Y
 /* ---------- Campaign briefs (joined-brief caption rules as reviewed by Cassiopeia, Dec 24 2026; rates/budgets are SAMPLE placeholders in this public preview) ---------- */
 const PK="pok[eé]mon";
 const TB_CTA="Plan your next layout at TrackBusway.com";
+const TB_UTM="https://trackbusway.com/?utm_source=contentrewards&utm_medium=creator&utm_campaign=trackbusway_overhead_power";
+const TB_UTM_EXACT_RE=/https:\/\/trackbusway\.com\/\?utm_source=contentrewards&utm_medium=creator&utm_campaign=trackbusway_overhead_power(?![^\s.,!?])/i;
+const TB_ANY_UTM_URL_RE=/(?:https?:\/\/)?(?:www\.)?trackbusway\.com\/?\?[^\s]*utm_[^\s]*/ig;
+const TB_ORDER_RE=/plan your next layout at trackbusway\.com[\s.!?]*(?:#ad\b[\s.!?]*)?(?:https:\/\/trackbusway\.com\/\?utm_source=contentrewards&utm_medium=creator&utm_campaign=trackbusway_overhead_power[\s.!?]*)?$/i;
+function tbHasExactUtm(t){return TB_UTM_EXACT_RE.test(t)}
+function tbWrongUtm(t){const all=t.match(TB_ANY_UTM_URL_RE)||[];return all.some(u=>!TB_UTM_EXACT_RE.test(u))}
 const TB_CTA_RE=/plan your next layout at trackbusway\.com/ig;
 const PROFANITY=/\b(?:f+u+c+k+(?:ing|er|ers|ed|s)?|shit(?:ty|s|ting)?|bullshit|bitch(?:es|y)?|assholes?|bastards?|cunts?|motherfuck\w*|dickheads?|jackass(?:es)?|douche(?:bag)?s?|pricks?|slut(?:s|ty)?|whores?|piss(?:ed|ing)?|damn(?:ed)?|goddamn|wtf|stfu)\b/i;
 const CAMPAIGNS={
@@ -427,10 +433,10 @@ carvana:{id:"carvana",name:"Carvana Radiovana",rate:"Sample rate",budget:{left:n
 trackbusway:{id:"trackbusway",name:"USA TrackBusway",rate:"Sample rate",budget:{left:null,total:null,label:"Sample budget pool (placeholder)"},version:"Sample brief v1",
  minMax:"Sample min / max",platforms:"TT / IG / YT / FB",
  rules:[
- {id:"tb_url",kind:"block",label:"Caption includes TrackBusway.com outside the CTA",test:t=>/trackbusway\.com/i.test(t.replace(TB_CTA_RE," ")),fix:"TrackBusway.com",fixNote:"The URL inside the CTA does not count — add a separate TrackBusway.com mention."},
- {id:"tb_utm",kind:"block",label:"No UTM parameters on TrackBusway.com",test:t=>!/trackbusway\.com\/?\?[^\s]*utm_/i.test(t)&&!/trackbusway\.com\/?[^\s]*[?&]utm_(?:source|medium|campaign|content|term)/i.test(t),fail:"UTM parameters on TrackBusway.com — hard block. Use the bare TrackBusway.com.",strip:"utm"},
+ {id:"tb_url",kind:"block",label:"Caption includes TrackBusway.com outside the CTA (bare TrackBusway.com or the exact UTM URL)",test:t=>/trackbusway\.com/i.test(t.replace(/plan your next layout at trackbusway\.com/ig," ")),fix:TB_UTM,fixLabel:"+ exact UTM URL",fixKind:"tb-utm",fixNote:"The URL inside the CTA does not count — the exact UTM URL satisfies this."},
+ {id:"tb_utm",kind:"block",label:"Exact UTM URL required: "+TB_UTM,test:t=>tbHasExactUtm(t)&&!tbWrongUtm(t),fail:"Exact UTM URL missing or wrong UTM value — hard block. Use exactly "+TB_UTM,fix:TB_UTM,fixLabel:"+ exact UTM URL",fixKind:"tb-utm"},
  {id:"tb_ad",kind:"block",label:"Hashtag #ad",test:t=>/(^|[^\w#])#ad(?![\w])/i.test(t),fix:"#ad"},
- {id:"tb_cta",kind:"block",label:'Exact CTA "'+TB_CTA+'" at the END of the caption',test:t=>/plan your next layout at trackbusway\.com[\s.!?]*(?:#ad\b[\s.!?]*)*$/i.test(t.trim()),fixKind:"cta-end",fix:TB_CTA,present:t=>/plan your next layout at trackbusway\.com/i.test(t)},
+ {id:"tb_cta",kind:"block",label:'Exact CTA "'+TB_CTA+'" followed only by #ad and then the exact UTM URL (packet order)',test:t=>/plan your next layout at trackbusway\.com/i.test(t)&&TB_ORDER_RE.test(t.trim()),fixKind:"cta-end",fix:TB_CTA,present:t=>/plan your next layout at trackbusway\.com/i.test(t)},
  {id:"tb_dur",kind:"block",label:"Duration 15–45s",dur:[15,45]},
  {id:"tb_mix",kind:"block",label:"Never mix 40A/T40 and 225A/T225 specs",test:t=>!(/\b(?:T40|40A)\b/i.test(t)&&/\b(?:T225|225A)\b/i.test(t)),fail:"Both 40A-family and 225A-family specs mentioned — hard block."},
  {id:"tb_src",kind:"attest",label:"Supplied source only · logo + branding",ack:"Uses the supplied source with logo + branding"}]},
@@ -440,8 +446,8 @@ modo:{id:"modo",name:"Modo Rips",rate:"Sample rate",budget:{left:null,total:null
  {id:"mo_name",kind:"block",label:'Caption includes "Modo Rips"',test:t=>/modo rips/i.test(t),fix:"Modo Rips"},
  {id:"mo_ad",kind:"block",label:"Own #ad",test:t=>/(^|[^\w#])#ad(?![\w])/i.test(t),fix:"#ad"},
  {id:"mo_ig",kind:"block",label:"Tag @modorips on Instagram",igOnly:true,test:t=>/@modorips\b/i.test(t),fix:"@modorips"},
- {id:"mo_win",kind:"block",label:"No win / free-money promises",test:t=>!/\b(you\s+will\s+win|you'?ll\s+win|win\s+guaranteed|guaranteed\s+win|free\s+money|free\s+cash|win\s+cash|win\s+big|easy\s+money|guaranteed\s+(?:money|cash|payout))\b/i.test(t)&&!/\b(?:earn|make|get|win)\s*\$\s*\d/i.test(t),fail:"Win/free-money promise found — hard block."},
- {id:"mo_poke",kind:"block",label:"No Pokémon-affiliation claims",test:t=>!new RegExp("\\b(official\\s+"+PK+"|"+PK+"\\s+(?:partner|approved|official)|works\\s+with\\s+"+PK+"|affiliated\\s+with\\s+"+PK+"|sponsored\\s+by\\s+"+PK+"|partnered\\s+with\\s+"+PK+"|(?:in\\s+)?partnership\\s+with\\s+"+PK+"|collab(?:oration)?\\s+with\\s+"+PK+"|"+PK+"\\s+collab)","i").test(t),fail:"Pokémon-affiliation claim found — hard block."},
+ {id:"mo_win",kind:"block",label:"No win / free-money promises",test:t=>!/\b(you\s+will\s+win|you'?ll\s+win|win\s+guaranteed|guaranteed\s+win|free\s+money|free\s+cash|win\s+cash|win\s+big|easy\s+money|guaranteed\s+(?:money|cash|payout)|make\s+money\s+(?:fast|easy|easily|quick|quickly|guaranteed)|make\s+(?:fast|easy|quick|guaranteed)\s+money|(?:fast|quick|guaranteed)\s+money|money\s+(?:fast|quick(?:ly)?))\b/i.test(t)&&!/\b(?:earn|make|get|win)\s*\$\s*\d/i.test(t),fail:"Win/free-money promise found — hard block."},
+ {id:"mo_poke",kind:"block",label:"No Pokémon-affiliation claims",test:t=>!(new RegExp("\\b(official\\s+"+PK+"|"+PK+"\\s+(?:partner|approved|official)|works\\s+with\\s+"+PK+"|affiliated\\s+with\\s+"+PK+"|sponsored\\s+by\\s+"+PK+"|partnered\\s+with\\s+"+PK+"|(?:in\\s+)?partnership\\s+with\\s+"+PK+"|collab(?:oration)?\\s+with\\s+"+PK+"|"+PK+"\\s+collab)","i").test(t)||new RegExp(PK+"[^.!?\\n]{0,40}\\b(?:collab\\w*|partner(?:ship|ed|s)?|affiliat\\w*|sponsor\\w*)\\b|\\b(?:collab\\w*|partner(?:ship|ed|s)?|affiliat\\w*|sponsor\\w*)\\b[^.!?\\n]{0,40}"+PK,"i").test(t)),fail:"Pokémon-affiliation claim found — hard block."},
  {id:"mo_buy",kind:"block",label:"No purchase / deposit / promo CTA",test:t=>!/\b(buy\s+now|buy|purchase|order\s+now|sign\s*up|deposit|use\s+code|promo\s+code|link\s+in\s+(?:my\s+|our\s+)?bio|download|claim\s+(?:your\s+|the\s+)?bonus|redeem\s+(?:your\s+|the\s+)?code|add\s+funds|shop\s+now|shop\s+here|shop\s+at|shop\s+modo|shop\s+the|go\s+shop)\b/i.test(t),fail:"Purchase/deposit/promo CTA wording found — hard block."},
  {id:"mo_prof",kind:"block",label:"No profanity",test:t=>!PROFANITY.test(t),fail:"Profanity found — hard block."},
  {id:"mo_win_warn",kind:"warn",label:'Bare "win" / "jackpot" wording (warning only)',test:t=>/\b(win|jackpot)\b/i.test(t),fail:"Bare win/jackpot wording found — warning only, review before posting; not a hard block."},
@@ -460,7 +466,7 @@ const CANDS=[
 {id:904,score:68.3,dur:29,platform:"YouTube",headline:"“That song choice though”",quote:"That song choice though. Perfect timing.",expl:"Solid moment. Music underneath could trip a copyright check.",status:"proposed",caption:"the song choice made the whole moment",hook:"THAT SONG CHOICE THOUGH",burn:"that song choice though",sub:{hook:71,pacing:74,chat:58},art:3,campaign:"organic"},
 {id:905,score:62.0,dur:31,platform:"Twitch",headline:"“Chat, clip that”",quote:"Chat, clip that. Somebody clip that right now.",expl:"Streamer asked for the clip — free engagement, mid hook.",status:"accepted",caption:"he asked chat to clip it so we did",hook:"CHAT, CLIP THAT",burn:"chat, clip that",sub:{hook:55,pacing:64,chat:79},art:4,campaign:"organic"}
 ];
-CANDS.forEach(c=>{c.start=0;c.end=c.dur;c.src=Math.max(60,c.dur+10)});
+CANDS.forEach(c=>{c.start=0;c.end=c.dur;c.src=Math.max(60,c.dur+10)});const INITIAL_STATUS=Object.fromEntries(CANDS.map(c=>[c.id,c.status]));
 const candById=id=>CANDS.find(c=>c.id===Number(id));
 const QUEUE=[]; /* dry-run queue items, persisted in localStorage (demo state only) */
 const STORE_KEY="clipping-studio-v2-demo-state";
@@ -469,7 +475,15 @@ function loadState(){try{const raw=localStorage.getItem(STORE_KEY);if(!raw)retur
  (d.queue||[]).forEach(q=>{if(!q||!q.evidence||!q.evidence.campaign)return;QUEUE.push({...q,created:new Date(q.created),slotTime:new Date(q.slotTime),submitted:q.submitted?new Date(q.submitted):null})});
  if(d.status)CANDS.forEach(c=>{if(["proposed","accepted","rejected"].includes(d.status[c.id]))c.status=d.status[c.id]});
 }catch(e){}}
-function resetDemoState(){try{localStorage.removeItem(STORE_KEY)}catch(e){} location.hash="#queue"; location.reload()}
+function resetDemoState(){
+ try{localStorage.removeItem(STORE_KEY)}catch(e){}
+ QUEUE.length=0;
+ CANDS.forEach(c=>{c.status=INITIAL_STATUS[c.id]});
+ queuedItem=null;slot="next";queueFilter="all";
+ $("#sheet-msg").textContent="";$("#sheet-evidence").innerHTML="";
+ renderQueue();renderCands();renderDashboard();renderNav();renderEditorBrief();
+ toast("Demo state reset — queue cleared, nothing posted");
+}
 loadState();
 
 /* keyframe art: inline SVG, 9:16, distinct per candidate */
@@ -627,7 +641,7 @@ for(const r of C.rules){
  const targets=r.igOnly?captions.filter(c=>c.leg==="Instagram"):captions;
  const bad=targets.filter(c=>!r.test(c.text));
  const ok=bad.length===0;
- checks.push({st:ok?"pass":"block",label:r.label,note:ok?"Found in "+(r.igOnly?"the Instagram caption":"every caption"):(r.fail||"Missing in ")+(!ok&&!r.fail?bad.map(c=>c.leg).join(", "):"")+(r.fixNote&&!ok?" "+r.fixNote:""),fix:ok?null:r.fix||null,strip:ok?null:r.strip||null,rule:r.id,fixKind:r.fixKind||null,fixNote:ok?null:r.fixNote||null});
+ checks.push({st:ok?"pass":"block",label:r.label,note:ok?"Found in "+(r.igOnly?"the Instagram caption":"every caption"):(r.fail||"Missing in ")+(!ok&&!r.fail?bad.map(c=>c.leg).join(", "):"")+(r.fixNote&&!ok?" "+r.fixNote:""),fix:ok?null:r.fix||null,strip:ok?null:r.strip||null,rule:r.id,fixKind:r.fixKind||null,fixLabel:r.fixLabel||null,bad:ok?[]:bad.map(c=>({leg:c.leg,src:c.src||"main",idx:c.idx})),fixNote:ok?null:r.fixNote||null});
 }
 return{checks,blocked:checks.some(c=>c.st==="block")}
 }
@@ -725,7 +739,7 @@ function hypeHits(){const caps=[{leg:"Caption draft",text:$("#cap-draft").value}
  return caps.map(c=>{const m=c.text.match(new RegExp(HYPE_RE.source,"gi"));return m?{leg:c.leg,words:[...new Set(m.map(w=>w.toUpperCase()))]}:null}).filter(Boolean)}
 const legsOn=()=>LEGS.filter(l=>l.on);
 const legCaption=l=>(l.override!=null&&l.override.trim()!=="")?l.override:$("#cap-draft").value;
-function sheetCaptions(){const on=legsOn();return on.length?on.map(l=>({leg:l.name,text:legCaption(l)})):[{leg:"Caption",text:$("#cap-draft").value}]}
+function sheetCaptions(){const on=legsOn();return on.length?on.map(l=>{const ov=l.override!=null&&l.override.trim()!=="";return {leg:l.name,text:legCaption(l),src:ov?"leg":"main",idx:LEGS.indexOf(l)}}):[{leg:"Caption",text:$("#cap-draft").value,src:"main"}]}
 function sheetDur(){const c=sheetCand;return fromEditor||view==="editor"?clipDur(c):+(c.end-c.start).toFixed(1)}
 
 function renderLegs(){
@@ -765,17 +779,64 @@ $("#acks-block").innerHTML=att.length?'<label class="fl">Brief confirmations</la
 $$("[data-ack]").forEach(x=>x.onchange=()=>{acks[x.dataset.ack]=x.checked;renderSheetChecks()});
 $("#rights-group").innerHTML=RIGHTS.map(([id,l])=>'<button class="rchip" role="radio" aria-checked="'+(attestation===id)+'" data-checked="'+(attestation===id)+'" data-rights="'+id+'">'+(attestation===id?icon("check",15):"")+l+'</button>').join("");
 $$("[data-rights]").forEach(b=>b.onclick=()=>{attestation=b.dataset.rights;renderSheetChecks()});
-/* fix buttons for missing required tokens */
+/* fix buttons for missing required tokens — each button edits ONLY the caption that is missing it (main draft or one specific leg override) */
 const fixes=res.checks.filter(c=>c.st==="block"&&c.fix);
-const seen=new Set();
-$("#cap-fix").innerHTML=fixes.filter(c=>{if(seen.has(c.fix))return false;seen.add(c.fix);return true}).map(c=>c.fixKind==="cta-end"?'<button class="btn btn-s btn-sm" data-cta-end="1">Move CTA to end: '+esc(c.fix)+'</button>':'<button class="btn btn-s btn-sm" data-fix="'+esc(c.fix)+'">+ '+esc(c.fix)+'</button>').join("")
+const btns=[];const seen=new Set();
+fixes.forEach(c=>{(c.bad&&c.bad.length?c.bad:[{leg:"Caption",src:"main"}]).forEach(bd=>{
+  const key=(c.fixKind||"add")+"|"+c.fix+"|"+bd.src+"|"+(bd.src==="leg"?bd.idx:"");
+  if(seen.has(key))return;seen.add(key);
+  btns.push({fix:c.fix,kind:c.fixKind||"add",src:bd.src,idx:bd.idx,label:c.fixLabel||("+ "+c.fix),leg:bd.leg});
+})});
+$("#cap-fix").innerHTML=btns.map((x,k)=>{const tag=x.src==="leg"?' <span class="c3">('+esc(x.leg)+' override)</span>':(legsOn().some(l=>l.override!=null&&l.override.trim()!=="")?' <span class="c3">(main caption)</span>':"");
+  return x.kind==="cta-end"?'<button class="btn btn-s btn-sm" data-fixbtn="'+k+'" data-cta-end="1">Move CTA to end: '+esc(x.fix)+tag+'</button>':'<button class="btn btn-s btn-sm" data-fixbtn="'+k+'" data-fix="'+esc(x.fix)+'" data-fix-src="'+x.src+'">'+esc(x.label)+tag+'</button>'}).join("")
  +(on.length&&clashes.length&&slot!=="legal"?'<button class="btn btn-y btn-sm" data-legal="1">Use next legal slot (+3h) · '+esc(fmtET(legal))+'</button>':"");
-$$("[data-fix]").forEach(b=>b.onclick=()=>{const f=b.dataset.fix;const add=v=>{v=(v||"").trim();
-  if(sheetCamp==="trackbusway"){const m=v.match(/^(.*?)(\s*plan your next layout at trackbusway\.com[\s.!?]*(?:#ad\b[\s.!?]*)*)$/i);if(m)return (m[1].trim()+" "+f+" "+m[2].trim()).trim()}
-  return (v+" "+f).trim()};
- const t=$("#cap-draft");t.value=add(t.value);LEGS.forEach(l=>{if(l.override&&l.override.trim())l.override=add(l.override)});renderSheet()});
-$$("[data-cta-end]").forEach(b=>b.onclick=()=>{const mv=v=>{let x=(v||"").replace(/plan your next layout at trackbusway\.com/ig," ").replace(/[ \t]{2,}/g," ").trim();const m=x.match(/^(.*?)((?:\s*#ad\b[\s.!?]*)+)$/i);if(m)return (m[1].trim()+" "+TB_CTA+" "+m[2].trim()).trim();return (x+" "+TB_CTA).trim()};
- const t=$("#cap-draft");t.value=mv(t.value);LEGS.forEach(l=>{if(l.override&&l.override.trim())l.override=mv(l.override)});renderSheet()});
+const tbStripTail=v=>(v||"").replace(/[\s.!?]+$/,"");
+function tbNormalize(v,ensureCta){
+ let x=tbStripTail(v);
+ let utm=false;
+ x=x.replace(TB_ANY_UTM_URL_RE," ").replace(/[ \t]{2,}/g," ");
+ const hadAd=/(^|[^\w#])#ad(?![\w])/i.test(x);
+ x=x.replace(/(^|\s)#ad\b/ig," ").replace(/[ \t]{2,}/g," ").trim();
+ const hadCta=/plan your next layout at trackbusway\.com/i.test(x);
+ x=x.replace(/plan your next layout at trackbusway\.com/ig," ").replace(/[ \t]{2,}/g," ").trim();
+ const parts=[x];
+ if(hadCta||ensureCta)parts.push(TB_CTA);
+ if(hadAd||ensureCta)parts.push("#ad");
+ parts.push(TB_UTM);
+ return parts.filter(Boolean).join(" ");
+}
+function tbAddAd(v){
+ let x=tbStripTail(v);
+ if(/(^|[^\w#])#ad(?![\w])/i.test(x)&&TB_ORDER_RE.test(x))return x;
+ let tail="";const m=x.match(/\s*(https:\/\/trackbusway\.com\/\?utm_source=contentrewards&utm_medium=creator&utm_campaign=trackbusway_overhead_power)\s*$/i);
+ if(m){tail=" "+m[1];x=x.slice(0,m.index).trim()}
+ x=x.replace(/(^|\s)#ad\b/ig," ").replace(/[ \t]{2,}/g," ").trim();
+ return (x+" #ad"+tail).trim();
+}
+function applyFix(x){
+ const get=()=>x.src==="leg"?(LEGS[x.idx].override||""):$("#cap-draft").value;
+ const set=v=>{if(x.src==="leg"){LEGS[x.idx].override=v}else{$("#cap-draft").value=v}};
+ const v=get();
+ if(x.kind==="cta-end"){
+   let t=tbStripTail(v);
+   const hadUtm=tbHasExactUtm(t);
+   t=t.replace(TB_ANY_UTM_URL_RE," ").replace(/plan your next layout at trackbusway\.com/ig," ").replace(/[ \t]{2,}/g," ").trim();
+   const a2=t.match(/^(.*?)((?:\s*#ad\b[\s.!?]*)+)$/i);
+   t=a2?(a2[1].trim()+" "+TB_CTA+" "+a2[2].trim()):(t+" "+TB_CTA).trim();
+   set((t+(hadUtm?" "+TB_UTM:"")).trim());return;
+ }
+ if(x.kind==="tb-utm"){set(tbNormalize(v,false));return}
+ if(sheetCamp==="trackbusway"&&x.fix==="#ad"){set(tbAddAd(v));return}
+ if(sheetCamp==="trackbusway"){
+   let t=tbStripTail(v);let tail="";
+   const m=t.match(/(\s*plan your next layout at trackbusway\.com[\s.!?]*(?:#ad\b[\s.!?]*)?(?:https:\/\/trackbusway\.com\/\?utm_source=contentrewards&utm_medium=creator&utm_campaign=trackbusway_overhead_power)?\s*)$/i);
+   if(m&&/plan your next layout/i.test(m[1])){tail=m[1].trim();t=t.slice(0,m.index).trim()}
+   else{const m2=t.match(/\s*(https:\/\/trackbusway\.com\/\?utm_source=contentrewards&utm_medium=creator&utm_campaign=trackbusway_overhead_power)\s*$/i);if(m2){tail=m2[1];t=t.slice(0,m2.index).trim()}}
+   set((t+" "+x.fix+(tail?" "+tail:"")).trim());return;
+ }
+ set(((v||"").trim()+" "+x.fix).trim());
+}
+$$("[data-fixbtn]").forEach(b=>b.onclick=()=>{applyFix(btns[+b.dataset.fixbtn]);renderSheet()});
 $$("#cap-fix [data-legal]").forEach(b=>b.onclick=useLegalSlot);
 const btn=$("#confirm-btn");
 if(queuedItem){btn.disabled=false;btn.textContent="View in Queue & Vault";$("#block-reason").textContent="Dry-run queued in demo · nothing posted";return res}
