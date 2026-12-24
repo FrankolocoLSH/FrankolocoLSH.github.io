@@ -216,7 +216,7 @@ header .logo,header .brand{display:none}
 <div class="group">
 <div class="row" id="honesty-latency"><span class="grow"><b>Live latency</b><span>Median 285.7s vs 600s target — met, per Cassiopeia's measured proof from the private studio.</span></span><span class="badge ok">Met</span></div>
 <div class="row" id="honesty-coverage"><span class="grow"><b>Preview coverage</b><span>5 of 5 sample candidates have instant preview cards — sample pool in this preview only, not the private studio's full pool.</span></span><span class="badge ok">5 / 5 sample</span></div>
-<div class="row"><span class="grow"><b>Posting</b><span>Dry-run only in this preview. Approve & Post opens a confirm sheet with the Campaign Brief Lock — it never blind-posts.</span></span><span class="badge ok">Dry-run</span></div>
+<div class="row"><span class="grow"><b>Posting</b><span>Dry-run only in this preview. Approve &amp; Post opens a confirm sheet with the Campaign Brief Lock — it never blind-posts.</span></span><span class="badge ok">Dry-run</span></div>
 <div class="row"><span class="grow"><b>Brief rules</b><span>Joined-brief caption rules as reviewed by Cassiopeia on Dec 24, 2026. Rates and budgets are replaced with sample placeholders in this public preview.</span></span><span class="badge y">Snapshot</span></div>
 </div>
 </section>
@@ -252,7 +252,7 @@ header .logo,header .brand{display:none}
 <span class="badge live" id="d-live">Live · 8,683</span>
 </div>
 <div class="sect"><span class="t-head">Clips from CGL</span><span class="t-foot c3" id="cgl-count"></span></div>
-<p class="t-foot c2" style="margin:-4px 0 0">Pre-cut Twitch clips for this streamer. Import sends a clip to Candidates for Approve & Post. Footage age is labeled honestly — old is old.</p>
+<p class="t-foot c2" style="margin:-4px 0 0">Pre-cut Twitch clips for this streamer. Import sends a clip to Candidates for Approve &amp; Post. Footage age is labeled honestly — old is old.</p>
 <div class="chips" id="cgl-win" role="group" aria-label="CGL time window"></div>
 <div class="chips" id="cgl-sort" role="group" aria-label="CGL sort" style="margin-top:2px"></div>
 <div class="cgl-grid" id="cgl-grid"></div>
@@ -314,7 +314,7 @@ header .logo,header .brand{display:none}
 <div class="row"><span class="grow"><b>Export</b><span>1080×1920 · loudness normalized · captions burned</span></span><span class="badge ok">Ready</span></div>
 <div class="row"><span class="grow"><b>Watermark <span class="badge" style="display:inline-flex">Sample check (preview only)</span></b><span id="wm-note">None for organic clips. $0 · no meter</span></span><span class="badge ok" id="wm-badge">Clean</span></div>
 </div>
-<div class="actions"><button class="btn btn-p" id="editor-approve">Approve & Post</button>
+<div class="actions"><button class="btn btn-p" id="editor-approve">Approve &amp; Post</button>
 <button class="btn btn-s" id="editor-export">Export preview</button></div>
 <p class="t-foot c2" id="editor-msg" aria-live="polite"></p>
 </div>
@@ -322,16 +322,16 @@ header .logo,header .brand{display:none}
 </section>
 
 <section class="page" id="page-queue" aria-label="Queue and Vault">
-<div class="ptitle"><div class="t-display">Queue & Vault</div>
+<div class="ptitle"><div class="t-display">Queue &amp; Vault</div>
 <p class="psub">Every dry-run you queue lands here with its Evidence Vault snapshot: brief version, budget snapshot, exact caption and tags, legs and handles, and timestamps. Nothing here posts.</p></div>
 <div class="chips" id="queue-chips" role="group" aria-label="Queue filter"></div>
 <div class="sect"><span class="t-head">3-hour pacing per account</span><span class="t-foot c3">demo rule</span></div>
 <div class="group" id="pacing"></div>
-<div class="sect"><span class="t-head">Queued & submitted</span><span class="t-foot c3 num" id="queue-count"></span></div>
+<div class="sect"><span class="t-head">Queued &amp; submitted</span><span class="t-foot c3 num" id="queue-count"></span></div>
 <div class="qgrid" id="queue-list"></div>
 <div class="actions" style="margin-top:18px"><button class="btn btn-s" id="reset-demo">Reset demo state</button></div>
 <p class="t-cap c3" id="reset-note" style="margin:6px 2px 0">The demo queue and candidate decisions are saved in this browser only (localStorage) so the Modo 1–2 clip cap survives reloads. Reset clears them.</p>
-<div class="empty" id="queue-empty" hidden><b>Nothing queued yet</b>Approve & Post on any candidate or from the Editor, pass the Brief Lock and rights attestation, then queue a dry-run.<br><button class="btn btn-s" data-go="candidates">Go to Candidates</button></div>
+<div class="empty" id="queue-empty" hidden><b>Nothing queued yet</b>Approve &amp; Post on any candidate or from the Editor, pass the Brief Lock and rights attestation, then queue a dry-run.<br><button class="btn btn-s" data-go="candidates">Go to Candidates</button></div>
 </section>
 <footer>Clipping Studio v2 designer preview · local only · built for design feedback.</footer>
 </main>
@@ -342,7 +342,7 @@ header .logo,header .brand{display:none}
 <div class="sheet">
 <div class="grab"></div>
 <div style="display:flex;align-items:flex-start;gap:12px">
-<div style="flex:1"><h2 id="sheet-title">Approve & Post</h2>
+<div style="flex:1"><h2 id="sheet-title">Approve &amp; Post</h2>
 <p class="t-foot c2" style="margin:4px 0 0" id="sheet-sub">Confirm sheet — never a blind post.</p></div>
 <button class="btn btn-g" id="sheet-close" aria-label="Close confirm sheet" style="min-height:44px;padding:0 8px">✕</button>
 </div>
@@ -353,7 +353,7 @@ header .logo,header .brand{display:none}
 <textarea id="cap-draft"></textarea>
 <div class="fixrow" id="cap-fix"></div>
 <p class="t-cap c3" style="margin:6px 0 0">Checked live against the selected campaign brief. Per-platform overrides below are checked too.</p>
-<label class="fl">Post to · account & caption per leg</label>
+<label class="fl">Post to · account &amp; caption per leg</label>
 <div id="legs"></div>
 <label class="fl">When</label>
 <div class="seg" id="slot-seg" role="group" aria-label="Posting slot">
@@ -381,7 +381,7 @@ header .logo,header .brand{display:none}
 <script>
 "use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&","<":"<",">":">",'"':""","'":"&#39;"}[c]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ICONS={
 home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>',
 users:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.5 2 2.9 4.2"/>',
@@ -492,7 +492,7 @@ function renderNav(){
 const cur=id=>view===id||(id==="streamers"&&view==="detail");
 const qn=QUEUE.length?'<span class="cnt num">'+QUEUE.length+'</span>':"";
 $("#tabbar").innerHTML=NAV.map(([id,l,ic])=>'<button class="tab" data-go="'+id+'" aria-current="'+(cur(id)?"page":"false")+'">'+icon(ic,21)+(id==="queue"?"Queue":l)+(id==="queue"?qn:"")+'</button>').join("");
-$("#snav").innerHTML=NAV.map(([id,l,ic])=>'<button class="snav" data-go="'+id+'" aria-current="'+(cur(id)?"page":"false")+'">'+icon(ic,19)+(id==="queue"?"Queue & Vault":l)+(id==="queue"&&QUEUE.length?' <span class="badge y num" style="margin-left:auto">'+QUEUE.length+'</span>':"")+'</button>').join("");
+$("#snav").innerHTML=NAV.map(([id,l,ic])=>'<button class="snav" data-go="'+id+'" aria-current="'+(cur(id)?"page":"false")+'">'+icon(ic,19)+(id==="queue"?"Queue &amp; Vault":l)+(id==="queue"&&QUEUE.length?' <span class="badge y num" style="margin-left:auto">'+QUEUE.length+'</span>':"")+'</button>').join("");
 bindGo();
 }
 function bindGo(){$$("[data-go]").forEach(b=>{if(!b.dataset.bound){b.dataset.bound="1";b.onclick=()=>go(b.dataset.go)}})}
@@ -504,18 +504,18 @@ renderNav();window.scrollTo({top:0});if(!keepHash)history.replaceState(null,"","
 function counts(){return{proposed:CANDS.filter(c=>c.status==="proposed").length,accepted:CANDS.filter(c=>c.status==="accepted").length,rejected:CANDS.filter(c=>c.status==="rejected").length,queued:QUEUE.length,live:STREAMERS.length}}
 function renderDashboard(){
 const n=counts();const top=CANDS.filter(c=>c.status==="proposed").sort((a,b)=>b.score-a.score)[0];
-$("#hero").innerHTML=top?'<div class="t-micro c3">Highest score waiting</div><div style="display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:6px"><div class="score num">'+top.score.toFixed(1)+'<small> /100</small></div><div style="flex:1;min-width:180px"><div class="t-head">'+esc(top.headline)+' <span class="badge num">#'+top.id+'</span></div><div class="t-foot c2">'+esc(top.expl)+' '+top.dur+'s · '+top.platform+' sample.</div></div></div><div class="actions"><button class="btn btn-p" data-go="candidates">Review candidates</button><button class="btn btn-s" data-edit="'+top.id+'">Edit #'+top.id+'</button><button class="btn btn-s" data-approve="'+top.id+'">'+icon("check",16)+' Approve & Post</button></div>'
-:'<div class="t-micro c3">Nothing waiting</div><div class="t-head" style="margin-top:6px">All proposed candidates have a decision.</div><div class="actions"><button class="btn btn-s" data-go="queue">Open Queue & Vault</button></div>';
+$("#hero").innerHTML=top?'<div class="t-micro c3">Highest score waiting</div><div style="display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:6px"><div class="score num">'+top.score.toFixed(1)+'<small> /100</small></div><div style="flex:1;min-width:180px"><div class="t-head">'+esc(top.headline)+' <span class="badge num">#'+top.id+'</span></div><div class="t-foot c2">'+esc(top.expl)+' '+top.dur+'s · '+top.platform+' sample.</div></div></div><div class="actions"><button class="btn btn-p" data-go="candidates">Review candidates</button><button class="btn btn-s" data-edit="'+top.id+'">Edit #'+top.id+'</button><button class="btn btn-s" data-approve="'+top.id+'">'+icon("check",16)+' Approve &amp; Post</button></div>'
+:'<div class="t-micro c3">Nothing waiting</div><div class="t-head" style="margin-top:6px">All proposed candidates have a decision.</div><div class="actions"><button class="btn btn-s" data-go="queue">Open Queue &amp; Vault</button></div>';
 $("#stats").innerHTML=[
 ["proposed",n.proposed,"Proposed","Waiting on your call","Open proposed ›"],
 ["live",n.live,"Live now","Twitch + Kick sample pool","Who is live ›"],
-["queued",n.queued,"Queued / Ready",n.accepted+" accepted · dry-run queue","Open Queue & Vault ›"],
+["queued",n.queued,"Queued / Ready",n.accepted+" accepted · dry-run queue","Open Queue &amp; Vault ›"],
 ["cost","$0","Cost to run","No meter · dry-run preview",""]
 ].map(([k,v,l,d,g])=>'<button class="stat" data-stat="'+k+'"'+(k==="cost"?" disabled":"")+'><span class="v num">'+v+'</span><span class="l">'+l+'</span><span class="d">'+d+'</span>'+(g?'<span class="go">'+g+'</span>':"")+'</button>').join("");
 $$("[data-stat]").forEach(b=>b.onclick=()=>{const k=b.dataset.stat;if(k==="proposed"){candFilter="proposed";go("candidates")}else if(k==="live")go("streamers");else if(k==="queued")go("queue")});
 $("#pipeline").innerHTML='<button class="row" data-go="candidates"><span class="grow"><b>Candidates</b><span>'+n.proposed+' proposed'+(top?' · top score '+top.score.toFixed(1)+'/100':"")+'</span></span><span class="badge '+(n.proposed?"warn":"ok")+'">'+(n.proposed?"Needs review":"Clear")+'</span><span class="chev">›</span></button>'
 +'<button class="row" data-go="streamers"><span class="grow"><b>Streamers</b><span>'+n.live+' live · YouTube lane degraded, Twitch/Kick fresh</span></span><span class="badge live">Live</span><span class="chev">›</span></button>'
-+'<button class="row" data-go="queue"><span class="grow"><b>Queue & Vault</b><span>'+n.queued+' queued dry-run'+(n.queued===1?"":"s")+' · evidence snapshots saved</span></span><span class="chev">›</span></button>'
++'<button class="row" data-go="queue"><span class="grow"><b>Queue &amp; Vault</b><span>'+n.queued+' queued dry-run'+(n.queued===1?"":"s")+' · evidence snapshots saved</span></span><span class="chev">›</span></button>'
 +'<button class="row" data-go="editor"><span class="grow"><b>Editor</b><span>Trim · safe-zone overlay · Campaign Brief Lock</span></span><span class="chev">›</span></button>';
 bindGo();bindCandActions($("#hero"));
 }
@@ -537,7 +537,7 @@ $("#cand-list").innerHTML=list.map(c=>'<article class="card" data-cand="'+c.id+'
 +'<div style="flex:1;min-width:0"><h3>'+esc(c.headline)+'</h3><div class="meta">Sample streamer · '+c.platform+' · '+esc(CAMPAIGNS[c.campaign].name)+'</div>'+subsHTML(c)+'</div>'
 +'<div class="scorebadge"><div class="v num">'+c.score.toFixed(1)+'</div><div class="l">/ 100</div></div></div>'
 +'<p class="quote">“'+esc(c.quote)+'”</p><p class="expl">'+esc(c.expl)+'</p><div class="actions">'
-+(c.status==="accepted"?'<button class="btn btn-s" data-go="queue">View in Queue</button>':'<button class="btn btn-p" data-approve="'+c.id+'">'+icon("check",16)+' Approve & Post</button>')
++(c.status==="accepted"?'<button class="btn btn-s" data-go="queue">View in Queue</button>':'<button class="btn btn-p" data-approve="'+c.id+'">'+icon("check",16)+' Approve &amp; Post</button>')
 +'<button class="btn btn-s" data-edit="'+c.id+'">Edit</button>'
 +(c.status==="proposed"?'<button class="btn btn-g" data-reject="'+c.id+'">Reject</button>':'<span class="badge '+(c.status==="accepted"?"ok":"warn")+'" style="align-self:center">'+c.status+'</span>')
 +'</div></article>').join("");
