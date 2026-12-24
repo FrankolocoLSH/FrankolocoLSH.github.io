@@ -117,7 +117,7 @@ select option:disabled{color:#666}
 textarea{resize:vertical;min-height:64px}
 input[type=range]{width:100%;accent-color:var(--accent);min-height:44px}
 .seg{display:flex;background:var(--s2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:3px}
-.seg button{flex:1;min-height:38px;border-radius:999px;font-size:13px;font-weight:600;color:var(--t2);padding:0 8px;white-space:nowrap}
+.seg{flex-wrap:wrap}.seg button{flex:1 1 auto;min-height:38px;border-radius:999px;font-size:13px;font-weight:600;color:var(--t2);padding:0 8px;white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 .trim-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
 .durbadge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--accent-tint);color:var(--accent);border:1px solid rgba(255,207,63,.35);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
@@ -214,10 +214,10 @@ header .logo,header .brand{display:none}
 <div class="group" id="pipeline"></div>
 <div class="sect"><span class="t-head">Honesty row</span></div>
 <div class="group">
-<div class="row"><span class="grow"><b>Live latency</b><span>Median 1,083.9s vs 600s target — not met yet, remeasure running. The number stays until measured proof replaces it.</span></span><span class="badge warn">Not met</span></div>
-<div class="row"><span class="grow"><b>Preview coverage</b><span>53 of 104 candidates have instant previews. The rest say so plainly instead of spinning.</span></span><span class="badge">51%</span></div>
-<div class="row"><span class="grow"><b>Posting</b><span>Dry-run only in this preview. Approve &amp; Post opens a confirm sheet with the Campaign Brief Lock — it never blind-posts.</span></span><span class="badge ok">Dry-run</span></div>
-<div class="row"><span class="grow"><b>Brief rules</b><span>Joined-brief terms as banked by Cassiopeia on Dec 24, 2026 (11:27 AM ET). Budget figures are snapshots, not live balances.</span></span><span class="badge y">Snapshot</span></div>
+<div class="row" id="honesty-latency"><span class="grow"><b>Live latency</b><span>Median 285.7s vs 600s target — met, per Cassiopeia's measured proof from the private studio.</span></span><span class="badge ok">Met</span></div>
+<div class="row" id="honesty-coverage"><span class="grow"><b>Preview coverage</b><span>5 of 5 sample candidates have instant preview cards — sample pool in this preview only, not the private studio's full pool.</span></span><span class="badge ok">5 / 5 sample</span></div>
+<div class="row"><span class="grow"><b>Posting</b><span>Dry-run only in this preview. Approve & Post opens a confirm sheet with the Campaign Brief Lock — it never blind-posts.</span></span><span class="badge ok">Dry-run</span></div>
+<div class="row"><span class="grow"><b>Brief rules</b><span>Joined-brief caption rules as reviewed by Cassiopeia on Dec 24, 2026. Rates and budgets are replaced with sample placeholders in this public preview.</span></span><span class="badge y">Snapshot</span></div>
 </div>
 </section>
 
@@ -252,7 +252,7 @@ header .logo,header .brand{display:none}
 <span class="badge live" id="d-live">Live · 8,683</span>
 </div>
 <div class="sect"><span class="t-head">Clips from CGL</span><span class="t-foot c3" id="cgl-count"></span></div>
-<p class="t-foot c2" style="margin:-4px 0 0">Pre-cut Twitch clips for this streamer. Import sends a clip to Candidates for Approve &amp; Post. Footage age is labeled honestly — old is old.</p>
+<p class="t-foot c2" style="margin:-4px 0 0">Pre-cut Twitch clips for this streamer. Import sends a clip to Candidates for Approve & Post. Footage age is labeled honestly — old is old.</p>
 <div class="chips" id="cgl-win" role="group" aria-label="CGL time window"></div>
 <div class="chips" id="cgl-sort" role="group" aria-label="CGL sort" style="margin-top:2px"></div>
 <div class="cgl-grid" id="cgl-grid"></div>
@@ -312,9 +312,9 @@ header .logo,header .brand{display:none}
 <p class="t-cap c3" id="trim-note" style="margin:4px 0 0">Start stays at least 5s before end. Source window <span class="num" id="src-len">60s</span>.</p>
 <div class="group" style="margin-top:18px">
 <div class="row"><span class="grow"><b>Export</b><span>1080×1920 · loudness normalized · captions burned</span></span><span class="badge ok">Ready</span></div>
-<div class="row"><span class="grow"><b>Watermark</b><span id="wm-note">None for organic clips. $0 · no meter · clips never expire</span></span><span class="badge ok" id="wm-badge">Clean</span></div>
+<div class="row"><span class="grow"><b>Watermark <span class="badge" style="display:inline-flex">Sample check (preview only)</span></b><span id="wm-note">None for organic clips. $0 · no meter</span></span><span class="badge ok" id="wm-badge">Clean</span></div>
 </div>
-<div class="actions"><button class="btn btn-p" id="editor-approve">Approve &amp; Post</button>
+<div class="actions"><button class="btn btn-p" id="editor-approve">Approve & Post</button>
 <button class="btn btn-s" id="editor-export">Export preview</button></div>
 <p class="t-foot c2" id="editor-msg" aria-live="polite"></p>
 </div>
@@ -322,14 +322,16 @@ header .logo,header .brand{display:none}
 </section>
 
 <section class="page" id="page-queue" aria-label="Queue and Vault">
-<div class="ptitle"><div class="t-display">Queue &amp; Vault</div>
+<div class="ptitle"><div class="t-display">Queue & Vault</div>
 <p class="psub">Every dry-run you queue lands here with its Evidence Vault snapshot: brief version, budget snapshot, exact caption and tags, legs and handles, and timestamps. Nothing here posts.</p></div>
 <div class="chips" id="queue-chips" role="group" aria-label="Queue filter"></div>
 <div class="sect"><span class="t-head">3-hour pacing per account</span><span class="t-foot c3">demo rule</span></div>
 <div class="group" id="pacing"></div>
-<div class="sect"><span class="t-head">Queued &amp; submitted</span><span class="t-foot c3 num" id="queue-count"></span></div>
+<div class="sect"><span class="t-head">Queued & submitted</span><span class="t-foot c3 num" id="queue-count"></span></div>
 <div class="qgrid" id="queue-list"></div>
-<div class="empty" id="queue-empty" hidden><b>Nothing queued yet</b>Approve &amp; Post on any candidate or from the Editor, pass the Brief Lock and rights attestation, then queue a dry-run.<br><button class="btn btn-s" data-go="candidates">Go to Candidates</button></div>
+<div class="actions" style="margin-top:18px"><button class="btn btn-s" id="reset-demo">Reset demo state</button></div>
+<p class="t-cap c3" id="reset-note" style="margin:6px 2px 0">The demo queue and candidate decisions are saved in this browser only (localStorage) so the Modo 1–2 clip cap survives reloads. Reset clears them.</p>
+<div class="empty" id="queue-empty" hidden><b>Nothing queued yet</b>Approve & Post on any candidate or from the Editor, pass the Brief Lock and rights attestation, then queue a dry-run.<br><button class="btn btn-s" data-go="candidates">Go to Candidates</button></div>
 </section>
 <footer>Clipping Studio v2 designer preview · local only · built for design feedback.</footer>
 </main>
@@ -340,7 +342,7 @@ header .logo,header .brand{display:none}
 <div class="sheet">
 <div class="grab"></div>
 <div style="display:flex;align-items:flex-start;gap:12px">
-<div style="flex:1"><h2 id="sheet-title">Approve &amp; Post</h2>
+<div style="flex:1"><h2 id="sheet-title">Approve & Post</h2>
 <p class="t-foot c2" style="margin:4px 0 0" id="sheet-sub">Confirm sheet — never a blind post.</p></div>
 <button class="btn btn-g" id="sheet-close" aria-label="Close confirm sheet" style="min-height:44px;padding:0 8px">✕</button>
 </div>
@@ -351,13 +353,15 @@ header .logo,header .brand{display:none}
 <textarea id="cap-draft"></textarea>
 <div class="fixrow" id="cap-fix"></div>
 <p class="t-cap c3" style="margin:6px 0 0">Checked live against the selected campaign brief. Per-platform overrides below are checked too.</p>
-<label class="fl">Post to · account &amp; caption per leg</label>
+<label class="fl">Post to · account & caption per leg</label>
 <div id="legs"></div>
 <label class="fl">When</label>
 <div class="seg" id="slot-seg" role="group" aria-label="Posting slot">
 <button aria-pressed="true" data-slot="next">Next slot 6 PM ET</button>
 <button aria-pressed="false" data-slot="now">As soon as ready</button>
+<button aria-pressed="false" data-slot="legal" id="slot-legal">Use next legal slot (+3h)</button>
 </div>
+<p class="t-cap c3 num" id="slot-note" style="margin:6px 0 0"></p>
 <label class="fl">Safety checks</label>
 <div id="safety"></div>
 <div id="acks-block"></div>
@@ -377,7 +381,7 @@ header .logo,header .brand{display:none}
 <script>
 "use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&","<":"<",">":">",'"':""","'":"&#39;"}[c]));
 const ICONS={
 home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>',
 users:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.5 2 2.9 4.2"/>',
@@ -396,43 +400,52 @@ const fmtDur=s=>{s=Math.round(s);return Math.floor(s/60)+":"+String(s%60).padSta
 const fmtET=d=>d.toLocaleString("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET";
 const isoET=d=>{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).formatToParts(d).reduce((a,x)=>(a[x.type]=x.value,a),{});return p.year+"-"+p.month+"-"+p.day+"T"+(p.hour==="24"?"00":p.hour)+":"+p.minute+":"+p.second+"-05:00"};
 
-/* ---------- Campaign briefs (authoritative joined-brief terms, Cassiopeia Dec 24 2026 11:27 AM ET) ---------- */
+/* ---------- Campaign briefs (joined-brief caption rules as reviewed by Cassiopeia, Dec 24 2026; rates/budgets are SAMPLE placeholders in this public preview) ---------- */
+const PK="pok[eé]mon";
+const TB_CTA="Plan your next layout at TrackBusway.com";
+const TB_CTA_RE=/plan your next layout at trackbusway\.com/ig;
+const PROFANITY=/\b(?:f+u+c+k+(?:ing|er|ers|ed|s)?|shit(?:ty|s|ting)?|bullshit|bitch(?:es|y)?|assholes?|bastards?|cunts?|motherfuck\w*|dickheads?|jackass(?:es)?|douche(?:bag)?s?|pricks?|slut(?:s|ty)?|whores?|piss(?:ed|ing)?|damn(?:ed)?|goddamn|wtf|stfu)\b/i;
 const CAMPAIGNS={
 organic:{id:"organic",name:"Organic (no campaign)",rate:"—",budget:null,version:"n/a",rules:[]},
-carvana:{id:"carvana",name:"Carvana Radiovana",rate:"$3.00/1K",budget:{left:13650,total:15000,label:"$13,650 / $15,000 left"},version:"carvana-radiovana · joined brief · 2026-12-24 11:27 ET",
- minMax:"min $6 · max $750",platforms:"IG / TT / YT / FB",
+carvana:{id:"carvana",name:"Carvana Radiovana",rate:"Sample rate",budget:{left:null,total:null,label:"Sample budget pool (placeholder)"},version:"Sample brief v1",
+ minMax:"Sample min / max",platforms:"IG / TT / YT / FB",
  rules:[
- {id:"cv_tag",kind:"block",label:"Tag @gocarvana",test:t=>/(^|\s)@gocarvana\b/i.test(t),fix:"@gocarvana"},
- {id:"cv_partner",kind:"block",label:"Hashtag #carvanapartner",test:t=>/#carvanapartner\b/i.test(t),fix:"#carvanapartner"},
- {id:"cv_ad",kind:"block",label:"Hashtag #ad",test:t=>/#ad\b/i.test(t),fix:"#ad"},
- {id:"cv_paidad",kind:"block",label:"No #paidad (#paidad is not in the brief)",test:t=>!/#paidad\b/i.test(t),fail:"#paidad found — hard block. Remove it.",strip:/#paidad\b/ig},
+ {id:"cv_tag",kind:"block",label:"Tag @gocarvana (required)",test:t=>/(^|[^\w@])@gocarvana\b/i.test(t),fix:"@gocarvana"},
+ {id:"cv_partner",kind:"block",label:"Hashtag #carvanapartner (required)",test:t=>/(^|[^\w#])#carvanapartner\b/i.test(t),fix:"#carvanapartner"},
+ {id:"cv_paidad",kind:"block",label:"Hashtag #paidad (required by joined brief)",test:t=>/(^|[^\w#])#paidad\b/i.test(t),fix:"#paidad"},
+ {id:"cv_ad",kind:"block",label:"Hashtag #ad (required, our own disclosure)",test:t=>/(^|[^\w#])#ad(?![\w])/i.test(t),fix:"#ad"},
+ {id:"cv_price",kind:"block",label:"No price / APR claims",test:t=>!/(\$\s?\d|\b\d[\d,]*(?:\.\d+)?\s*(?:dollars|usd)\b|\b\d+(?:\.\d+)?\s*%\s*apr\b|\bapr\b|\blowest\s+prices?\b|\bmonthly\s+payments?\b|\b\d+\s*\/\s*mo(?:nth)?\b|\bper\s+month\b|\bdown\s+payment\b|\bcheap(?:est)?\b)/i.test(t),fail:"Price/APR claim found — hard block."},
+ {id:"cv_guar",kind:"block",label:"No guaranteed approval or delivery promises",test:t=>!/(\bguarantee[sd]?\s+(?:approval|approved|delivery|delivered|financing)\b|\b(?:approval|approved|delivery|delivered|financing)\s+(?:is\s+)?guarantee[sd]?\b|\b(?:100\s*%|everyone|everybody|anyone|all)\s+(?:is\s+|are\s+|gets?\s+)?approved\b|\b(?:same[- ]day|next[- ]day|tomorrow)\s+delivery\b|\bdelivered\s+(?:tomorrow|today|same[- ]day)\b)/i.test(t),fail:"Guaranteed approval/delivery promise found — hard block."},
+ {id:"cv_comp",kind:"block",label:"No competitor disparagement",test:t=>{const comp=/\b(carmax|vroom|carvana competitors?|dealerships?|dealers?|shift|autonation|carzing|truecar|edmunds)\b/i;const neg=/\b(sucks?|scam(?:s|mers?)?|trash|garbage|rip[- ]?offs?|ripoffs?|terrible|awful|horrible|worst|crooks?|shady|sketchy|overpriced|liars?|never\s+buy)\b/i;return !(comp.test(t)&&neg.test(t))},fail:"Competitor disparagement found — hard block."},
+ {id:"cv_prof",kind:"block",label:"No profanity",test:t=>!PROFANITY.test(t),fail:"Profanity found — hard block."},
  {id:"cv_logo",kind:"attest",label:"Official logo in first 3s + persistent watermark",ack:"Logo in first 3s + persistent watermark is in the render"},
  {id:"cv_48h",kind:"attest",label:"Post within 48h of download",ack:"Source was downloaded less than 48h ago"},
  {id:"cv_pin",kind:"info",label:"Tag @gocarvana in a pinned comment after posting"},
  {id:"cv_burn",kind:"info",label:"Burned captions · hook inside first 3s · audience 80%+ T1"},
  {id:"cv_review",kind:"info",label:"72h review · post stays live 72h · submit immediately"},
  {id:"cv_edit",kind:"info",label:"No caption edits after posting (editing resets review)"}]},
-trackbusway:{id:"trackbusway",name:"USA TrackBusway",rate:"$3.00/1K",budget:{left:1000,total:1000,label:"$1,000 / $1,000 left"},version:"usa-trackbusway · joined brief · 2026-12-24 11:27 ET",
- minMax:"min $2 · max $100",platforms:"TT / IG / YT / FB",
+trackbusway:{id:"trackbusway",name:"USA TrackBusway",rate:"Sample rate",budget:{left:null,total:null,label:"Sample budget pool (placeholder)"},version:"Sample brief v1",
+ minMax:"Sample min / max",platforms:"TT / IG / YT / FB",
  rules:[
- {id:"tb_url",kind:"block",label:"Caption includes TrackBusway.com",test:t=>/trackbusway\.com/i.test(t),fix:"TrackBusway.com"},
- {id:"tb_ad",kind:"block",label:"Hashtag #ad",test:t=>/#ad\b/i.test(t),fix:"#ad"},
- {id:"tb_cta",kind:"block",label:'Exact CTA "Plan your next layout at TrackBusway.com"',test:t=>t.includes("Plan your next layout at TrackBusway.com"),fix:"Plan your next layout at TrackBusway.com"},
+ {id:"tb_url",kind:"block",label:"Caption includes TrackBusway.com outside the CTA",test:t=>/trackbusway\.com/i.test(t.replace(TB_CTA_RE," ")),fix:"TrackBusway.com",fixNote:"The URL inside the CTA does not count — add a separate TrackBusway.com mention."},
+ {id:"tb_utm",kind:"block",label:"No UTM parameters on TrackBusway.com",test:t=>!/trackbusway\.com\/?\?[^\s]*utm_/i.test(t)&&!/trackbusway\.com\/?[^\s]*[?&]utm_(?:source|medium|campaign|content|term)/i.test(t),fail:"UTM parameters on TrackBusway.com — hard block. Use the bare TrackBusway.com.",strip:"utm"},
+ {id:"tb_ad",kind:"block",label:"Hashtag #ad",test:t=>/(^|[^\w#])#ad(?![\w])/i.test(t),fix:"#ad"},
+ {id:"tb_cta",kind:"block",label:'Exact CTA "'+TB_CTA+'" at the END of the caption',test:t=>/plan your next layout at trackbusway\.com[\s.!?]*(?:#ad\b[\s.!?]*)*$/i.test(t.trim()),fixKind:"cta-end",fix:TB_CTA,present:t=>/plan your next layout at trackbusway\.com/i.test(t)},
  {id:"tb_dur",kind:"block",label:"Duration 15–45s",dur:[15,45]},
- {id:"tb_mix",kind:"block",label:"Never mix T40 and T225",test:t=>!(/\bT40\b/i.test(t)&&/\bT225\b/i.test(t)),fail:"Both T40 and T225 mentioned — hard block."},
- {id:"tb_src",kind:"attest",label:"Supplied source only · logo + branding",ack:"Uses the supplied source with logo + branding"},
- {id:"tb_utm",kind:"info",label:"UTM link per brief · any page · audience 80%+ T1"}]},
-modo:{id:"modo",name:"Modo Rips",rate:"$1.50/1K",budget:{left:2132,total:120000,label:"$2,132 / $120,000 left"},version:"modo-rips · joined brief · 2026-12-24 11:27 ET · narrowed per Cassiopeia 3:16 PM ET",
- minMax:"min $2.25 TT/IG · $3 YT · max $350",platforms:"TT / IG / YT",
+ {id:"tb_mix",kind:"block",label:"Never mix 40A/T40 and 225A/T225 specs",test:t=>!(/\b(?:T40|40A)\b/i.test(t)&&/\b(?:T225|225A)\b/i.test(t)),fail:"Both 40A-family and 225A-family specs mentioned — hard block."},
+ {id:"tb_src",kind:"attest",label:"Supplied source only · logo + branding",ack:"Uses the supplied source with logo + branding"}]},
+modo:{id:"modo",name:"Modo Rips",rate:"Sample rate",budget:{left:null,total:null,label:"Sample budget pool (placeholder)"},version:"Sample brief v1",
+ minMax:"Sample min / max",platforms:"TT / IG / YT",
  rules:[
  {id:"mo_name",kind:"block",label:'Caption includes "Modo Rips"',test:t=>/modo rips/i.test(t),fix:"Modo Rips"},
- {id:"mo_ad",kind:"block",label:"Own #ad",test:t=>/#ad\b/i.test(t),fix:"#ad"},
+ {id:"mo_ad",kind:"block",label:"Own #ad",test:t=>/(^|[^\w#])#ad(?![\w])/i.test(t),fix:"#ad"},
  {id:"mo_ig",kind:"block",label:"Tag @modorips on Instagram",igOnly:true,test:t=>/@modorips\b/i.test(t),fix:"@modorips"},
- {id:"mo_win",kind:"block",label:"No win / free-money promises",test:t=>!/\b(guaranteed\s+win|free\s+money|win\s+cash|win\s+big|easy\s+money)\b/i.test(t),fail:"Win/free-money promise found — hard block."},
- {id:"mo_poke",kind:"block",label:"No Pokémon-affiliation claims",test:t=>!/\b(official\s+pok[eé]mon|pok[eé]mon\s+partner|works\s+with\s+pok[eé]mon|affiliated\s+with\s+pok[eé]mon|sponsored\s+by\s+pok[eé]mon)\b/i.test(t),fail:"Pokémon-affiliation claim found — hard block."},
- {id:"mo_buy",kind:"block",label:"No purchase / deposit / promo CTA",test:t=>!/\b(buy|purchase|shop|order now|sign ?up|deposit|use code|promo code)\b/i.test(t),fail:"Purchase/deposit/promo CTA wording found — hard block."},
+ {id:"mo_win",kind:"block",label:"No win / free-money promises",test:t=>!/\b(you\s+will\s+win|you'?ll\s+win|win\s+guaranteed|guaranteed\s+win|free\s+money|free\s+cash|win\s+cash|win\s+big|easy\s+money|guaranteed\s+(?:money|cash|payout))\b/i.test(t)&&!/\b(?:earn|make|get|win)\s*\$\s*\d/i.test(t),fail:"Win/free-money promise found — hard block."},
+ {id:"mo_poke",kind:"block",label:"No Pokémon-affiliation claims",test:t=>!new RegExp("\\b(official\\s+"+PK+"|"+PK+"\\s+(?:partner|approved|official)|works\\s+with\\s+"+PK+"|affiliated\\s+with\\s+"+PK+"|sponsored\\s+by\\s+"+PK+"|partnered\\s+with\\s+"+PK+"|(?:in\\s+)?partnership\\s+with\\s+"+PK+"|collab(?:oration)?\\s+with\\s+"+PK+"|"+PK+"\\s+collab)","i").test(t),fail:"Pokémon-affiliation claim found — hard block."},
+ {id:"mo_buy",kind:"block",label:"No purchase / deposit / promo CTA",test:t=>!/\b(buy\s+now|buy|purchase|order\s+now|sign\s*up|deposit|use\s+code|promo\s+code|link\s+in\s+(?:my\s+|our\s+)?bio|download|claim\s+(?:your\s+|the\s+)?bonus|redeem\s+(?:your\s+|the\s+)?code|add\s+funds|shop\s+now|shop\s+here|shop\s+at|shop\s+modo|shop\s+the|go\s+shop)\b/i.test(t),fail:"Purchase/deposit/promo CTA wording found — hard block."},
+ {id:"mo_prof",kind:"block",label:"No profanity",test:t=>!PROFANITY.test(t),fail:"Profanity found — hard block."},
  {id:"mo_win_warn",kind:"warn",label:'Bare "win" / "jackpot" wording (warning only)',test:t=>/\b(win|jackpot)\b/i.test(t),fail:"Bare win/jackpot wording found — warning only, review before posting; not a hard block."},
- {id:"mo_poke_warn",kind:"warn",label:"Pokémon names (warning only)",test:t=>/pok[eé]mon|\bpikachu\b|\bcharizard\b/i.test(t),fail:"Pokémon name found — warning only (footage may show Pikachu costumes); not a hard block unless it claims affiliation."},
+ {id:"mo_poke_warn",kind:"warn",label:"Pokémon names (warning only)",test:t=>new RegExp(PK+"|\\bpikachu\\b|\\bcharizard\\b","i").test(t),fail:"Pokémon name found — warning only (footage may show Pikachu costumes); not a hard block unless it claims affiliation."},
  {id:"mo_src",kind:"attest",label:"Supplied 72s source only",ack:"Uses the supplied 72s source only"},
  {id:"mo_cap",kind:"cap",label:"ClipFarm caution: small test only, 1–2 clips until first approval + payout lands",cap:2}]}
 };
@@ -449,7 +462,15 @@ const CANDS=[
 ];
 CANDS.forEach(c=>{c.start=0;c.end=c.dur;c.src=Math.max(60,c.dur+10)});
 const candById=id=>CANDS.find(c=>c.id===Number(id));
-const QUEUE=[]; /* in-memory dry-run queue items */
+const QUEUE=[]; /* dry-run queue items, persisted in localStorage (demo state only) */
+const STORE_KEY="clipping-studio-v2-demo-state";
+function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify({v:1,queue:QUEUE.map(q=>({...q,created:q.created.toISOString(),slotTime:q.slotTime.toISOString(),submitted:q.submitted?q.submitted.toISOString():null})),status:Object.fromEntries(CANDS.map(c=>[c.id,c.status]))}))}catch(e){}}
+function loadState(){try{const raw=localStorage.getItem(STORE_KEY);if(!raw)return;const d=JSON.parse(raw);if(!d||d.v!==1)return;
+ (d.queue||[]).forEach(q=>{if(!q||!q.evidence||!q.evidence.campaign)return;QUEUE.push({...q,created:new Date(q.created),slotTime:new Date(q.slotTime),submitted:q.submitted?new Date(q.submitted):null})});
+ if(d.status)CANDS.forEach(c=>{if(["proposed","accepted","rejected"].includes(d.status[c.id]))c.status=d.status[c.id]});
+}catch(e){}}
+function resetDemoState(){try{localStorage.removeItem(STORE_KEY)}catch(e){} location.hash="#queue"; location.reload()}
+loadState();
 
 /* keyframe art: inline SVG, 9:16, distinct per candidate */
 function keyframe(c){
@@ -471,7 +492,7 @@ function renderNav(){
 const cur=id=>view===id||(id==="streamers"&&view==="detail");
 const qn=QUEUE.length?'<span class="cnt num">'+QUEUE.length+'</span>':"";
 $("#tabbar").innerHTML=NAV.map(([id,l,ic])=>'<button class="tab" data-go="'+id+'" aria-current="'+(cur(id)?"page":"false")+'">'+icon(ic,21)+(id==="queue"?"Queue":l)+(id==="queue"?qn:"")+'</button>').join("");
-$("#snav").innerHTML=NAV.map(([id,l,ic])=>'<button class="snav" data-go="'+id+'" aria-current="'+(cur(id)?"page":"false")+'">'+icon(ic,19)+(id==="queue"?"Queue &amp; Vault":l)+(id==="queue"&&QUEUE.length?' <span class="badge y num" style="margin-left:auto">'+QUEUE.length+'</span>':"")+'</button>').join("");
+$("#snav").innerHTML=NAV.map(([id,l,ic])=>'<button class="snav" data-go="'+id+'" aria-current="'+(cur(id)?"page":"false")+'">'+icon(ic,19)+(id==="queue"?"Queue & Vault":l)+(id==="queue"&&QUEUE.length?' <span class="badge y num" style="margin-left:auto">'+QUEUE.length+'</span>':"")+'</button>').join("");
 bindGo();
 }
 function bindGo(){$$("[data-go]").forEach(b=>{if(!b.dataset.bound){b.dataset.bound="1";b.onclick=()=>go(b.dataset.go)}})}
@@ -483,18 +504,18 @@ renderNav();window.scrollTo({top:0});if(!keepHash)history.replaceState(null,"","
 function counts(){return{proposed:CANDS.filter(c=>c.status==="proposed").length,accepted:CANDS.filter(c=>c.status==="accepted").length,rejected:CANDS.filter(c=>c.status==="rejected").length,queued:QUEUE.length,live:STREAMERS.length}}
 function renderDashboard(){
 const n=counts();const top=CANDS.filter(c=>c.status==="proposed").sort((a,b)=>b.score-a.score)[0];
-$("#hero").innerHTML=top?'<div class="t-micro c3">Highest score waiting</div><div style="display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:6px"><div class="score num">'+top.score.toFixed(1)+'<small> /100</small></div><div style="flex:1;min-width:180px"><div class="t-head">'+esc(top.headline)+' <span class="badge num">#'+top.id+'</span></div><div class="t-foot c2">'+esc(top.expl)+' '+top.dur+'s · '+top.platform+' sample.</div></div></div><div class="actions"><button class="btn btn-p" data-go="candidates">Review candidates</button><button class="btn btn-s" data-edit="'+top.id+'">Edit #'+top.id+'</button><button class="btn btn-s" data-approve="'+top.id+'">'+icon("check",16)+' Approve &amp; Post</button></div>'
-:'<div class="t-micro c3">Nothing waiting</div><div class="t-head" style="margin-top:6px">All proposed candidates have a decision.</div><div class="actions"><button class="btn btn-s" data-go="queue">Open Queue &amp; Vault</button></div>';
+$("#hero").innerHTML=top?'<div class="t-micro c3">Highest score waiting</div><div style="display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:6px"><div class="score num">'+top.score.toFixed(1)+'<small> /100</small></div><div style="flex:1;min-width:180px"><div class="t-head">'+esc(top.headline)+' <span class="badge num">#'+top.id+'</span></div><div class="t-foot c2">'+esc(top.expl)+' '+top.dur+'s · '+top.platform+' sample.</div></div></div><div class="actions"><button class="btn btn-p" data-go="candidates">Review candidates</button><button class="btn btn-s" data-edit="'+top.id+'">Edit #'+top.id+'</button><button class="btn btn-s" data-approve="'+top.id+'">'+icon("check",16)+' Approve & Post</button></div>'
+:'<div class="t-micro c3">Nothing waiting</div><div class="t-head" style="margin-top:6px">All proposed candidates have a decision.</div><div class="actions"><button class="btn btn-s" data-go="queue">Open Queue & Vault</button></div>';
 $("#stats").innerHTML=[
 ["proposed",n.proposed,"Proposed","Waiting on your call","Open proposed ›"],
 ["live",n.live,"Live now","Twitch + Kick sample pool","Who is live ›"],
-["queued",n.queued,"Queued / Ready",n.accepted+" accepted · dry-run queue","Open Queue &amp; Vault ›"],
-["cost","$0","Cost to run","No meter · clips never expire",""]
+["queued",n.queued,"Queued / Ready",n.accepted+" accepted · dry-run queue","Open Queue & Vault ›"],
+["cost","$0","Cost to run","No meter · dry-run preview",""]
 ].map(([k,v,l,d,g])=>'<button class="stat" data-stat="'+k+'"'+(k==="cost"?" disabled":"")+'><span class="v num">'+v+'</span><span class="l">'+l+'</span><span class="d">'+d+'</span>'+(g?'<span class="go">'+g+'</span>':"")+'</button>').join("");
 $$("[data-stat]").forEach(b=>b.onclick=()=>{const k=b.dataset.stat;if(k==="proposed"){candFilter="proposed";go("candidates")}else if(k==="live")go("streamers");else if(k==="queued")go("queue")});
 $("#pipeline").innerHTML='<button class="row" data-go="candidates"><span class="grow"><b>Candidates</b><span>'+n.proposed+' proposed'+(top?' · top score '+top.score.toFixed(1)+'/100':"")+'</span></span><span class="badge '+(n.proposed?"warn":"ok")+'">'+(n.proposed?"Needs review":"Clear")+'</span><span class="chev">›</span></button>'
 +'<button class="row" data-go="streamers"><span class="grow"><b>Streamers</b><span>'+n.live+' live · YouTube lane degraded, Twitch/Kick fresh</span></span><span class="badge live">Live</span><span class="chev">›</span></button>'
-+'<button class="row" data-go="queue"><span class="grow"><b>Queue &amp; Vault</b><span>'+n.queued+' queued dry-run'+(n.queued===1?"":"s")+' · evidence snapshots saved</span></span><span class="chev">›</span></button>'
++'<button class="row" data-go="queue"><span class="grow"><b>Queue & Vault</b><span>'+n.queued+' queued dry-run'+(n.queued===1?"":"s")+' · evidence snapshots saved</span></span><span class="chev">›</span></button>'
 +'<button class="row" data-go="editor"><span class="grow"><b>Editor</b><span>Trim · safe-zone overlay · Campaign Brief Lock</span></span><span class="chev">›</span></button>';
 bindGo();bindCandActions($("#hero"));
 }
@@ -516,7 +537,7 @@ $("#cand-list").innerHTML=list.map(c=>'<article class="card" data-cand="'+c.id+'
 +'<div style="flex:1;min-width:0"><h3>'+esc(c.headline)+'</h3><div class="meta">Sample streamer · '+c.platform+' · '+esc(CAMPAIGNS[c.campaign].name)+'</div>'+subsHTML(c)+'</div>'
 +'<div class="scorebadge"><div class="v num">'+c.score.toFixed(1)+'</div><div class="l">/ 100</div></div></div>'
 +'<p class="quote">“'+esc(c.quote)+'”</p><p class="expl">'+esc(c.expl)+'</p><div class="actions">'
-+(c.status==="accepted"?'<button class="btn btn-s" data-go="queue">View in Queue</button>':'<button class="btn btn-p" data-approve="'+c.id+'">'+icon("check",16)+' Approve &amp; Post</button>')
++(c.status==="accepted"?'<button class="btn btn-s" data-go="queue">View in Queue</button>':'<button class="btn btn-p" data-approve="'+c.id+'">'+icon("check",16)+' Approve & Post</button>')
 +'<button class="btn btn-s" data-edit="'+c.id+'">Edit</button>'
 +(c.status==="proposed"?'<button class="btn btn-g" data-reject="'+c.id+'">Reject</button>':'<span class="badge '+(c.status==="accepted"?"ok":"warn")+'" style="align-self:center">'+c.status+'</span>')
 +'</div></article>').join("");
@@ -525,7 +546,7 @@ bindCandActions($("#cand-list"));bindGo();
 function bindCandActions(root){
 root.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>openSheet(candById(b.dataset.approve)));
 root.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>loadEditor(candById(b.dataset.edit)));
-root.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>{const c=candById(b.dataset.reject);c.status="rejected";renderCands();renderDashboard();toast("Rejected #"+c.id+" in demo — nothing was sent")});
+root.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>{const c=candById(b.dataset.reject);c.status="rejected";saveState();renderCands();renderDashboard();toast("Rejected #"+c.id+" in demo — nothing was sent")});
 }
 $("#cand-search").addEventListener("input",renderCands);
 $("#cand-reset").onclick=()=>{candFilter="proposed";$("#cand-search").value="";renderCands()};
@@ -606,7 +627,7 @@ for(const r of C.rules){
  const targets=r.igOnly?captions.filter(c=>c.leg==="Instagram"):captions;
  const bad=targets.filter(c=>!r.test(c.text));
  const ok=bad.length===0;
- checks.push({st:ok?"pass":"block",label:r.label,note:ok?"Found in "+(r.igOnly?"the Instagram caption":"every caption"):(r.fail||"Missing in ")+(!ok&&!r.fail?bad.map(c=>c.leg).join(", "):""),fix:ok?null:r.fix||null,strip:ok?null:r.strip||null,rule:r.id});
+ checks.push({st:ok?"pass":"block",label:r.label,note:ok?"Found in "+(r.igOnly?"the Instagram caption":"every caption"):(r.fail||"Missing in ")+(!ok&&!r.fail?bad.map(c=>c.leg).join(", "):"")+(r.fixNote&&!ok?" "+r.fixNote:""),fix:ok?null:r.fix||null,strip:ok?null:r.strip||null,rule:r.id,fixKind:r.fixKind||null,fixNote:ok?null:r.fixNote||null});
 }
 return{checks,blocked:checks.some(c=>c.st==="block")}
 }
@@ -653,7 +674,7 @@ function renderEditorBrief(){
  $("#ed-brief").innerHTML=briefHead(C)+(C.id!=="organic"?'<div class="brief-meta"><span class="badge '+(blocks?"bad":"ok")+'">'+(blocks?blocks+" hard block"+(blocks>1?"s":""):"Caption checks pass")+'</span></div>':"")+'<div style="margin-top:6px">'+checksHTML(shown)+'</div>';
  const wm=c.campaign==="carvana"||c.campaign==="trackbusway";
  $("#stage-wm").classList.toggle("on",wm);
- $("#wm-note").textContent=wm?C.name+" requires the official logo / branding"+(c.campaign==="carvana"?" in the first 3s plus a persistent watermark":"")+".":"None for organic clips. $0 · no meter · clips never expire";
+ $("#wm-note").textContent=wm?C.name+" requires the official logo / branding"+(c.campaign==="carvana"?" in the first 3s plus a persistent watermark":"")+".":"None for organic clips. $0 · no meter";
  $("#wm-badge").textContent=wm?"Brief":"Clean";$("#wm-badge").className="badge "+(wm?"y":"ok");
 }
 $("#editor-export").onclick=()=>{$("#editor-msg").textContent="Demo export of #"+editorCand.id+": in the private studio this renders 1080×1920 with burned captions and normalized loudness. Nothing rendered or sent here.";toast("Demo export noted — nothing sent")};
@@ -680,16 +701,28 @@ function renderSZ(){
 $$("#sz-seg button").forEach(b=>b.onclick=()=>{szMode=b.dataset.sz;renderSZ()});
 
 /* ---------- Approve & Post sheet ---------- */
-function defaultAcks(id){const a={};CAMPAIGNS[id].rules.filter(r=>r.kind==="attest").forEach(r=>a[r.id]=true);return a}
-const HANDLES=[{h:"@visionariezzz",locked:false},{h:"@clipdemo_main",locked:false},{h:"@personal_offlimits",locked:true}];
+function defaultAcks(id){const a={};CAMPAIGNS[id].rules.filter(r=>r.kind==="attest").forEach(r=>a[r.id]=false);return a}
+const HANDLES=[{h:"@sample_clipper_a",locked:false},{h:"@sample_clipper_b",locked:false},{h:"@sample_offlimits",locked:true}];
 const LEGS=[
-{name:"Instagram",on:true,handle:"@visionariezzz",override:null,expand:false},
-{name:"TikTok",on:false,handle:"@clipdemo_main",override:null,expand:false},
-{name:"X",on:false,handle:"@clipdemo_main",override:null,expand:false},
-{name:"YouTube Shorts",on:false,handle:"@clipdemo_main",override:null,expand:false}
+{name:"Instagram",on:true,handle:"@sample_clipper_a",override:null,expand:false},
+{name:"TikTok",on:false,handle:"@sample_clipper_b",override:null,expand:false},
+{name:"X",on:false,handle:"@sample_clipper_b",override:null,expand:false},
+{name:"YouTube Shorts",on:false,handle:"@sample_clipper_b",override:null,expand:false}
 ];
 const RIGHTS=[["own","My own footage"],["licensed","Licensed"],["campaign","Campaign-supplied"],["fairuse","Fair-use commentary"]];
 let attestation=null,sheetCand=CANDS[0],sheetCamp="organic",acks=defaultAcks("organic"),queuedItem=null,fromEditor=false,slot="next";
+/* ---------- Pre-queue pacing + duplicate + caption-word checks ---------- */
+const H3=3*3600e3;
+const HYPE_RE=/\b(insane|crazy|unbelievable|mind[\s-]?blown|you\s+won['\u2019]?t\s+believe|click\s+now)\b/i;
+function legHistory(l){return QUEUE.flatMap(q=>(q.evidence.legs||[]).filter(x=>x.platform===l.name&&x.handle===l.handle).map(()=>({id:q.id,t:q.slotTime,candId:q.candId})))}
+function legalSlot(now){let latest=null;legsOn().forEach(l=>legHistory(l).forEach(p=>{if(latest===null||p.t>latest)latest=p.t}));
+ if(latest===null)return slot==="now"?now:nextSlotTime(now);
+ return new Date(Math.max(now.getTime(),latest.getTime()+H3))}
+function chosenSlotTime(now){now=now||new Date();return slot==="next"?nextSlotTime(now):slot==="now"?now:legalSlot(now)}
+function pacingClashes(t){const out=[];legsOn().forEach(l=>legHistory(l).forEach(p=>{if(Math.abs(p.t-t)<H3)out.push({leg:l.name,handle:l.handle,id:p.id,t:p.t})}));return out}
+function dupHits(){if(!sheetCand)return[];const out=[];legsOn().forEach(l=>{QUEUE.forEach(q=>{if(q.candId===sheetCand.id&&(q.evidence.legs||[]).some(x=>x.platform===l.name&&x.handle===l.handle))out.push({leg:l.name,handle:l.handle,id:q.id})})});return out}
+function hypeHits(){const caps=[{leg:"Caption draft",text:$("#cap-draft").value}].concat(legsOn().filter(l=>l.override&&l.override.trim()).map(l=>({leg:l.name+" override",text:l.override})));
+ return caps.map(c=>{const m=c.text.match(new RegExp(HYPE_RE.source,"gi"));return m?{leg:c.leg,words:[...new Set(m.map(w=>w.toUpperCase()))]}:null}).filter(Boolean)}
 const legsOn=()=>LEGS.filter(l=>l.on);
 const legCaption=l=>(l.override!=null&&l.override.trim()!=="")?l.override:$("#cap-draft").value;
 function sheetCaptions(){const on=legsOn();return on.length?on.map(l=>({leg:l.name,text:legCaption(l)})):[{leg:"Caption",text:$("#cap-draft").value}]}
@@ -709,37 +742,56 @@ function renderSheetChecks(){
 const C=CAMPAIGNS[sheetCamp];const on=legsOn();
 const res=evalBrief(sheetCamp,sheetCaptions(),sheetDur(),acks,on.map(l=>l.name));
 const locked=on.filter(l=>HANDLES.find(h=>h.h===l.handle&&h.locked));
+const nowT=new Date();const slotT=chosenSlotTime(nowT);
+const clashes=queuedItem?[]:pacingClashes(slotT);
+const dups=queuedItem?[]:dupHits();
+const hype=hypeHits();
+const legal=legalSlot(nowT);
+$("#slot-note").textContent="Selected slot: "+fmtET(slotT)+(clashes.length?" · clashes with 3-hour pacing":"")+(on.length&&QUEUE.length?" · next legal slot for selected accounts: "+fmtET(legal):"");
 const rows=[
-["pass","Watermark",sheetCamp==="carvana"?"Campaign watermark required by brief — confirmed via brief checklist":"Clean — no studio watermark burned into the clip"],
-["pass","Duplicate check","Not posted before on any selected leg"],
+["info","Watermark","Sample check (preview only) · not connected to a renderer, no live video scan"+(sheetCamp==="carvana"||sheetCamp==="trackbusway"?" — "+C.name+" logo/branding is confirmed by the brief checkbox below":"")],
+[dups.length?"block":"pass","Duplicate check",dups.length?"Already queued on the same account: "+dups.map(d=>"#"+sheetCand.id+" on "+d.leg+" "+d.handle+" ("+d.id+")").join(" · ")+" — remove the duplicate leg or pick another account":"Real check: candidate #"+(sheetCand?sheetCand.id:"")+" not yet queued on any selected (platform, account)"],
 [on.length===0?"block":locked.length?"block":"pass","Accounts",on.length===0?"No leg selected — pick at least one platform":locked.length?"Off-limits account selected":on.map(l=>l.name+" → "+l.handle).join(" · ")],
-["pass","Caption words","No banned hype words in the draft"]
+[hype.length?"block":"pass","Caption words",hype.length?"Banned hype words found: "+hype.map(h=>h.words.join(", ")+" ("+h.leg+")").join(" · ")+" — remove them":"Real check: no banned hype words (INSANE, CRAZY, UNBELIEVABLE, MIND BLOWN, YOU WON'T BELIEVE, CLICK NOW) in the caption draft or overrides"],
+[on.length&&clashes.length?"block":"pass","3-hour pacing (pre-queue)",!on.length?"No leg selected":clashes.length?"Clash within 3h of "+fmtET(slotT)+": "+clashes.map(c=>c.leg+" "+c.handle+" already has "+c.id+" @ "+fmtET(c.t)).join(" · ")+" — tap \"Use next legal slot (+3h)\" ("+fmtET(legal)+")":"No selected (platform, account) has a queued post within 3h of "+fmtET(slotT)]
 ];
 const rights=attestation?["pass","Rights","Attested: "+RIGHTS.find(r=>r[0]===attestation)[1]+" — recorded with timestamp, source record unchanged"]:["block","Rights","Rights aren't confirmed for this clip yet — pick how you have rights below, or it stays blocked and nothing posts"];
-const ic={pass:"✓",block:"✕"};
+const ic={pass:"✓",block:"✕",info:"·",flag:"!"};
+const lab={pass:"Pass",block:"Blocked",info:"Sample",flag:"Flag"};
 $("#sh-brief").innerHTML=briefHead(C)+'<div style="margin-top:6px">'+checksHTML(res.checks)+'</div>';
-$("#safety").innerHTML=rows.concat([rights]).map(([st,t,n])=>'<div class="chk '+st+'"><span class="ic">'+ic[st]+'</span><span><b>'+t+' · '+(st==="pass"?"Pass":"Blocked")+'</b><span class="n">'+esc(n)+'</span></span></div>').join("");
+$("#safety").innerHTML=rows.concat([rights]).map(([st,t,n])=>'<div class="chk '+st+'" data-safety="'+esc(t)+'"><span class="ic">'+ic[st]+'</span><span><b>'+esc(t)+' · '+lab[st]+'</b><span class="n">'+esc(n)+'</span></span></div>').join("");
 const att=C.rules.filter(r=>r.kind==="attest");
-$("#acks-block").innerHTML=att.length?'<label class="fl">Brief confirmations</label><div class="acks">'+att.map(r=>'<label class="ack"><input type="checkbox" data-ack="'+r.id+'"'+(acks[r.id]?" checked":"")+'><span>'+esc(r.ack)+'</span></label>').join("")+'</div>':"";
+$("#acks-block").innerHTML=att.length?'<label class="fl">Brief confirmations</label><div class="acks">'+att.map(r=>'<label class="ack"><input type="checkbox" data-ack="'+r.id+'"'+(acks[r.id]?" checked":"")+'><span>'+esc(r.ack)+'</span></label>').join("")+'</div><p class="t-cap c3" style="margin:6px 0 0">Each box starts unchecked — tick every one yourself before queueing.</p>':"";
 $$("[data-ack]").forEach(x=>x.onchange=()=>{acks[x.dataset.ack]=x.checked;renderSheetChecks()});
 $("#rights-group").innerHTML=RIGHTS.map(([id,l])=>'<button class="rchip" role="radio" aria-checked="'+(attestation===id)+'" data-checked="'+(attestation===id)+'" data-rights="'+id+'">'+(attestation===id?icon("check",15):"")+l+'</button>').join("");
 $$("[data-rights]").forEach(b=>b.onclick=()=>{attestation=b.dataset.rights;renderSheetChecks()});
-/* fix buttons for missing required tokens / forbidden tags */
-const fixes=res.checks.filter(c=>c.st==="block"&&(c.fix||c.strip));
-$("#cap-fix").innerHTML=fixes.map(c=>c.fix?'<button class="btn btn-s btn-sm" data-fix="'+esc(c.fix)+'">+ '+esc(c.fix)+'</button>':'<button class="btn btn-s btn-sm" data-strip="'+c.rule+'">Remove #paidad</button>').join("");
-$$("[data-fix]").forEach(b=>b.onclick=()=>{const t=$("#cap-draft");t.value=(t.value.trim()+" "+b.dataset.fix).trim();LEGS.forEach(l=>{if(l.override)l.override=(l.override.trim()+" "+b.dataset.fix).trim()});renderSheet()});
-$$("[data-strip]").forEach(b=>b.onclick=()=>{const t=$("#cap-draft");t.value=t.value.replace(/#paidad\b/ig,"").replace(/\s{2,}/g," ").trim();LEGS.forEach(l=>{if(l.override)l.override=l.override.replace(/#paidad\b/ig,"").trim()});renderSheet()});
+/* fix buttons for missing required tokens */
+const fixes=res.checks.filter(c=>c.st==="block"&&c.fix);
+const seen=new Set();
+$("#cap-fix").innerHTML=fixes.filter(c=>{if(seen.has(c.fix))return false;seen.add(c.fix);return true}).map(c=>c.fixKind==="cta-end"?'<button class="btn btn-s btn-sm" data-cta-end="1">Move CTA to end: '+esc(c.fix)+'</button>':'<button class="btn btn-s btn-sm" data-fix="'+esc(c.fix)+'">+ '+esc(c.fix)+'</button>').join("")
+ +(on.length&&clashes.length&&slot!=="legal"?'<button class="btn btn-y btn-sm" data-legal="1">Use next legal slot (+3h) · '+esc(fmtET(legal))+'</button>':"");
+$$("[data-fix]").forEach(b=>b.onclick=()=>{const f=b.dataset.fix;const add=v=>{v=(v||"").trim();
+  if(sheetCamp==="trackbusway"){const m=v.match(/^(.*?)(\s*plan your next layout at trackbusway\.com[\s.!?]*(?:#ad\b[\s.!?]*)*)$/i);if(m)return (m[1].trim()+" "+f+" "+m[2].trim()).trim()}
+  return (v+" "+f).trim()};
+ const t=$("#cap-draft");t.value=add(t.value);LEGS.forEach(l=>{if(l.override&&l.override.trim())l.override=add(l.override)});renderSheet()});
+$$("[data-cta-end]").forEach(b=>b.onclick=()=>{const mv=v=>{let x=(v||"").replace(/plan your next layout at trackbusway\.com/ig," ").replace(/[ \t]{2,}/g," ").trim();const m=x.match(/^(.*?)((?:\s*#ad\b[\s.!?]*)+)$/i);if(m)return (m[1].trim()+" "+TB_CTA+" "+m[2].trim()).trim();return (x+" "+TB_CTA).trim()};
+ const t=$("#cap-draft");t.value=mv(t.value);LEGS.forEach(l=>{if(l.override&&l.override.trim())l.override=mv(l.override)});renderSheet()});
+$$("#cap-fix [data-legal]").forEach(b=>b.onclick=useLegalSlot);
 const btn=$("#confirm-btn");
 if(queuedItem){btn.disabled=false;btn.textContent="View in Queue & Vault";$("#block-reason").textContent="Dry-run queued in demo · nothing posted";return res}
 const reasons=[];
-if(res.blocked)reasons.push("brief hard block");
+if(res.blocked)reasons.push("brief hard block / unchecked brief confirmation");
 if(on.length===0||locked.length)reasons.push("account/leg");
+if(dups.length)reasons.push("duplicate leg");
+if(hype.length)reasons.push("banned caption words");
+if(on.length&&clashes.length)reasons.push("3-hour pacing clash");
 if(!attestation)reasons.push("rights attestation");
 btn.disabled=reasons.length>0;
-btn.textContent=reasons.length?(res.blocked?"Brief Lock blocked — fix the checks above":!attestation?"Pick how you have rights to queue":"Pick at least one allowed leg"):"Queue dry-run (demo)";
+btn.textContent=reasons.length?(res.blocked?"Brief Lock blocked — fix the checks above":on.length&&clashes.length?"Pacing clash — use next legal slot":!attestation?"Pick how you have rights to queue":"Blocked — fix the safety checks above"):"Queue dry-run (demo)";
 $("#block-reason").textContent=reasons.length?"Blocked until: "+reasons.join(", "):"$0 · dry-run in this preview · nothing posts";
 return res;
 }
+function useLegalSlot(){slot="legal";$$("#slot-seg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.slot==="legal"));renderSheetChecks()}
 function renderSheet(){renderLegs();renderSheetChecks();renderTimeline(queuedItem?queuedItem.stage:"Draft")}
 function renderTimeline(stage,target){
 const idx=TL.indexOf(stage);const el=target||$("#timeline");
@@ -747,9 +799,9 @@ el.innerHTML=TL.map((t,i)=>'<div class="tl '+(i<idx?"done":i===idx?(stage==="Pai
 }
 $("#cap-draft").addEventListener("input",()=>{renderSheetChecks()});
 $("#sh-campaign").addEventListener("change",e=>{sheetCamp=e.target.value;sheetCand.campaign=sheetCamp;acks=defaultAcks(sheetCamp);renderSheet()});
-$$("#slot-seg button").forEach(b=>b.onclick=()=>{slot=b.dataset.slot;$$("#slot-seg button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$$("#slot-seg button").forEach(b=>b.onclick=()=>{slot=b.dataset.slot;$$("#slot-seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderSheetChecks()});
 function openSheet(c,editor){
-if(!c)return;sheetCand=c;fromEditor=!!editor;attestation=null;acks={};queuedItem=null;
+if(!c)return;sheetCand=c;fromEditor=!!editor;attestation=null;acks={};queuedItem=null;slot="next";$$("#slot-seg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.slot==="next"));
 sheetCamp=c.campaign||"organic";
 if(editor){c.caption=$("#ed-postcap").value;c.campaign=$("#ed-campaign").value;sheetCamp=c.campaign}
 acks=defaultAcks(sheetCamp);
@@ -772,7 +824,8 @@ $("#confirm-btn").onclick=()=>{
 if(queuedItem){closeSheet();go("queue");return}
 const res=renderSheetChecks();if($("#confirm-btn").disabled)return;
 const c=sheetCand;const C=CAMPAIGNS[sheetCamp];const now=new Date();
-const slotTime=slot==="next"?nextSlotTime(now):now;
+const slotTime=chosenSlotTime(now);
+if(pacingClashes(slotTime).length||dupHits().length||hypeHits().length){renderSheetChecks();return}
 const on=legsOn();
 const caps={};on.forEach(l=>caps[l.name]=legCaption(l));
 const tags=[...new Set((Object.values(caps).join(" ").match(/#[\p{L}\p{N}_]+/gu)||[]))];
@@ -783,7 +836,7 @@ const ev={
  evidence_id:"EV-"+id,queue_id:id,dry_run:true,posted:false,
  candidate:{id:c.id,headline:c.headline.replace(/[“”]/g,""),platform:c.platform,score:c.score},
  campaign:{id:C.id,name:C.name,brief_version:C.version,rate_per_1k:C.rate,
-   budget_snapshot:C.budget?{remaining_usd:C.budget.left,total_usd:C.budget.total,label:C.budget.label,as_of:"2026-12-24T11:27:00-05:00",source:"Cassiopeia joined-brief bank"}:null},
+   budget_snapshot:C.budget?{remaining_usd:null,total_usd:null,label:C.budget.label,sample:true,source:"Sample placeholder — real budget not shown in public preview"}:null},
  clip:{trim_start_s:c.start,trim_end_s:c.end,duration_s:+(c.end-c.start).toFixed(1)},
  caption_draft:$("#cap-draft").value,
  captions_by_leg:caps,hashtags:tags,mentions:mentions,
@@ -797,7 +850,7 @@ const ev={
 };
 const item={id,candId:c.id,headline:c.headline,campaign:C.id,stage:"Queued",created:now,slotTime,evidence:ev,submitted:null};
 QUEUE.push(item);queuedItem=item;
-c.status="accepted";
+c.status="accepted";saveState();
 renderCands();renderDashboard();renderNav();
 renderTimeline("Queued");
 $("#sheet-msg").textContent="Queued "+id+" — approved dry-run (demo) for #"+c.id+". Evidence snapshot saved. Same job on double-tap, no duplicate. Nothing was posted; this preview cannot post.";
@@ -858,12 +911,13 @@ $("#queue-list").innerHTML=list.map(q=>'<article class="qitem" data-qid="'+q.id+
 +(q.stage==="Queued"?'<div class="actions"><button class="btn btn-s btn-sm" data-submit="'+q.id+'">Mark submitted (demo)</button></div>':q.stage==="Submitted"?'<div class="actions"><button class="btn btn-s btn-sm" data-review="'+q.id+'">Move to 72h Review (demo)</button></div>':"")
 +evidenceCard(q)+'</article>').join("");
 bindEvidence($("#queue-list"));bindGo();
-$$("[data-submit]").forEach(b=>b.onclick=()=>{const q=QUEUE.find(x=>x.id===b.dataset.submit);const now=new Date();q.stage="Submitted";q.submitted=now;q.evidence.timeline.submitted_at_et=isoET(now);q.evidence.timeline.review_ends_at_et=isoET(new Date(now.getTime()+72*3600e3));q.evidence.timeline.stage="Submitted";renderQueue();toast(q.id+" marked submitted in demo — 72h clock started")});
-$$("[data-review]").forEach(b=>b.onclick=()=>{const q=QUEUE.find(x=>x.id===b.dataset.review);q.stage="72h Review";q.evidence.timeline.stage="72h Review";renderQueue()});
+$$("[data-submit]").forEach(b=>b.onclick=()=>{const q=QUEUE.find(x=>x.id===b.dataset.submit);const now=new Date();q.stage="Submitted";q.submitted=now;q.evidence.timeline.submitted_at_et=isoET(now);q.evidence.timeline.review_ends_at_et=isoET(new Date(now.getTime()+72*3600e3));q.evidence.timeline.stage="Submitted";saveState();renderQueue();toast(q.id+" marked submitted in demo — 72h clock started")});
+$$("[data-review]").forEach(b=>b.onclick=()=>{const q=QUEUE.find(x=>x.id===b.dataset.review);q.stage="72h Review";q.evidence.timeline.stage="72h Review";saveState();renderQueue()});
 }
 setInterval(()=>{if(view==="queue")$$("[data-countdown]").forEach(el=>{const q=QUEUE.find(x=>x.id===el.dataset.countdown);if(q)el.textContent=countdown(q)})},60000);
 
 /* ---------- Init ---------- */
+$("#reset-demo").onclick=()=>{resetDemoState()};
 $("#ed-campaign").innerHTML=campOptions("organic");
 renderCands();renderStreamers();renderCGL();renderDashboard();renderSZ();syncTrim();
 loadEditorStateOnly();
