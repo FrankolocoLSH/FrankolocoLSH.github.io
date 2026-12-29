@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Magnolia & Main Plumbing is fictional. Phone (850) 555-0142 is in the reserved 555-01xx fictional range. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sample site for a local plumber | Hayman Empire</title>
+<meta name="description" content="A sample plumber website built by Hayman Empire. Magnolia &amp; Main Plumbing is a fictional business used for demonstration only.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Fraunces";src:url("assets/fonts/fraunces.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("assets/fonts/fraunces-italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("assets/fonts/dmsans.woff2") format("woff2");font-weight:100 1000;font-display:swap}
+:root{--navy:#12283A;--navy2:#1B3A52;--copper:#C2703E;--copper2:#A85A2E;--cream:#F7F3EC;--sand:#EFE7DA;--ink:#17222B;--muted:#56636D;--line:#E2D9CB;--display:"Fraunces",Georgia,serif;--body:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.6;font-size:16.5px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:460;letter-spacing:-.02em;line-height:1.06;margin:0}
+p{margin:0}
+a{color:inherit}
+svg{display:block;max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.sample-banner{background:#1d1a12;color:#F3E3C3;font-size:.8rem;letter-spacing:.08em;text-align:center;padding:8px 16px;font-weight:600}
+.sample-banner b{color:#fff;letter-spacing:.14em;text-transform:uppercase;margin-right:8px}
+.top{background:var(--cream);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:18px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .m{width:40px;height:40px;border-radius:50%;background:var(--navy);display:grid;place-items:center}
+.logo .m svg{width:22px;height:22px}
+.logo b{font-family:var(--display);font-weight:520;font-size:1.25rem;display:block;line-height:1.1}
+.logo small{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.links{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:.95rem}
+.links a{text-decoration:none;color:#33414b}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1.5px solid transparent;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn-copper{background:var(--copper);color:#fff}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-line{border-color:#C9BDA9;color:var(--navy)}
+.btn-sm{min-height:44px;padding:0 16px;font-size:.94rem}
+.hero{padding:70px 0 64px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--copper2)}
+.kicker::before{content:"";width:26px;height:1px;background:currentColor}
+h1{font-size:clamp(2.5rem,5.4vw,4.4rem);margin:18px 0 20px;color:var(--navy)}
+h1 em{color:var(--copper);font-weight:400}
+.sub{font-size:1.14rem;color:#3d4a54;max-width:50ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:.88rem;color:#3d4a54}
+.art{position:relative}
+.art svg.scene{width:100%;height:auto;border-radius:22px;box-shadow:0 30px 60px -30px rgba(18,40,58,.45)}
+.art .float{position:absolute;left:-22px;bottom:28px;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 18px 40px -18px rgba(18,40,58,.4);display:flex;gap:12px;align-items:center}
+.art .float .ic{width:40px;height:40px;border-radius:10px;background:var(--sand);display:grid;place-items:center;color:var(--copper2)}
+.art .float b{display:block;font-size:.95rem}
+.art .float span{font-size:.82rem;color:var(--muted)}
+.strip{background:var(--navy);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.strip div{padding:22px 8px;display:flex;align-items:center;gap:12px;font-size:.98rem;border-right:1px solid rgba(255,255,255,.1)}
+.strip div:last-child{border-right:0}
+.strip svg{width:22px;height:22px;color:#E3A77F;flex:none}
+section.s{padding:80px 0}
+.s-head{max-width:640px;margin-bottom:38px}
+.s-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem);margin-top:12px;color:var(--navy)}
+.s-head p{margin-top:12px;color:var(--muted)}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.svc .ic{width:48px;height:48px;border-radius:12px;background:var(--sand);display:grid;place-items:center;color:var(--navy);margin-bottom:18px}
+.svc .ic svg{width:26px;height:26px}
+.svc h3{font-size:1.3rem;margin-bottom:8px;color:var(--navy)}
+.svc p{color:var(--muted);font-size:.97rem}
+.svc a{display:inline-block;margin-top:14px;font-weight:600;color:var(--copper2);text-decoration:none;font-size:.94rem}
+.area{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.area .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.area h2{font-size:clamp(1.9rem,3.6vw,2.9rem);margin:12px 0 14px;color:var(--navy)}
+.area p{color:var(--muted)}
+.towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.towns li{background:var(--sand);border-radius:999px;padding:7px 15px;font-size:.92rem}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.how div{border-top:2px solid var(--navy);padding-top:18px}
+.how span{font-family:var(--display);font-style:italic;color:var(--copper);font-size:2.2rem;display:block;line-height:1;margin-bottom:12px}
+.how h3{font-size:1.3rem;margin-bottom:6px;color:var(--navy)}
+.how p{color:var(--muted)}
+.contact{background:var(--navy);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center}
+.contact h2{font-size:clamp(2rem,3.8vw,3rem);margin:12px 0 14px}
+.contact p{color:rgba(255,255,255,.78)}
+.contact .kicker{color:#E3A77F}
+.form{background:#fff;color:var(--ink);border-radius:18px;padding:26px;display:grid;gap:12px}
+.form label{font-size:.82rem;font-weight:600;color:#3d4a54;display:block;margin-bottom:4px}
+.form input,.form select,.form textarea{width:100%;border:1px solid #D8CFC0;border-radius:9px;padding:11px 12px;font:inherit;background:#FCFAF6}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form button{border:0;cursor:pointer}
+.form small{color:var(--muted);font-size:.8rem}
+footer{background:#0C1C29;color:rgba(255,255,255,.7);padding:34px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mbar{display:none}
+@media (max-width:900px){
+ .hero .wrap,.area .wrap,.contact .wrap{grid-template-columns:1fr}
+ .svc,.how{grid-template-columns:1fr 1fr}
+ .strip .wrap{grid-template-columns:1fr 1fr}
+ .strip div{border-right:0}
+ .links{display:none}
+ .art .float{left:10px}
+}
+@media (max-width:600px){
+ .svc,.how{grid-template-columns:1fr}
+ .hero{padding:44px 0 50px}
+ .cta .btn{width:100%}
+ .nav .btn-sm{display:none}
+ section.s{padding:58px 0}
+ .form .row{grid-template-columns:1fr}
+ .mbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;gap:8px;z-index:20}
+ .mbar .btn{flex:1;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+ body{padding-bottom:74px}
+}
+.embed .sample-banner{display:none}
+.embed .top{position:static}
+</style>
+</head>
+<body>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
+<div class="sample-banner"><b>Sample site</b> Sample site for a local plumber. “Magnolia &amp; Main Plumbing” is a fictional business; details and phone number are placeholders.</div>
+<header class="top"><div class="wrap nav">
+  <a class="logo" href="#top"><span class="m"><svg viewBox="0 0 24 24" fill="none" stroke="#E3A77F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.4 6 10.5A6 6 0 0 1 6 13.5C6 9.4 12 3 12 3z"/></svg></span><span><b>Magnolia &amp; Main</b><small>Plumbing · Sample</small></span></a>
+  <ul class="links"><li><a href="#services">Services</a></li><li><a href="#area">Service area</a></li><li><a href="#how">How it works</a></li><li><a href="#contact">Contact</a></li></ul>
+  <a class="btn btn-navy btn-sm" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call (850) 555-0142</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="kicker">Plumbing in Tallahassee, FL</span>
+    <h1>Leaks, clogs and water heaters. <em>Handled.</em></h1>
+    <p class="sub">Straightforward plumbing for homes and small businesses in Tallahassee. Call or text, tell us what’s going on, and we’ll set up a time that works for you.</p>
+    <div class="cta">
+      <a class="btn btn-copper" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call now</a>
+      <a class="btn btn-line" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text a photo of the problem</a>
+    </div>
+    <ul class="chips"><li>Residential</li><li>Small commercial</li><li>Tallahassee &amp; nearby</li></ul>
+  </div>
+  <div class="art">
+    <svg class="scene" viewBox="0 0 560 520" role="img" aria-label="Illustration of a kitchen sink with a brass faucet and copper pipes">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EEF0"/><stop offset="1" stop-color="#D6DFE3"/></linearGradient>
+        <linearGradient id="copper" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E4B27"/><stop offset=".45" stop-color="#D98A55"/><stop offset="1" stop-color="#9A532C"/></linearGradient>
+        <linearGradient id="copperV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E4B27"/><stop offset=".45" stop-color="#D98A55"/><stop offset="1" stop-color="#9A532C"/></linearGradient>
+        <linearGradient id="porc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E6E6"/></linearGradient>
+        <linearGradient id="cab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3A52"/><stop offset="1" stop-color="#12283A"/></linearGradient>
+        <linearGradient id="counter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4EFE6"/><stop offset="1" stop-color="#DDD3C2"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="560" height="520" fill="url(#wall)"/>
+      <rect width="560" height="520" fill="url(#glow)"/>
+      <!-- window -->
+      <rect x="330" y="40" width="180" height="170" rx="6" fill="#F7F3EC" stroke="#C9BDA9" stroke-width="6"/>
+      <rect x="338" y="48" width="164" height="154" fill="#BFD3D8"/>
+      <path d="M338 150c30-26 60-10 84-30s50-10 80-24v106H338z" fill="#9DB9A6"/>
+      <path d="M338 176c40-14 70 4 100-8s44-6 64-12v46H338z" fill="#7FA08B"/>
+      <rect x="417" y="48" width="6" height="154" fill="#F7F3EC"/>
+      <rect x="338" y="120" width="164" height="6" fill="#F7F3EC"/>
+      <!-- backsplash tile lines -->
+      <g stroke="#C7D1D5" stroke-width="1.2" opacity=".7"><path d="M0 250h560M0 280h560M0 310h560"/><path d="M40 220v100M100 220v100M160 220v100M220 220v100M280 220v100M340 220v100M400 220v100M460 220v100M520 220v100"/></g>
+      <!-- counter -->
+      <rect x="0" y="320" width="560" height="26" fill="url(#counter)"/>
+      <rect x="0" y="346" width="560" height="174" fill="url(#cab)"/>
+      <rect x="24" y="366" width="230" height="134" rx="4" fill="none" stroke="#2C5270" stroke-width="2"/>
+      <rect x="306" y="366" width="230" height="134" rx="4" fill="none" stroke="#2C5270" stroke-width="2"/>
+      <rect x="226" y="420" width="6" height="34" rx="3" fill="#C9A25E"/>
+      <rect x="328" y="420" width="6" height="34" rx="3" fill="#C9A25E"/>
+      <!-- sink basin -->
+      <path d="M96 330h250v10c0 52-30 84-70 84h-110c-40 0-70-32-70-84z" fill="url(#porc)" stroke="#C9CED0" stroke-width="2"/>
+      <ellipse cx="221" cy="332" rx="128" ry="12" fill="#F8F9F9" stroke="#C9CED0" stroke-width="2"/>
+      <ellipse cx="221" cy="334" rx="104" ry="7" fill="#E6EBEC"/>
+      <circle cx="221" cy="404" r="9" fill="#AEB7BA"/>
+      <circle cx="221" cy="404" r="4" fill="#7E898D"/>
+      <!-- faucet -->
+      <path d="M262 322V206c0-44-30-70-66-70s-66 26-66 70v26" fill="none" stroke="url(#copperV)" stroke-width="18" stroke-linecap="round"/>
+      <rect x="250" y="300" width="24" height="24" rx="4" fill="#A85A2E"/>
+      <path d="M262 214h44" stroke="url(#copper)" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="312" cy="214" r="9" fill="#C9A25E"/>
+      <rect x="124" y="228" width="12" height="16" rx="3" fill="#8E4B27"/>
+      <!-- water drop -->
+      <path d="M130 262c0 0 7 8 7 12a7 7 0 0 1-14 0c0-4 7-12 7-12z" fill="#7FB3C8"/>
+      <!-- plant -->
+      <rect x="420" y="282" width="56" height="40" rx="6" fill="#C2703E"/>
+      <path d="M448 284c-4-30-26-40-44-44 10 24 22 38 44 44z" fill="#3F6B4F"/>
+      <path d="M448 284c2-36 22-52 44-60-4 28-18 48-44 60z" fill="#527F60"/>
+      <path d="M448 284c-2-26 4-50 0-70-12 20-12 48 0 70z" fill="#6A9576"/>
+      <!-- soap -->
+      <rect x="372" y="290" width="26" height="32" rx="6" fill="#F7F3EC" stroke="#C9BDA9"/>
+      <rect x="381" y="278" width="8" height="14" fill="#C9A25E"/>
+    </svg>
+    <div class="float"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>Text us a photo</b><span>We’ll reply to set up a visit</span></span></div>
+  </div>
+</div></section>
+
+<div class="strip"><div class="wrap">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Tap to call</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Tap to text</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Service area listed</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Request a time online</div>
+</div></div>
+
+<section class="s" id="services"><div class="wrap">
+  <div class="s-head"><span class="kicker">Services</span><h2>What we help with</h2><p>From a dripping faucet to a water heater that quit, here’s what we can help with.</p></div>
+  <div class="svc">
+    <article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.4 6 10.5A6 6 0 0 1 6 13.5C6 9.4 12 3 12 3z"/></svg></div><h3>Leaks &amp; dripping faucets</h3><p>Faucets, supply lines, shut-off valves and the leaks hiding under the sink.</p><a href="#contact">Ask about a leak →</a></article>
+    <article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6v8H4zM14 4h6v8h-6zM10 16h4M14 8h-4v8"/></svg></div><h3>Clogs &amp; drains</h3><p>Slow or blocked kitchen, bathroom and laundry drains cleared and checked.</p><a href="#contact">Ask about a drain →</a></article>
+    <article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="4"/><path d="M9 7h6M12 17v3"/></svg></div><h3>Water heaters</h3><p>Repair and replacement for tank and tankless water heaters.</p><a href="#contact">Ask about a water heater →</a></article>
+    <article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM12 14v6M8 20h8"/></svg></div><h3>Toilets</h3><p>Running, clogged or leaking toilets repaired or replaced.</p><a href="#contact">Ask about a toilet →</a></article>
+    <article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM7 12V6a2 2 0 0 1 4 0"/></svg></div><h3>Fixtures &amp; installs</h3><p>Faucets, sinks, disposals and appliance hookups installed cleanly.</p><a href="#contact">Ask about an install →</a></article>
+    <article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><h3>Small commercial</h3><p>Plumbing help for offices, shops and small commercial spaces.</p><a href="#contact">Ask about commercial →</a></article>
+  </div>
+</div></section>
+
+<section class="s area" id="area"><div class="wrap">
+  <div>
+    <span class="kicker">Service area</span>
+    <h2>Serving Tallahassee and nearby towns</h2>
+    <p>Not sure if we cover your street? Call or text with your address and we’ll let you know.</p>
+    <ul class="towns"><li>Tallahassee</li><li>Crawfordville</li><li>Havana</li><li>Quincy</li><li>Monticello</li><li>Midway</li></ul>
+  </div>
+  <div class="map">
+    <svg viewBox="0 0 520 360" role="img" aria-label="Stylized map illustration of the Tallahassee area">
+      <rect width="520" height="360" fill="#E8EFE6"/>
+      <g fill="#D7E4D2"><path d="M30 40c40-20 90-10 120 10s30 60 0 80-90 20-120-10-30-60 0-80z"/><path d="M360 220c40-20 110-10 130 20s0 70-40 80-100-10-110-40 0-50 20-60z"/></g>
+      <g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-10 250C90 230 150 180 250 170s170-40 280-90"/><path d="M260 -10c-10 80 20 150 0 220s-30 110-20 160"/><path d="M-10 90c120 20 200 60 300 70s160 40 240 90"/></g>
+      <g stroke="#F1D9A6" stroke-width="5" fill="none" stroke-linecap="round"><path d="M-10 300C120 290 220 250 330 260s140-20 200-40"/></g>
+      <circle cx="252" cy="172" r="70" fill="#C2703E" opacity=".12"/>
+      <circle cx="252" cy="172" r="42" fill="#C2703E" opacity=".16"/>
+      <path d="M252 196c-14-18-22-30-22-42a22 22 0 0 1 44 0c0 12-8 24-22 42z" fill="#1B3A52"/>
+      <circle cx="252" cy="153" r="8" fill="#F7F3EC"/>
+      <g font-family="DM Sans, sans-serif" font-size="14" fill="#3d4a54"><text x="284" y="160">Tallahassee</text><text x="150" y="300">Crawfordville</text><text x="150" y="80">Havana</text><text x="60" y="150">Quincy</text><text x="380" y="130">Monticello</text></g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="s" id="how"><div class="wrap">
+  <div class="s-head"><span class="kicker">How it works</span><h2>Getting help is simple</h2></div>
+  <div class="how">
+    <div><span>01</span><h3>Call or text</h3><p>Tell us what’s going on. A photo helps if you can send one.</p></div>
+    <div><span>02</span><h3>Pick a time</h3><p>We’ll set up a visit that fits your schedule.</p></div>
+    <div><span>03</span><h3>We fix it</h3><p>We walk you through the work before we start.</p></div>
+  </div>
+</div></section>
+
+<section class="s contact" id="contact"><div class="wrap">
+  <div>
+    <span class="kicker">Contact</span>
+    <h2>Tell us what’s going on</h2>
+    <p>Call, text, or send the form and we’ll get back to you to set up a time.</p>
+    <div class="cta"><a class="btn btn-copper" href="#contact">Call (850) 555-0142</a><a class="btn" style="border-color:rgba(255,255,255,.4);color:#fff" href="#contact">Text us</a></div>
+  </div>
+  <form class="form" onsubmit="return false" aria-label="Sample quote request form">
+    <div class="row"><div><label for="n">Name</label><input id="n" placeholder="Your name"></div><div><label for="p">Phone</label><input id="p" placeholder="(850) 555-____"></div></div>
+    <div><label for="s">What do you need help with?</label><select id="s"><option>Leak or dripping faucet</option><option>Clog or drain</option><option>Water heater</option><option>Something else</option></select></div>
+    <div><label for="m">Details</label><textarea id="m" rows="3" placeholder="A short description, or mention that you’ll text a photo"></textarea></div>
+    <button class="btn btn-copper" type="button">Request a visit</button>
+    <small>Sample form for demonstration. It does not send anything.</small>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Magnolia &amp; Main Plumbing · Sample site for a local plumber · Fictional business</span><span>Sample built by Hayman Empire</span></div></footer>
+<div class="mbar"><a class="btn btn-copper" href="#contact">Call now</a><a class="btn btn-navy" href="#contact">Text us</a></div>
+</body>
+</html>
