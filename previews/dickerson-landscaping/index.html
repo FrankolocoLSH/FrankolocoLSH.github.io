@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dickerson Landscaping | Tallahassee Since 1987 — Preview</title>
+<meta name="description" content="Landscape design, lawn care, irrigation, drainage and outdoor living for Tallahassee and surrounding communities since 1987. Call (850) 422-3001.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#173b32">
+<link rel="icon" href="assets/dickerson-mark.jpg">
+<style>
+@font-face{font-family:Fraunces;src:url(assets/fraunces.woff) format('woff');font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(assets/fraunces-italic.woff) format('woff');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(assets/dm-sans.woff) format('woff');font-weight:100 1000;font-display:swap}
+:root{--forest:#163c32;--deep:#0f2c25;--ink:#1c3029;--paper:#f5f0e5;--cream:#fbf8f0;--copper:#a94d24;--teal:#4f706c;--line:#d8d1bf;--muted:#4c5d54}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid #d98b4c;outline-offset:4px}
+.wrap{width:min(1240px,calc(100% - 80px));margin-inline:auto}
+.preview-bar{background:#10251f;color:#f5f0e5;text-align:center;padding:10px 16px;font-size:13px;font-weight:600;letter-spacing:.025em}
+.header{background:var(--paper);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:98px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+.brand img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.brand strong{display:block;font:600 29px/.9 Fraunces,serif;letter-spacing:-.04em}
+.brand small{display:block;font-size:10px;letter-spacing:.34em;font-weight:700;margin-top:6px;color:var(--copper)}
+.links{display:flex;gap:30px;align-items:center;font-size:14px;font-weight:600}
+.links a{text-decoration:none;padding:8px 0}
+.links a:hover{color:var(--copper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:54px;padding:13px 24px;border:1px solid transparent;border-radius:100px;text-decoration:none;font-size:15px;font-weight:700;line-height:1.25;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:18px;height:18px;flex:none}
+.primary{background:var(--copper);color:#fff}
+.primary:hover{background:#8d3d1b}
+.secondary{border-color:rgba(28,48,41,.35);color:var(--ink);background:transparent}
+.secondary:hover{background:var(--forest);color:var(--paper)}
+.nav .btn{min-height:46px;padding:10px 20px;background:var(--forest);color:var(--cream)}
+.nav .btn:hover{background:var(--copper)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--copper)}
+.eyebrow:before{content:"";width:30px;height:1px;background:currentColor;flex:none}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.035em}
+h1{font-size:clamp(58px,6.7vw,96px);line-height:.96;margin:25px 0 28px;font-variation-settings:"SOFT" 50,"WONK" 1}
+h1 em,h2 em{font-style:italic;font-weight:300;color:var(--copper)}
+h2{font-size:clamp(39px,4.6vw,64px);line-height:1.04}
+h3{font-size:28px;line-height:1.15;letter-spacing:-.02em}
+.hero{padding:66px 0 64px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:64px;align-items:center}
+.lead{font-size:19px;line-height:1.65;max-width:510px;color:var(--muted)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero-note{display:flex;align-items:center;gap:12px;margin-top:34px;font-size:14px;color:var(--muted)}
+.hero-note b{color:var(--forest)}
+.hero-visual{position:relative;padding:0 0 24px 28px}
+.hero-visual:before{content:"";position:absolute;inset:22px -18px 0 0;border:1px solid #b9b19c;border-radius:300px 300px 8px 8px}
+.hero figure{position:relative;z-index:1}
+.hero-photo{width:100%;height:550px;object-fit:cover;object-position:47% center;border-radius:280px 280px 4px 4px}
+.seal{position:absolute;z-index:2;left:-12px;bottom:64px;width:144px;height:144px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-9deg);box-shadow:0 0 0 9px rgba(245,240,229,.35)}
+.seal small{font-size:10px;text-transform:uppercase;letter-spacing:.18em;font-weight:700}
+.seal strong{font:400 44px/1.1 Fraunces,serif;letter-spacing:-.05em}
+.caption{font-size:12px;padding-top:9px;color:var(--muted)}
+.facts{background:var(--forest);color:var(--cream)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:27px 32px;border-right:1px solid rgba(255,255,255,.18)}
+.fact:first-child{padding-left:0}.fact:last-child{border:0;padding-right:0}
+.fact strong{display:block;font:400 25px/1.2 Fraunces,serif;letter-spacing:-.02em}
+.fact span{font-size:13px;color:#d1d9cc}
+section{padding:108px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:48px;margin-bottom:54px}
+.section-head h2{margin-top:18px;max-width:700px}
+.section-head>p{max-width:390px;color:var(--muted)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--forest)}
+.service{padding:32px 30px 34px 0;border-bottom:1px solid var(--line)}
+.service:nth-child(3n+2),.service:nth-child(3n){padding-left:30px;border-left:1px solid var(--line)}
+.service-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.num{font:italic 400 17px Fraunces,serif;color:var(--copper)}
+.service svg{width:36px;height:36px;color:var(--teal)}
+.service p{margin-top:14px;color:var(--muted);font-size:15.5px}
+.nursery{background:var(--deep);color:var(--cream);position:relative;overflow:hidden}
+.nursery-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:90px}
+.nursery .eyebrow,.reviews .eyebrow,.contact .eyebrow{color:#efb083}
+.nursery h2,.reviews h2,.contact h2{margin:20px 0 24px}
+.nursery h2 em,.reviews h2 em,.contact h2 em{color:#efb083}
+.nursery p{color:#d5ded2}
+.nursery figure{position:relative;margin-right:0}
+.nursery figure img{width:100%;height:500px;object-fit:cover;object-position:55% center;border-radius:4px}
+.nursery .caption{background:transparent;color:#c3cfc2}
+.nursery .tag{border-top:1px solid rgba(255,255,255,.22);margin-top:32px;padding-top:22px;font-size:14px;color:var(--cream)}
+.growth{background:var(--paper)}
+.growth-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:center}
+.growth h2{margin:18px 0 24px}
+.growth-copy>p{color:var(--muted);max-width:430px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gallery figure:last-child{margin-top:64px}
+.gallery img{width:100%;height:390px;object-fit:cover;border-radius:180px 180px 3px 3px}
+.gallery figure:last-child img{border-radius:3px 3px 180px 180px}
+.area{background:#e6e0d0}
+.area-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start}
+.area h2{margin:18px 0 24px}
+.area p{color:var(--muted)}
+.towns{list-style:none;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--forest)}
+.towns li{display:flex;align-items:center;justify-content:space-between;padding:21px 0;border-bottom:1px solid #c9c1ae;font:400 29px/1.2 Fraunces,serif;letter-spacing:-.025em}
+.towns li:nth-child(odd){padding-right:28px}
+.towns li:nth-child(even){padding-left:28px;border-left:1px solid #c9c1ae}
+.towns li span{width:6px;height:6px;border-radius:50%;background:var(--copper)}
+.area-source{font-size:12px!important;margin-top:14px}
+.text-link{display:inline-block;margin-top:22px;font-weight:700;text-underline-offset:5px;font-size:15px}
+.reviews{background:var(--forest);color:var(--cream);position:relative;overflow:hidden}
+.reviews .section-head>p{color:#d1d9cc}
+.review-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px}
+.review{padding:34px 28px;border:1px solid rgba(245,240,229,.25);display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:340px}
+.review:first-child{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.quote-mark{font:400 90px/.65 Fraunces,serif;color:#efb083;display:block;margin-bottom:30px}
+.review:first-child .quote-mark{color:var(--copper)}
+blockquote{font:400 23px/1.35 Fraunces,serif;letter-spacing:-.015em}
+.review:first-child blockquote{font-size:29px;line-height:1.28}
+.review footer{font-size:13px}
+.review footer strong{display:block;font-size:15px;margin-bottom:3px}
+.review footer a{opacity:.85;text-underline-offset:3px}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:90px}
+.contact{background:var(--copper);color:#fff8ed}
+.contact .eyebrow{color:#fff8ed}
+.contact h2 em{color:var(--deep)}
+.contact-intro{color:#fff8ed;max-width:440px}
+.contact .btn{margin-top:30px;background:var(--deep);color:var(--cream)}
+.details{margin-top:42px;border-top:1px solid rgba(255,255,255,.35);padding-top:25px;display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:15px}
+.details dt{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-bottom:8px}
+.details dd{font-style:normal}
+form{background:var(--cream);color:var(--ink);padding:40px;border-radius:4px}
+form h3{font-size:34px;margin-bottom:8px}
+.form-note{font-size:13px;color:var(--muted);margin-bottom:26px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,select,textarea{width:100%;border:1px solid #c9c2b0;background:#fffdf7;border-radius:3px;color:var(--ink);padding:12px 14px;font-size:16px;min-height:48px}
+textarea{resize:vertical;min-height:105px}
+form button{width:100%;margin-top:22px;background:var(--forest);color:white}
+form button:hover{background:var(--deep)}
+#form-status{font-size:14px;margin-top:12px;color:var(--ink)}
+#form-status:empty{display:none}
+.site-footer{background:var(--deep);color:#d5ded2;padding:46px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
+.footer .brand strong,.site-footer .brand strong{color:var(--cream)}
+.site-footer .brand small{color:#efb083}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap;font-size:14px}
+.footer-links a{text-underline-offset:4px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:30px;padding-top:22px;font-size:12px;display:flex;justify-content:space-between;gap:20px}
+.mobile-call{display:none}
+@media(max-width:1050px){
+ .links{gap:16px}.hero-grid{gap:32px}.service{padding-right:20px}.service:nth-child(3n+2),.service:nth-child(3n){padding-left:20px}
+ .nursery-grid,.contact-grid,.area-grid{gap:45px}.hero-photo{height:490px}
+}
+@media(max-width:800px){
+ .wrap{width:calc(100% - 40px)}
+ .nav{min-height:78px;flex-wrap:wrap;padding:15px 0 0;gap:8px}
+ .brand strong{font-size:25px}.brand img{width:43px;height:43px}
+ .nav .btn{min-height:42px;padding:9px 13px;font-size:12px;gap:6px}
+ .nav .btn svg{display:none}
+ .links{width:100%;justify-content:space-between;gap:8px;font-size:13px;padding-bottom:5px}
+ .hero{padding:40px 0 38px}
+ .hero-grid,.nursery-grid,.growth-grid,.area-grid,.contact-grid{grid-template-columns:1fr;gap:38px}
+ h1{font-size:clamp(49px,12.5vw,78px);margin:18px 0 22px}
+ .lead{font-size:17px}.actions{margin-top:26px;flex-direction:column}
+ .actions .btn{width:100%}
+ .hero-note{margin-top:22px}
+ .hero-visual{padding:4px 8px 12px 10px;max-width:600px;width:100%;margin:auto}
+ .hero-photo{height:390px;border-radius:220px 220px 4px 4px}
+ .hero-visual:before{right:-2px}
+ .seal{width:102px;height:102px;left:-5px;bottom:52px;box-shadow:0 0 0 5px rgba(245,240,229,.35)}
+ .seal strong{font-size:32px}.seal small{font-size:8px;letter-spacing:.12em}
+ .facts .wrap{grid-template-columns:1fr}
+ .fact,.fact:first-child,.fact:last-child{padding:17px 0;border-right:0;border-bottom:1px solid rgba(255,255,255,.16);display:flex;justify-content:space-between;align-items:center;gap:16px}
+ .fact:last-child{border:0}.fact strong{font-size:20px}.fact span{text-align:right;font-size:12px}
+ section{padding:70px 0}
+ .section-head{display:block;margin-bottom:32px}.section-head>p{margin-top:18px}
+ .services{grid-template-columns:1fr}
+ .service,.service:nth-child(3n+2),.service:nth-child(3n){padding:26px 0;border-left:0}
+ .service-top{margin-bottom:12px}.service svg{width:28px;height:28px}
+ .service p{margin-top:10px}
+ .nursery figure img{height:340px}
+ .gallery{gap:12px}.gallery img{height:300px;border-radius:120px 120px 3px 3px}
+ .gallery figure:last-child{margin-top:36px}.gallery figure:last-child img{border-radius:3px 3px 120px 120px}
+ .review-grid{grid-template-columns:1fr}.review{min-height:0;padding:30px 25px;gap:25px}
+ .details{grid-template-columns:1fr 1fr;gap:18px}
+ .contact .btn{width:100%}
+ form{padding:25px 20px}.fields{grid-template-columns:1fr}
+ .towns li{font-size:24px}.towns li:nth-child(even){padding-left:16px}.towns li:nth-child(odd){padding-right:12px}
+ .footer-inner{align-items:flex-start;flex-direction:column}.footer-bottom{flex-direction:column;gap:8px}
+ .mobile-call{display:block;position:fixed;z-index:20;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(15,44,37,.97)}
+ .mobile-call .btn{width:100%;min-height:48px}
+ body{padding-bottom:76px}
+}
+@media(max-width:360px){
+ .brand strong{font-size:22px}.nav .btn{font-size:11px;padding:8px 10px}
+ .details{grid-template-columns:1fr}.towns li{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.hero-visual:before{display:none}
+.hero-visual{padding:0 0 8px 20px}
+.seal{box-shadow:0 8px 30px rgba(15,44,37,.15)}
+@media(max-width:800px){
+ .nav{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 10px;padding:12px 0 2px}
+ .links{grid-column:1/-1;grid-row:2}
+ .nav .btn{grid-column:2;grid-row:1}
+ .hero{padding:30px 0 28px}
+ .hero .eyebrow{font-size:10px;letter-spacing:.09em;gap:8px;white-space:nowrap}
+ .hero .eyebrow:before{width:18px}
+ h1{font-size:54px;margin:17px 0 18px}
+ .hero .lead{font-size:16px;line-height:1.55}
+ .hero-visual{padding-left:0}
+ .hero-note{margin-top:16px}
+ section{padding:58px 0}
+ .service,.service:nth-child(3n+2),.service:nth-child(3n){padding:21px 0}
+ .service-top{margin-bottom:8px}
+ .service h3{font-size:26px}
+ blockquote,.review:first-child blockquote{font-size:22px;line-height:1.35}
+ .review{gap:18px;padding:27px 23px}
+ .quote-mark{margin-bottom:22px;font-size:70px}
+ .towns li{font-size:21px}
+ .towns li span{display:none}
+ .gallery{grid-template-columns:1fr 1fr}
+ .gallery figure:last-child{margin-top:0}
+ .gallery img,.gallery figure:last-child img{height:240px;border-radius:120px 120px 3px 3px}
+}
+@media(max-width:360px){
+ .brand strong{font-size:21px}
+ .hero .eyebrow{font-size:9px;letter-spacing:.04em}
+}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 3h3l1.6 4.4-2.2 1.8a13 13 0 0 0 5.8 5.8l1.8-2.2L21 14.4v3c0 2-1.5 3.1-3.4 2.9C9.7 19.5 4.5 14.3 3.7 6.4 3.5 4.5 4.6 3 6.6 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="leaf" viewBox="0 0 40 40"><path d="M8 32C6 15 17 7 33 7c0 17-8 27-25 25ZM8 32 25 15M16 24l-1-8m2 7 9 1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="grass" viewBox="0 0 40 40"><path d="M5 32h30M20 32V8m0 24c-1-12-5-17-11-19 0 10 4 16 11 19Zm0 0c1-12 5-17 11-19 0 10-4 16-11 19Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="patio" viewBox="0 0 40 40"><path d="m5 31 7-21h16l7 21H5Zm4-10h22M20 10v21m-9 11 3-11m17 11-3-11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="drop" viewBox="0 0 40 40"><path d="M20 5S9 19 9 25a11 11 0 0 0 22 0c0-6-11-20-11-20Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 26c0 3 2 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="fire" viewBox="0 0 40 40"><path d="M21 5c2 9 10 12 10 20a11 11 0 0 1-22 0c0-5 3-9 6-12 0 5 2 7 3 7 3-5 3-10 3-15Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 23c4 5 5 8 0 10-5-2-4-5 0-10Z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="fence" viewBox="0 0 40 40"><path d="M7 34V12l4-5 4 5v22m1 0V12l4-5 4 5v22m0 0V12l4-5 4 5v22M4 17h32M4 27h32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="preview-bar">Preview by Hayman Empire — not the official site</div>
+<header class="header">
+ <div class="wrap nav">
+  <a class="brand" href="#top" aria-label="Dickerson Landscaping home"><img src="assets/dickerson-mark.jpg" alt="" width="52" height="52"><span><strong>Dickerson</strong><small>LANDSCAPING</small></span></a>
+  <nav class="links" aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#area">Service area</a><a href="#reviews">Reviews</a><a href="#quote">Get a quote</a></nav>
+  <a class="btn primary nav-call" href="tel:+18504223001"><svg aria-hidden="true"><use href="#phone"/></svg>(850) 422-3001</a>
+ </div>
+</header>
+<main>
+ <div class="hero"><div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">Tallahassee &amp; the Big Bend since 1987</div>
+   <h1>Rooted here.<br>Made for<br><em>living outside.</em></h1>
+   <p class="lead">From a freshly designed garden to the lawn you come home to every week, Dickerson Landscaping designs, builds and cares for outdoor spaces across North Florida.</p>
+   <div class="actions">
+    <a class="btn primary" href="tel:+18504223001"><svg aria-hidden="true"><use href="#phone"/></svg>Call for a free estimate</a>
+    <a class="btn secondary" href="#services">Explore our services</a>
+   </div>
+   <div class="hero-note"><span><b>(850) 422-3001</b></span><span aria-hidden="true">/</span><span>Monday–Friday, 8 AM–6 PM</span></div>
+  </div>
+  <div class="hero-visual">
+   <figure><img class="hero-photo" src="assets/garden-path.jpg" width="2560" height="1714" alt="Brick garden steps and path with landscape lighting at night" fetchpriority="high"><figcaption class="caption">Garden path and lighting, from the Dickerson Landscaping profile on <a href="https://www.houzz.com/professionals/landscape-contractors/dickerson-landscaping-pfvwus-pf~1417896805">Houzz</a></figcaption></figure>
+   <div class="seal" aria-hidden="true"><small>Established</small><strong>1987</strong><small>North Florida</small></div>
+  </div>
+ </div></div>
+
+ <div class="facts"><div class="wrap">
+  <div class="fact"><strong>Since 1987</strong><span>Serving the Tallahassee area</span></div>
+  <div class="fact"><strong>Homes &amp; businesses</strong><span>Design, installation and maintenance</span></div>
+  <div class="fact"><strong>Free estimates</strong><span>Call (850) 422-3001</span></div>
+ </div></div>
+
+ <section id="services"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">What we do</div><h2>Every part of the yard.<br><em>One local team.</em></h2></div><p>Start with a new landscape, add a place to gather, or leave the ongoing care to a crew that knows your property.</p></div>
+  <div class="services">
+   <article class="service"><div class="service-top"><span class="num">01</span><svg aria-hidden="true"><use href="#leaf"/></svg></div><h3>Landscape design &amp; installation</h3><p>Consultations and custom landscape designs, followed by planting and installation.</p></article>
+   <article class="service"><div class="service-top"><span class="num">02</span><svg aria-hidden="true"><use href="#grass"/></svg></div><h3>Lawn care &amp; maintenance</h3><p>Mowing, weed control and lawn maintenance, from one-time cleanups to long-term property management.</p></article>
+   <article class="service"><div class="service-top"><span class="num">03</span><svg aria-hidden="true"><use href="#patio"/></svg></div><h3>Patios, decks &amp; hardscaping</h3><p>Patio and deck design and installation, retaining walls, grading and excavation.</p></article>
+   <article class="service"><div class="service-top"><span class="num">04</span><svg aria-hidden="true"><use href="#drop"/></svg></div><h3>Irrigation &amp; drainage</h3><p>Irrigation systems and drainage solutions for residential and commercial properties.</p></article>
+   <article class="service"><div class="service-top"><span class="num">05</span><svg aria-hidden="true"><use href="#fire"/></svg></div><h3>Water, fire &amp; lighting</h3><p>Water features and ponds, fireplaces and fire pits, and outdoor lighting.</p></article>
+   <article class="service"><div class="service-top"><span class="num">06</span><svg aria-hidden="true"><use href="#fence"/></svg></div><h3>Fencing &amp; screens</h3><p>Wood fencing and screens to define and enclose your outdoor space.</p></article>
+  </div>
+ </div></section>
+
+ <section class="nursery" id="about"><div class="wrap nursery-grid">
+  <figure><img src="assets/nursery.jpg" width="2000" height="1339" loading="lazy" alt="Raised planting beds filled with flowers, shrubs and trees under a blue sky"><figcaption class="caption">Photo from Dickerson Landscaping’s local business listing.</figcaption></figure>
+  <div><div class="eyebrow">The Dickerson story</div><h2>Growing with our neighbors<br><em>since 1987.</em></h2>
+   <p>William Dickerson established Dickerson Landscaping in 1987. Today, the team serves homes and businesses in Tallahassee and surrounding communities in North Florida and South Georgia, with a full-scale plant nursery in Jefferson County.</p>
+   <div class="tag">Based in Lloyd, Florida · Serving Florida’s Big Bend</div>
+  </div>
+ </div></section>
+
+ <section class="growth"><div class="wrap growth-grid">
+  <div class="growth-copy"><div class="eyebrow">Out in the yard</div><h2>The sound of water.<br><em>The shade of afternoon.</em></h2><p>Stone, water and open-air living spaces are all part of what we build. Tell us how you want to use your yard, and we’ll help plan the space.</p><a class="text-link" href="#quote">Plan your project →</a></div>
+  <div class="gallery">
+   <figure><img src="assets/waterfall.jpg" width="703" height="472" loading="lazy" alt="Small waterfall flowing through a stone retaining wall"><figcaption class="caption">Stonework and water feature · <a href="https://www.yelp.com/biz/dickerson-landscaping-monticello">Yelp</a></figcaption></figure>
+   <figure><img src="assets/patio.jpg" width="704" height="434" loading="lazy" alt="Stone patio beside a swimming pool with a wooden pergola"><figcaption class="caption">Poolside patio · <a href="https://dickersondecksandpatios.com/">Dickerson Decks &amp; Patios</a></figcaption></figure>
+  </div>
+ </div></section>
+
+ <section class="area" id="area"><div class="wrap area-grid">
+  <div><div class="eyebrow">Service area</div><h2>All around<br><em>the Big Bend.</em></h2><p>We serve Tallahassee and surrounding communities in North Florida and South Georgia, including Leon and Jefferson counties.</p><a class="text-link" href="tel:+18504223001">Ask about your neighborhood →</a></div>
+  <div><ul class="towns">
+   <li>Tallahassee <span></span></li><li>Crawfordville <span></span></li><li>Havana <span></span></li><li>Lamont <span></span></li><li>Lloyd <span></span></li><li>Midway <span></span></li><li>Monticello <span></span></li><li>Quincy <span></span></li>
+  </ul><p class="area-source">Communities listed by <a href="https://dickersonoutdoorsystems.com/">Dickerson Outdoor Systems</a>, Dickerson’s irrigation, drainage and outdoor systems service.</p></div>
+ </div></section>
+
+ <section class="reviews" id="reviews"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Customer reviews</div><h2>In our neighbors’<br><em>own words.</em></h2></div><p><a href="https://www.yelp.com/biz/dickerson-landscaping-monticello">Read all reviews on Yelp →</a></p></div>
+  <div class="review-grid">
+   <article class="review"><div><span class="quote-mark" aria-hidden="true">“</span><blockquote>Dickerson Landscaping and Lawn Care has taken care of my lawn, shrubs, trees, etc. for about 5 years. They are professional, dependable, helpful, and personal.</blockquote></div><footer><strong>Cliff S.</strong><a href="https://www.yelp.com/biz/dickerson-landscaping-monticello">Yelp review · December 2025</a></footer></article>
+   <article class="review"><div><span class="quote-mark" aria-hidden="true">“</span><blockquote>Dickerson landscaping and lawn care has worked with me for many years. Every time I ask them for something more than just cut my yard they are happy to do so.</blockquote></div><footer><strong>John C.</strong><a href="https://www.yelp.com/biz/dickerson-landscaping-monticello">Yelp review · December 2025</a></footer></article>
+   <article class="review"><div><span class="quote-mark" aria-hidden="true">“</span><blockquote>Our yard is the envy of the neighborhood, largely because of the efforts of Crew 3. Thank you.</blockquote></div><footer><strong>James Cox</strong>Customer testimonial from Dickerson Landscaping’s previous website</footer></article>
+  </div>
+ </div></section>
+
+ <section class="contact" id="quote"><div class="wrap contact-grid">
+  <div><div class="eyebrow">Free estimates</div><h2>Let’s talk about<br><em>your yard.</em></h2><p class="contact-intro">Whether it’s regular lawn care or a new outdoor space, call Dickerson Landscaping to arrange an estimate.</p>
+   <a class="btn" href="tel:+18504223001"><svg aria-hidden="true"><use href="#phone"/></svg>Call (850) 422-3001</a>
+   <dl class="details">
+    <div><dt>Address</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=12+Hayfield+Spur,+Lloyd,+FL+32344">12 Hayfield Spur<br>Lloyd, FL 32344</a></dd></div>
+    <div><dt>Office hours</dt><dd>Monday–Friday<br>8:00 AM–6:00 PM<br>Saturday–Sunday: Closed</dd></div>
+   </dl>
+  </div>
+  <form id="quote-form">
+   <h3>Request a quote</h3>
+   <p class="form-note">This is a preview form. Nothing entered here will be sent.</p>
+   <div class="fields">
+    <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="phone">Phone number</label><input id="phone-input" name="phone" type="tel" autocomplete="tel" required></div>
+    <div class="field"><label for="service">Service</label><select id="service" name="service" required><option value="">Choose a service</option><option>Landscape design &amp; installation</option><option>Lawn care &amp; maintenance</option><option>Patios, decks &amp; hardscaping</option><option>Irrigation &amp; drainage</option><option>Water, fire &amp; lighting</option><option>Fencing &amp; screens</option><option>Not sure yet</option></select></div>
+    <div class="field"><label for="city">City or town</label><input id="city" name="city" autocomplete="address-level2"></div>
+    <div class="field full"><label for="message">Tell us about your project</label><textarea id="message" name="message"></textarea></div>
+   </div>
+   <button class="btn" type="submit">Request a free estimate</button>
+   <p id="form-status" role="status" aria-live="polite"></p>
+  </form>
+ </div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+ <div class="footer-inner">
+  <a class="brand" href="#top"><img src="assets/dickerson-mark.jpg" alt="" width="52" height="52"><span><strong>Dickerson</strong><small>LANDSCAPING</small></span></a>
+  <div class="footer-links"><a href="#services">Services</a><a href="#area">Service area</a><a href="#reviews">Reviews</a><a href="https://www.facebook.com/DickersonLandscaping">Facebook</a><a href="tel:+18504223001">(850) 422-3001</a></div>
+ </div>
+ <div class="footer-bottom"><span>Preview by Hayman Empire — not the official site</span><a href="#top">Back to top ↑</a></div>
+</div></footer>
+<div class="mobile-call"><a class="btn primary" href="tel:+18504223001"><svg aria-hidden="true"><use href="#phone"/></svg>Call (850) 422-3001</a></div>
+<script>
+document.getElementById('quote-form').addEventListener('submit',function(e){
+ e.preventDefault();
+ document.getElementById('form-status').textContent='Preview only: your request was not sent. Call (850) 422-3001 for an estimate.';
+});
+</script>
+</body>
+</html>
